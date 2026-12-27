@@ -143,3 +143,64 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 #decision b{white-space:normal}
 @media(max-width:970px) and (min-width:661px){.demo aside{grid-template-columns:1fr 1fr;gap:5px 30px}}
 @media(max-width:660px){.demo aside{padding:12px 18px}.demo .note{width:calc(100% + 20px);padding:8px 10px;margin:0 -10px}.bayHint{font-size:12px}}
+
+/* Artwork stays in the 960 × 540 frame, even on narrow screens. */
+.stage svg > :is(path,ellipse,rect), .tourFrame ellipse {
+  stroke:#fff9e8;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 1px 3px #281408a8);vector-effect:none;opacity:1
+}
+.stage svg > path{stroke:#ffdd82;stroke-width:5}
+.stage polygon{fill:#ffdd82;filter:drop-shadow(0 1px 2px #281408a8)}
+.inkLabel rect{fill:#201f20e8}
+.inkLabel text{font-size:30px;font-weight:600;fill:white}
+.tour{border-radius:24px;background:white;overflow:hidden;box-shadow:0 14px 44px -24px #36260c40;border:1px solid var(--line);margin-top:34px}
+.tourBody{display:grid;grid-template-columns:36% 64%}
+.exchange,.workbench{min-width:0;padding:22px 26px}
+.exchange{border-right:1px solid var(--line)}
+.speaker,.speaker span,.tourControls,.tourSteps{display:flex;align-items:center;gap:9px}
+.speaker,.tourControls{justify-content:space-between}
+.speaker{font-weight:660;font-size:18px;height:26px;margin-bottom:18px}
+.speaker small{font-size:14px;color:var(--dim);font-weight:450}
+.messages{display:grid;gap:24px;margin-top:40px;line-height:1.7}
+.request{justify-self:end;background:#fff0e1;padding:10px 16px;border-radius:19px 19px 4px 19px;color:#4a2b14}
+.answer{max-width:22em}
+.tourFrame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#f4f3f1}
+.tourFrame img,.tourFrame svg{position:absolute;inset:0;width:100%;height:100%}
+.timecode{position:absolute;bottom:10px;left:10px;color:white;background:#191817bd;border-radius:6px;padding:2px 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.tourNote{margin-top:12px;min-height:3.2em;font-size:15px;line-height:1.6}
+.tourControls{padding:14px 22px;border-top:1px solid var(--line)}
+.tourSteps button,.tourPlay{font-size:15px;padding:9px 15px;border-radius:14px;line-height:1.5;font-weight:540}
+.tourSteps button:hover{background:#faf9f6}
+.tourSteps [aria-pressed=true],.tourSteps [aria-pressed=true]:hover{background:#fff0e1;color:var(--accent)}
+.tourPlay{background:#242424;color:#fff}
+.scope{margin:15px auto 36px;font-size:14px;color:var(--dim);text-align:center}
+.onboard{border-top:1px solid #dedbd5;padding-top:32px}
+.onboard .setup{display:grid;grid-template-columns:1fr 1fr;column-gap:7%;align-items:start}
+.onboard .setup>*{grid-column:1}
+.onboard .setup ol{grid-column:2;grid-row:1 / span 4;margin:0}
+.onboard .setup li:first-child{margin-top:0}
+.onboard .setup small{grid-column:1/-1;color:var(--dim)}
+@keyframes traceInk{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes showInk{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .stage [pathLength],.tourFrame ellipse{animation:traceInk .48s ease-out}
+ .stage .inkLabel,.stage polygon{animation:showInk .28s .24s both}
+}
+@media(max-width:850px){
+ .tourSteps{gap:2px}.tourSteps button{padding:10px}
+ .onboard .setup{display:block;margin-top:0}
+ .exchange,.workbench{padding:18px}
+}
+@media(max-width:700px){
+ .tour{border-radius:18px;margin-top:22px}
+ .tourBody{display:block}.exchange{border:0;border-bottom:1px solid var(--line)}
+ .messages{margin:0;grid-template-rows:minmax(56px,auto) minmax(66px,auto);align-items:start;gap:10px;font-size:14px;line-height:1.55}
+ .speaker{margin-bottom:10px;font-size:16px}.speaker small{font-size:12px}
+ .request{padding:6px 12px}.answer{min-height:3.1em;max-width:none}
+ .exchange,.workbench{padding:14px}
+ .tourNote{font-size:14px;margin-top:8px}
+ .tourControls{padding:9px 10px;display:block}.tourSteps{justify-content:space-between}
+ .tourSteps button{padding:11px 0;font-size:14px;flex:1}
+ .tourPlay{display:block;margin-top:8px;width:100%;font-size:14px;padding:11px}
+ .scope{font-size:13px;text-align:left;margin:12px 0 24px}.timecode{font-size:11px}
+}

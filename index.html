@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CutNote 视频审片与修改协作。在画面上标注，汇总修改意见，对照新旧版本。">
 <title>CutNote · 视频审片与修改协作</title>
-<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="app/example.js?v=8" defer></script><script src="demo.js?v=8" defer></script>
-<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=8"><script src="site.js?v=4" defer></script></head>
+<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="app/example.js?v=8" defer></script><script src="demo.js?v=9" defer></script>
+<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=9"><script src="site.js?v=4" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg?v=3" alt="">CutNote</a>
 <nav><a href="#flow">画面批注</a><a href="#guide">连接 Agent 助手</a><a href="#team">团队与客户</a><a href="#editing">剪辑标记</a><a href="#versions">安装</a></nav>
@@ -22,9 +22,9 @@
 <div class="versions"><button aria-pressed="true">原片</button><button aria-pressed="false">改稿</button></div>
 </div></div>
 <aside><div class="bayTitle"><b>修改意见</b><small>共 5 条</small></div>
-<div class="bayHint" aria-live="polite">实线圈出要改的地方，虚线标出要保留的部分。点「改稿」查看效果。</div>
+<div class="bayHint" aria-live="polite">选择意见查看标注，切换「改稿」对比同一画面。</div>
 </aside></div>
-<div class="foot"><span>归帆　·　10 秒动画短片　·　预制改稿示例</span><a href="app/?install=1">安装到桌面</a><a href="app/?demo=1">在审片台打开这支原片 ›</a></div>
+<div class="foot"><span>《归帆》· 企业版标注演示，改稿已预制。个人版支持圈选和文字意见。</span><a href="app/?install=1">安装到桌面</a><a href="app/?demo=1">在审片台打开这支原片 ›</a></div>
 </section>
 <section class="wrap block" id="flow">
 <span class="eyebrow">画面批注</span>
@@ -34,7 +34,7 @@
 <div class="stillBay"><img loading="lazy" src="poster.jpg?v=5" alt="原片中的三张红帆"></div></figure>
 <figure><figcaption>圈选后的改稿</figcaption><p>“这张帆换成米白色，另外两张不动。”</p>
 <div class="stillBay"><img loading="lazy" src="after.jpg?v=5" alt="改稿中船尾的帆变成米白色"></div></figure></div>
-<h3 class="workflow">每一帧，每一处细节，都可以准确标注。</h3>
+<h3 class="workflow">从单帧到整片，修改意见都有对应的画面。</h3>
 <figure class="deskshot"><a class="zoom" href="shots/desktop.jpg?v=8"><img src="shots/desktop.jpg?v=8" alt="个人审片台，同一帧圈出三张帆，右侧显示五条带图意见" loading="lazy"></a>
 <figcaption>个人版审片台　<span>同一帧可圈多处，每条意见都能回到对应画面。点图放大。</span></figcaption></figure>
 <div class="thirds"><article><strong>01　定位画面</strong><h3>暂停或选择片段</h3><p>打开本机视频，暂停在需要修改的位置。如果修改持续一段时间，分别点「设起点」和「设终点」。</p></article>
@@ -43,16 +43,21 @@
 </section>
 <section id="guide" class="guide"><div class="wrap block">
 <span class="eyebrow">个人版　·　连接 Agent 助手</span>
-<h2>让 Agent 直接读取你的修改意见。</h2>
-<p class="intro">在制作视频的同一段对话里，说「开始审片」打开视频。添加意见后说「审完了」，Agent 助手就能读取对应的画面、时间和要求。</p>
-<div class="assist">
-<div class="conversation"><small>连接后的对话示例</small>
-<p class="mine">开始审片</p>
-<p>已打开《归帆》。在画面上圈出要改的地方，写好后点「添加意见」。</p>
-<p class="mine">审完了</p>
-<p>收到 5 条意见。三个镜头统一船尾帆的颜色，同步调整倒影。去掉山脊上的闪光和飞过主帆的鸟，保留金色波光和远处飞鸟。</p>
-<div class="receipt"><img src="poster.jpg?v=5" alt="" loading="lazy"><div><b>归帆 · 第 1 版</b><small>画面标注　·　时间位置　·　修改要求</small></div></div></div>
-<div class="setup"><h3>首次连接</h3>
+<h2>在 Codex 里说「开始审片」。</h2>
+<p class="intro">在制作视频的对话中打开 CutNote。圈出问题，添加意见。等审片台显示「已同步」，回到原对话说「审完了」。</p>
+<div class="tour" role="group" aria-label="Codex 与 CutNote 交接演示">
+<div class="tourBody">
+<div class="exchange"><div class="speaker">Codex <small>对话示例</small></div>
+<div class="messages"><p class="request"></p><p class="answer"></p></div></div>
+<div class="workbench">
+<div class="speaker"><span><img src="logo.svg?v=3" width="23" height="23" alt=""> CutNote</span><small class="tourState"></small></div>
+<div class="tourFrame"><img class="tourShot" src="poster.jpg?v=5" alt="归帆原片" loading="lazy"><svg viewBox="0 0 960 540" aria-hidden="true"></svg><span class="timecode"></span></div>
+<p class="tourNote"></p></div>
+</div>
+<div class="tourControls"><div class="tourSteps" role="group" aria-label="选择演示步骤"></div><button class="tourPlay" type="button">播放演示</button></div>
+</div>
+<p class="scope">流程演示使用预制改稿，不会调用你的 Codex。实际修改需要助手能访问获准的工程，并具备相应的剪辑工具。</p>
+<div class="onboard"><div class="setup"><h3>首次连接</h3>
 <p>把下方指令发给能在电脑上读写文件、运行命令的 Agent 助手，并告诉它视频在哪个文件夹。指令里已包含助手包地址，通常不用手动下载。</p>
 <div class="actionline"><button class="cta" id="copySetup">复制连接指令</button><a href="downloads/CutNote-Agent.zip" download>下载 Agent 助手包</a></div>
 <textarea id="setupText" hidden readonly aria-label="复制给本机 Agent 助手"></textarea><p id="copyResult" role="status"></p>
@@ -105,4 +110,4 @@
 <small>请勿附带客户资料、未公开影片或审片链接。</small></div>
 <div class="contact-actions"><a class="cta" href="mailto:327529709@qq.com?subject=CutNote%20Enterprise%20%E8%AF%95%E7%94%A8%E4%B8%8E%E4%BC%81%E4%B8%9A%E5%90%88%E4%BD%9C">发送邮件</a>
 <button class="link" id="copyMail" aria-live="polite">复制邮箱</button></div></section>
-<div class="wrap feedback"><b>问题反馈</b><span>请在 GitHub Issues 反馈，留言公开可见。</span><a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%B8%AA%E4%BA%BA%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88&amp;body=%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%0A%0A%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A%E9%A2%84%E6%9C%9F%E4%B8%8E%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%0A%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E5%B8%A6%E7%A7%81%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%B5%84%E6%96%99%E3%80%82">提交反馈</a></div></main><footer class="wrap row"><a href="https://github.com/chenmozhe008/cutnote-personal">CutNote　·　GitHub</a><a href="#top">返回顶部</a></footer></body></html>
+<div class="wrap feedback"><b>问题反馈</b><span>请在 GitHub Issues 反馈，留言公开可见。</span><a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%B8%AA%E4%BA%BA%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88&amp;body=%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%0A%0A%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A%E9%A2%84%E6%9C%9F%E4%B8%8E%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%0A%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E5%B8%A6%E7%A7%81%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%B5%84%E6%96%99%E3%80%82">提交反馈</a></div></main><footer class="wrap row"><a href="https://github.com/chenmozhe008/cutnote-personal">GitHub · cutnote-personal</a><a href="#top">返回顶部</a></footer></body></html>

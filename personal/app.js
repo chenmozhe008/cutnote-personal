@@ -80,7 +80,7 @@ function library() {
   video.removeAttribute('src');
   video.load();
   $('desk').hidden=$('deliver').hidden=true;
-  $('library').hidden=$('import').hidden=false;
+  $('library').hidden=false;
   ++opening;
   $('shelfSearch').value='';
   fillShelf();
@@ -88,7 +88,7 @@ function library() {
 // Rebuildable display index only. Original records remain in IndexedDB v1.
 const summaries=new Map(), summaryPrefix='cutnote:personal:summary:2:';
 function shelfSummary(p){
-  const first=p.versions[0],old=first.demo&&p.id!==sampleId;
+  const first=p.versions[0],old=first.demo&&p.id!==sampleId&&!p.restoredCopy&&p.versions.every(v=>v.demo);
   const visible=!old||p.imported||p.notes.length||p.versions.some(({draft:d})=>
     d.text||d.shapes.length||d.image||d.at!=null||d.start!=null)||p.versions.length>1;
   return {id:p.id,title:first.name,version:p.versions.length,count:p.notes.length,updated:p.updated,old:!!old,visible:!!visible};
@@ -108,7 +108,7 @@ async function buildIndex(){
   for(const id of ids){
     let row;
     try{row=JSON.parse(localStorage.getItem(summaryPrefix+id))}catch{}
-    if(row?.id===id&&typeof row.title==='string'&&typeof row.visible==='boolean')summaries.set(id,row);
+    if(row?.id===id&&!(row.old&&row.version>1)&&typeof row.title==='string'&&typeof row.visible==='boolean')summaries.set(id,row);
     else missing.push(id);
   }
   // Bound peak memory on the first run with older projects.
@@ -137,7 +137,9 @@ let shelf;
 function fillShelf(){
   const list=$('history'), search=$('shelfSearch');
   if(!shelf)shelf=shelfControls(list,'cutnote:personal:trash:1',fillShelf,id=>
-    pendingWrites.size>0||unsavedProjects.has(id));
+    pendingWrites.size>0||unsavedProjects.has(id),()=>{
+      $('backup').value='';$('backup').click();
+    });
   search.oninput=fillShelf;
 
   const bin=shelf.bin(),query=search.value.trim().normalize('NFKC').toLowerCase();
@@ -151,14 +153,12 @@ function fillShelf(){
     icon.setAttribute('aria-hidden','true');
 icon.innerHTML='<svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="3"/><path fill="currentColor" d="M10 7l5 3-5 3Z"/></svg>';
     b.append(icon,element('span',r.title,'spacer'),element('small',r.version+' 版 · '+r.count+' 条意见 ›'));
-    b.onclick=()=>{if(r.old)$('guide').close();openRecord(r.id)};
+    b.onclick=()=>openRecord(r.id);
     return b;
   };
   shelf.render(items,query,card,rows.length-removed,removed);
   search.hidden=!rows.length;
   if(!items.length&&query)list.append(element('p','没有匹配的项目。'));
-  $('olderList').replaceChildren(...[...summaries.values()].filter(r=>r.old&&r.visible).map(card));
-  $('older').hidden=!$('olderList').childElementCount;
   $('projectShelf').hidden=!rows.length;
   $('sampleRow').hidden=hideExample;
 
@@ -175,7 +175,7 @@ function show(p,index,at) {
   origin=null;
   video.pause();
   mode(false);
-  $('library').hidden=$('import').hidden=true;
+  $('library').hidden=true;
   $('desk').hidden=$('deliver').hidden=false;
   $('status').textContent='';
   $('title').textContent=current.name;
@@ -256,10 +256,11 @@ function openMovie(file,isNew=false) {
   p.versions.push(v);
   show(p,p.versions.length-1);
 }
-function pick(action){pending=action;$('movie').value='';$('movie').click()}
+function pick(action){pending=action;$('movie').accept=action==='open'?'video/*,.json':'video/*';$('movie').value='';$('movie').click()}
 $('movie').onchange=()=>{
   const file=$('movie').files[0];
   if(!file)return;
+  if(pending==='open'&&!project&&/\.json$/i.test(file.name))return importBackup(file);
   if(pending==='restore'){
     if(file.name!==current.name||file.size!==current.size)return notify('文件名或大小与原片不同，请核对版本。');
     urls.set(current.id,URL.createObjectURL(file));
@@ -283,14 +284,15 @@ $('version').onchange=()=>show(project,Number($('version').value));
 $('home').onclick=$('back').onclick=library;
 $('help').onclick=()=>{
   video.pause();
-  $('older').hidden=!!project||!$('olderList').childElementCount;
   $('guide').showModal();
 };
 document.ondragover=e=>e.preventDefault();
 document.ondrop=e=>{
   e.preventDefault();
   const f=e.dataTransfer.files[0];
-  if(!project&&f?.type.startsWith('video/'))openMovie(f);
+  if(project||!f)return;
+  if(/\.json$/i.test(f.name))return importBackup(f);
+  if(f.type.startsWith('video/'))openMovie(f);
 };
 function fit(){
   if(!video.videoWidth)return;
@@ -769,18 +771,19 @@ function restore(input){
     check(valid(n.index));
     return {...parse(n),index:n.index,done:n.done===true};
   });
-  return {id:uid(),versions,index:p.index,notes,imported:true};
+  return {id:uid(),versions,index:p.index,notes,imported:true,restoredCopy:true};
 }
-$('import').onclick=()=>{$('guide').close();$('backup').value='';$('backup').click()};
-$('backup').onchange=async()=>{
-  const file=$('backup').files[0];
-  if(!file)return;
+$('backup').onchange=()=>importBackup($('backup').files[0]);
+async function importBackup(file){
+  if(!file||project)return;
+  const initial=opening;
   try{
     const p=restore(JSON.parse(await file.text()));
+    if(project||initial!==opening)return;
     show(p,p.index);
     notify('已导入为独立副本，原项目不变。');
   }catch{notify('无法读取，请使用 CutNote 个人版 JSON 备份。')}
-};
+}
 // Use the bundled, seekable sample on hosts without HTTP byte ranges.
 let loadingSample,loadingBay;
 function sampleClip(v){

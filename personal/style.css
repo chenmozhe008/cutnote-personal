@@ -24,8 +24,8 @@ header button:not(.main),#back,#anchor,#clear{background:transparent;padding:5px
 .welcome p{font-size:17px;margin:20px 0 28px}
 .welcome button{padding:11px 22px}
 #history{margin:14px 0}
-:is(#history,#olderList) button{display:flex;text-align:left;width:100%;padding:16px 0;background:transparent;border-radius:0;border-top:1px solid var(--line);align-items:center;gap:10px}
-#title,:is(#history,#olderList) .spacer{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:610}
+#history button{display:flex;text-align:left;width:100%;padding:16px 0;background:transparent;border-radius:0;border-top:1px solid var(--line);align-items:center;gap:10px}
+#title,#history .spacer{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:610}
 #desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,460px);height:calc(100dvh - 66px);min-height:420px}
 #studio,aside{display:flex;flex-direction:column;min-height:0;min-width:0}
 .bar{padding:9px 18px}
@@ -132,9 +132,7 @@ dialog{padding:18px}
 .welcome p{margin:18px 0 26px;font-size:clamp(14px,1.35vw,17px)}
 #open{border-radius:24px;padding:11px 21px}
 #history{margin:14px 0 0;border-bottom:1px solid var(--line)}
-#history button:hover,#olderList button:hover{color:var(--ink)}
-#older{margin-block:12px;color:var(--ink)}
-#older summary{cursor:pointer;font-size:14px}
+#history button:hover{color:var(--ink)}
 #installControls{border-bottom:0;margin:0}
 #installControls button{background:#eeede9;color:#292824;font-weight:500}
 #installControls b{font-size:14px}
@@ -250,7 +248,6 @@ article.selected{background:#fff3e6}
 #library #hideSample{width:36px;flex:none;font:400 24px/1 system-ui;border-radius:50%;color:#716c66}
 #hideSample:hover{background:#f5f3ee}
 .credits{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding:18px 0;border-top:1px solid var(--line);color:#696663;font-size:13px}
-#guide #import{margin-top:10px;color:var(--ink)}
 @media(max-width:760px){
  #library .welcome{grid-template-columns:1fr;gap:0;min-height:0;padding:24px}
  .reel{display:block;width:80%;max-width:235px;margin:2px auto 22px;grid-row:1;filter:drop-shadow(0 7px 10px #70370815)}

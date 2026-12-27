@@ -35,11 +35,9 @@
   };
   $('home').onclick=()=>{$('help').click()};
   $('handoffHelp').textContent='当前已连接本机助手。添加意见并等待同步后，直接告诉助手“审完了”。';
-  $('guide').querySelectorAll('p')[1].textContent='已添加的意见与标注图会写入本机会话目录。看到“已同步”后，回到启动本次审片的对话，说“审完了”。草稿不会交给助手。';
-  $('guide').querySelectorAll('p')[2].hidden=true;
-  $('guide').querySelectorAll('p')[3].textContent='收到改稿后，可以直接预览。需要核对某处时，添加为新版，再点原意见旁的“对比”。';
-  $('guide').querySelectorAll('h3')[3].textContent='本机会话';
-  $('guide').querySelectorAll('p')[4].textContent='本机服务最多运行 12 小时。结束前请导出 JSON 备份。原片和改稿均须单独保留。';
+  $('guideAgent').textContent='意见和标注图会同步到本机。看到“已同步”后，回到启动审片的对话，说“审完了”。本次会话最多持续 12 小时。';
+  $('guideExport').hidden=true;
+  $('guideCompare').textContent='收到改稿后，可以直接预览。需要核对某处时，添加为新版，再点原意见旁的“对比”。';
   const notice=message=>{progress.hidden=false;progress.textContent=message};
   const failure=()=>{failed=true;status.textContent='同步中断';notice('请先导出 JSON 备份，再核对本机服务。')};
   const synced=()=>{status.textContent=p.notes.length?'已同步':'本机会话'};

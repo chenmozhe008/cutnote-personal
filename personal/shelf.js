@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 // Local shelf only. No writes to project data, shared folders or remote state.
-function shelfControls(list, key, redraw, blocked) {
+function shelfControls(list, key, redraw, blocked, importProject) {
   const node=(tag, label='', cls='')=>{
     const n=document.createElement(tag)
     n.textContent=label;n.className=cls
@@ -53,6 +53,7 @@ function shelfControls(list, key, redraw, blocked) {
     if(!editing){
       if(mode!=='recent')button(bar,'返回最近',()=>goto('recent'))
       if(total>0&&mode==='recent'&&!filter)button(bar,'浏览全部 ('+total+')',()=>goto('all'))
+      if(mode==='all'&&importProject)button(bar,'导入项目',importProject)
       if(!trash()&&removed)button(bar,'最近删除 ('+removed+')',()=>goto('trash'))
       if(shown.length)button(bar,trash()?'选择恢复':'选择删除',()=>{editing=true;redraw()})
     }

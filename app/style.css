@@ -101,3 +101,8 @@ dialog{padding:18px}
 #exchangeError{color:#a32b21}#returned{width:100%;max-height:35vh;background:black;border-radius:12px}
 #editSummary{white-space:pre-wrap}
 @media(max-width:820px){#progress{order:2}}
+#installControls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;padding:18px 0;border-block:1px solid var(--line)}
+#installControls div{margin-right:auto}#installControls small{display:block;margin-top:3px}
+#installControls a{color:var(--ink);text-decoration:none;font-weight:550;padding:6px}
+#installGuide p{margin:15px 0}#installControls button{color:var(--ink);background:#ffeede}
+@media(max-width:540px){#installControls div{flex-basis:100%}}

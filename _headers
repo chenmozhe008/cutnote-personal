@@ -1,0 +1,9 @@
+/app/sw.js
+  Cache-Control: no-cache
+/app/
+  Cache-Control: no-cache
+/downloads/*
+  Content-Disposition: attachment
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

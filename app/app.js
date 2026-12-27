@@ -483,7 +483,7 @@ async function offlineClip(){
     document.head.append(script);
   });
 }
-Promise.all([connect(),offlineClip()]).then(()=>{
+if(!document.querySelector('script[data-session]')) Promise.all([connect(),offlineClip()]).then(()=>{
   if(new URLSearchParams(location.search).get('demo')==='1')openMovie(null);
   else library();
   if(!database)notify('浏览器未开放本机存储。关闭前请下载备份。');

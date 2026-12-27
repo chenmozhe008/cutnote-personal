@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9"><resources>
+<format id="r1" frameDuration="1/25s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)"/>
+
+</resources><library><event name="CutNote"><project name="CutNote · 海岸列车 · 第 1 版">
+<sequence format="r1" duration="300/25s" tcStart="90000/25s" tcFormat="NDF"><spine>
+<gap name="CutNote · 海岸列车 · 第 1 版" offset="90000/25s" start="0s" duration="300/25s">
+<marker start="20/25s" duration="1/25s" value="#01 开场多留半秒，让列车从画外驶入。"/>
+<marker start="81/25s" duration="1/25s" value="#02 太阳周围的光晕柔和一点。"/>
+<marker start="125/25s" duration="1/25s" value="#03 中间的气球改成蓝色，车身保持橙色。"/>
+</gap></spine></sequence></project></event></library></fcpxml>

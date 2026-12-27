@@ -1,0 +1,32 @@
+.first{padding-top:clamp(30px,3.6vw,64px)}.lead{margin-bottom:30px}
+h2{letter-spacing:-.04em}.quick{flex-wrap:wrap}
+.explain,.assist,.exports,.duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.explain{font-size:clamp(17px,1.37vw,20px);margin:28px 0 32px;align-items:start;gap:4%}
+.explain p:first-child{color:#726e66;border-left:3px solid #fab175;padding-left:20px}.explain b{color:#24211c}
+.zoom{display:block;cursor:zoom-in}.zoom img{width:100%;display:block}
+.deskshot img{border-radius:18px;border:1px solid #0001;box-shadow:var(--shadow)}.deskshot figcaption{margin-top:18px}
+.night{color:#fff;background:#171718}.night .block{border:0}.night .eyebrow,.night a:not(.cta){color:#ffb172}
+.night p,.night small{color:#c9c6c1}.night h2{font-size:clamp(34px,4.2vw,62px)}
+.conversation{background:#242426;padding:clamp(18px,3.1vw,44px);border:1px solid #ffffff12;border-radius:26px;box-shadow:0 30px 50px -30px #0008}
+.conversation p{padding:12px 17px;color:#fff;background:#38383b;border-radius:18px 18px 18px 5px;margin:15px 0;max-width:90%;width:fit-content}
+.conversation .mine{margin-left:auto;background:#ff9c4b;color:#29150a;font-weight:600;border-radius:18px 18px 5px}
+.receipt{border-top:1px solid #ffffff20;padding-top:20px;margin-top:26px;display:flex;align-items:center;gap:15px}
+.receipt img{width:32%;border-radius:9px}.setup h3{font-size:22px}.setup p{margin:12px 0}.setup ol{padding:0 0 0 1.35em;line-height:1.7}.setup li{color:#d3d1ce;margin:12px 0}.setup li b{color:white}.setup li::marker{color:#ffad69}
+.actionline{display:flex;align-items:center;gap:24px;margin:22px 0;flex-wrap:wrap}
+#setupText{color:#181818;height:130px;font-size:15px}.setup #copyResult{font-size:14px;color:#ffd9a7}
+.duo{grid-template-columns:1.5fr 1fr;gap:4%;margin:0 auto 62px;max-width:1000px}
+.duo br{display:block}.duo .intro{max-width:510px}.mobile{width:min(76%,290px);margin:auto;border:8px solid #232323;border-radius:34px;overflow:hidden;box-shadow:0 25px 60px -18px #48361b55}
+.pairnotes p{margin:5px 0 23px;max-width:460px}.discussion{border-top:1px solid var(--line);padding-top:42px}.discussion>h3{font-size:clamp(22px,2.3vw,32px);margin:0 0 23px}
+.exports{align-items:start;gap:22px}.exports figure{background:white;border-radius:22px;padding:clamp(16px,2.4vw,32px);box-shadow:var(--shadow)}
+.exports .zoom{border-radius:12px;overflow:hidden;background:#f9f8f6}
+.exports img{object-fit:contain;aspect-ratio:1.15}
+.exports figcaption{font-size:24px;margin:20px 0 4px;letter-spacing:-.03em}.exports p{margin-bottom:12px}
+.timeline,.samplemarks{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:8px;flex-wrap:wrap}
+.timeline{margin-top:42px}.track{margin:18px 0 13px;height:32px;position:relative;background:repeating-linear-gradient(90deg,#ffffff70 0 1px,transparent 1px calc(100% / 48)) 0 0 / 100% 6px no-repeat,#242425;border-radius:7px}
+.track i{position:absolute;width:2px;background:#ff9844;top:0;height:100%}.track i:before{content:'';position:absolute;width:10px;height:10px;transform:rotate(45deg);background:#ff9844;left:-4px;top:-4px}
+.track i:first-child{left:6.67%}.track i:nth-child(2){left:27%}.track i:last-child{left:41.667%}
+.samplemarks{margin-bottom:16px}.samplemarks b{color:var(--accent);font-variant-numeric:tabular-nums}
+#lightbox{background:transparent;padding:0;border:0;max-width:96vw;max-height:94dvh}
+#lightbox::backdrop{background:#090909dd}#lightbox img{display:block;max-width:95vw;max-height:84dvh;border-radius:15px}
+#lightbox button{display:block;margin:0 0 9px auto;background:white;color:#121212;padding:8px 18px;border-radius:30px;font-size:14px}
+@media(max-width:800px){.assist,.exports,.duo,.explain{display:block}.explain p+p{margin-top:14px}.setup{margin-top:35px}.mobile{margin-top:32px;width:min(270px,78%)}.exports figure+figure{margin-top:20px}.samplemarks{display:grid}.discussion .switch button{padding:0 14px}.quick{font-size:13px;gap:12px}.pairnotes{font-size:15px}.night .intro{font-size:16px}.quick a{min-height:38px}.deskshot img{border-radius:9px}.lead{font-size:clamp(13px,3.85vw,18px)}}

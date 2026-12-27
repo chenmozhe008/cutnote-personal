@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob: data:; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; manifest-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob: data:; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon192.png">
+<meta name="theme-color" content="#faf9f6">
+<script src="install.js" defer></script>
 <title>CutNote · 个人版</title>
 <link rel="icon" href="../logo.svg">
 <link rel="stylesheet" href="style.css">
@@ -28,6 +32,11 @@
 <button id="open" class="main">选择本机视频</button>
 <button id="demo">体验示例片</button>
 </div>
+</section>
+<section id="installControls" hidden>
+<div><b>CutNote 个人版</b><small id="readyState" role="status">在线使用</small></div>
+<button id="installApp" hidden>安装到桌面</button>
+<a href="../#guide" target="_blank" rel="noreferrer">连接 Agent</a>
 </section>
 <section>
 <div class="row"><h2>最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
@@ -71,6 +80,11 @@
 </div>
 </aside>
 </main>
+<dialog id="installGuide"><form method="dialog"><button>关闭</button></form>
+<h2>安装 CutNote</h2><p id="installHint"></p>
+<button class="main" id="nativeInstall" hidden>安装个人版</button>
+<p>请使用常用的浏览器和同一用户配置。在线启动时自动检查更新，审片过程中不会刷新。</p>
+<small>浏览器和站点之间的片库相互独立。更换入口前，请先在原片库导出备份并保留视频。</small></dialog>
 <dialog id="photo"><form method="dialog"><button>关闭</button></form><p id="caption"></p><img id="large" alt="放大的批注截图"></dialog>
 <dialog id="editor"><form method="dialog"><button>取消</button></form><h2>编辑意见</h2><textarea id="change" rows="4" maxlength="2000" aria-label="修改意见正文"></textarea><button id="update" class="main">保存修改</button></dialog>
 <dialog id="guide"><form method="dialog"><button>关闭</button></form><h2>个人版使用说明</h2>

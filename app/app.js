@@ -506,7 +506,7 @@ function sampleClip(v){
         document.head.append(script);
       });
     }
-    return loadingBay??=fetch('../film.mp4?v=5').then(async response=>{
+    return loadingBay??=fetch('../film.mp4?v=6').then(async response=>{
       if(!response.ok)throw Error();
       window.bayClip=URL.createObjectURL(await response.blob());
     }).catch(()=>{loadingBay=null});

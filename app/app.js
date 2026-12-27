@@ -92,11 +92,18 @@ function show(p,index,at) {
   $('version').value=String(index);
   $('note').value=current.draft.text;
   const src=source(current);
-  $('reopen').hidden=!!src;
-  if(src) video.src=src;
-  else video.removeAttribute('src');
-  video.load();
+  $('reopen').hidden=!!src||current.demo;
   const v=current;
+  if(src)video.src=src;
+  else{
+    video.removeAttribute('src');
+    if(v.demo)sampleClip().then(()=>{
+      if(v!==current||!project)return;
+      if(window.localClip)video.src=window.localClip;
+      else notify('示例片加载失败，请联网后重试。');
+    });
+  }
+  video.load();
   video.onloadedmetadata=()=>{
     if(v!==current)return;
     fit();
@@ -112,7 +119,7 @@ function show(p,index,at) {
   refresh();
   save();
 }
-function source(v){return v.demo?(window.localClip||'../film.mp4'):urls.get(v.id)}
+function source(v){return v.demo?window.localClip:urls.get(v.id)}
 function openMovie(file,isNew=false) {
   const v={id:uid(), name:file?file.name:'海岸列车 · 示例片', size:file?.size||0,demo:!file,draft:newDraft()};
   if(file)urls.set(v.id, URL.createObjectURL(file));
@@ -474,16 +481,18 @@ $('backup').onchange=async()=>{
     notify('已恢复为独立副本。');
   }catch{notify('无法读取，请使用 CutNote 个人版 JSON 备份。')}
 };
-async function offlineClip(){
-  if(location.protocol!=='file:')return;
-  await new Promise(resolve=>{
+// Use the bundled, seekable sample on hosts without HTTP byte ranges.
+let loadingSample;
+function sampleClip(){
+  return loadingSample??=new Promise(resolve=>{
     const script=document.createElement('script');
-    script.onload=script.onerror=resolve;
+    script.onload=resolve;
+    script.onerror=()=>{loadingSample=null;resolve()};
     script.src='demo.js';
     document.head.append(script);
   });
 }
-if(!document.querySelector('script[data-session]')) Promise.all([connect(),offlineClip()]).then(()=>{
+if(!document.querySelector('script[data-session]')) connect().then(()=>{
   if(new URLSearchParams(location.search).get('demo')==='1')openMovie(null);
   else library();
   if(!database)notify('浏览器未开放本机存储。关闭前请下载备份。');

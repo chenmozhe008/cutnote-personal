@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CutNote 视频审片与修改协作。在画面上标注，汇总修改意见，对照新旧版本。">
 <title>CutNote · 视频审片与修改协作</title>
-<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script>
+<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><script src="demo.js?v=2" defer></script>
 <link rel="stylesheet" href="multi.css"><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg" alt="">CutNote</a>
@@ -16,7 +16,7 @@
 <div id="demo">
 <div class="player">
 <div class="frame" id="frame">
-<video playsinline muted preload="metadata" poster="poster.jpg" src="film.mp4" aria-label="沿海列车，12 秒无声示例片"></video>
+<video playsinline muted preload="metadata" poster="poster.jpg" data-src="film.mp4" aria-label="沿海列车，12 秒无声示例片"></video>
 <canvas id="preview" width="1280" height="720" aria-hidden="true"></canvas>
 <svg id="marks" viewBox="0 0 1000 562.5" aria-hidden="true"><g id="savedMarks"></g><ellipse id="ellipse" hidden/></svg>
 <button class="air" aria-label="圈选左侧热气球"></button>

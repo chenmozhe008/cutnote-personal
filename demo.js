@@ -134,14 +134,35 @@ function setDrawing(on){
  $('draw').setAttribute('aria-pressed',String(on))
  drag=null
 }
+// A static host may return 200 for Range requests and leave the video unseekable.
+// Share one short sample between the player and the frame reader.
+async function sampleURL(){
+ const url=movie.dataset.src||'film.mp4'
+ if(location.protocol==='file:')return url
+ try{
+  const response=await fetch(url)
+  if(!response.ok)throw Error()
+  return URL.createObjectURL(await response.blob())
+ }catch{return url}
+}
+const sample=sampleURL()
+let playPending=false
 async function toggle(){
+ if(!movie.readyState){
+  playPending=!playPending
+  $('status').textContent=playPending?'正在加载示例片…':''
+  return
+ }
  if(!movie.paused){movie.pause();return}
  if(frame.classList.contains('drawing')){setDrawing(false);render()}
  if(movie.ended||movie.currentTime>=11.99)movie.currentTime=0
  try{await movie.play()}catch{ $('status').textContent='视频未能播放，请检查示例片文件。' }
 }
-if(movie.readyState)jump(5)
-else movie.addEventListener('loadedmetadata',()=>jump(pendingTime),{once:true})
+movie.addEventListener('loadedmetadata',()=>{
+ jump(pendingTime)
+ if(playPending){playPending=false;$('status').textContent='';toggle()}
+},{once:true})
+sample.then(url=>{movie.src=url})
 movie.addEventListener('timeupdate',sync)
 movie.addEventListener('seeked',sync)
 movie.addEventListener('play',playUI)
@@ -235,7 +256,7 @@ frame.onpointerup=e=>{
  const shape=oval(e)
  const [x,y,rx,ry]=shape
  const hits=[0,1,2].filter(i=>{
-   const [cx,cy,a,b]=zone(i,movie.currentTime)
+   const [cx,cy,a,b]=zone(i,movie.readyState?movie.currentTime:pendingTime)
    return rx>a*.32&&ry>b*.25&&((cx-x)/rx)**2+((cy-y)/ry)**2<1
  })
  edit(shape,hits.length===1?hits[0]:-1)
@@ -278,7 +299,7 @@ function packet(){
  }
  source.onloadeddata=()=>{source.onloadeddata=null;next()}
  source.onerror=()=>{for(const c of entries.querySelectorAll('canvas'))c.replaceWith('画面加载失败，请重新打开预览。')}
- source.src=movie.currentSrc||movie.src
+ sample.then(url=>{if(reader===source)source.src=url})
  $('packet').showModal();$('packet').scrollTop=0
 }
 $('packet').onclose=()=>{

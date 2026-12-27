@@ -1,7 +1,7 @@
 'use strict'
 const $ = id => document.getElementById(id)
 const movie=document.querySelector('video'), frame=$('frame'), seek=$('seek')
-const original='只把这只改成蓝色，另外两只不动。'
+
 // Geometry shared by the movie and interactive preview. Times are media seconds, 25 fps.
 function flight(i,t){
   const [x,y,size]=[[425,140,.78],[602,108,1],[785,165,.75]][i]
@@ -45,12 +45,19 @@ function zone(i,t){
  return [x/1.28,(y+14*k)/1.28,67*k,78*k]
 }
 const defaults=()=>[
- {time:5,coords:zone(1,5),text:'只把这只气球改成蓝色。',which:1},
- {time:5,coords:[86,161,40,50],text:'点亮灯塔，用暖黄光。',which:3},
- {time:5,coords:[793,336,42,35],text:'车头的灯亮一点，车身颜色不变。',which:4}
+ {time:5,kind:'frame',coords:[86,149,38,39],text:'只让塔顶闪一帧，塔身不变。',which:3},
+ {time:5,kind:'range',start:2,end:6.6,coords:[789,339,38,34],text:'列车过桥时，车灯渐亮再渐暗。',which:4},
+ {time:5,kind:'all',coords:zone(1,5),text:'只把这只气球改蓝，白条和吊篮不变。',which:1}
 ]
-const titles=defaults().map(v=>v.text)
-const edits=()=>notes.filter(n=>n.which>=0&&n.text===titles[Math.max(0,n.which-2)])
+const template=defaults()
+const matches=n=>template.some(t=>n.which===t.which&&n.text===t.text&&n.kind===t.kind&&n.time===t.time&&
+ n.start===t.start&&n.end===t.end&&n.coords.every((c,i)=>c===t.coords[i]))
+const edits=()=>notes.filter(matches)
+function scopeText(n){
+ if(n.kind==='all')return '整片　00:00.00 – 00:12.00'
+ if(n.kind==='range')return '片段　'+stamp(n.start)+' – '+stamp(n.end)
+ return '单帧　'+stamp(n.time)
+}
 let notes=defaults(),draft=null,selected=-1,drag=null,after=false
 let pendingTime=5
 const tick=t=>Math.min(299,Math.round(t*25))
@@ -65,10 +72,15 @@ function halo(x,y,r) {
 }
 function paint(t){
  overlay.clearRect(0,0,1280,720)
- if(after)for(const {which} of edits()){
-  if(which<3)balloon(overlay,which,t,true)
-  if(which===3)halo(155-9*t,189,57)
-  if(which===4)halo(364+129*t,434,42)
+ if(after)for(const n of edits()){
+  if(n.kind==='frame'&&tick(t)===tick(n.time))halo(155-9*t,189,42)
+  if(n.kind==='range'&&t>=n.start&&t<n.end){
+   overlay.save()
+   overlay.globalAlpha=Math.min(1,(t-n.start)/1.6,(n.end-t)/1.6)
+   halo(364+129*t,434,61)
+   overlay.restore()
+  }
+  if(n.kind==='all')balloon(overlay,n.which,t,true)
  }
  targets.forEach((el,i)=>{
   const [x,y,a,b]=zone(i,t)
@@ -164,7 +176,12 @@ movie.addEventListener('loadedmetadata',()=>{
 },{once:true})
 sample.then(url=>{movie.src=url})
 movie.addEventListener('timeupdate',sync)
-movie.addEventListener('seeked',sync)
+movie.addEventListener('seeked',()=>{
+ sync()
+ // Keep the 5 s poster visible until the first seek produces a decoded frame.
+ if(movie.readyState>=2)requestAnimationFrame(()=>requestAnimationFrame(()=>frame.classList.add('ready')))
+})
+movie.addEventListener('playing',()=>frame.classList.add('ready'))
 movie.addEventListener('play',playUI)
 movie.addEventListener('pause',playUI)
 movie.addEventListener('error',()=>{$('status').textContent='示例片无法读取，请检查本地视频文件。'})
@@ -176,41 +193,63 @@ function ring(coords){
 function render(){
  const draw=frame.classList.contains('drawing')
  $('status').textContent=''
- const sample=notes.length===3&&notes.every((n,i)=>n.which===defaults()[i].which&&n.text===titles[i])
- $('prompt').querySelector('h2').textContent=draft?(selected<0?'添加意见':'编辑第 '+(selected+1)+' 条意见'):after?'修改后':sample?'一帧里，三处要改。':notes.length?'共 '+notes.length+' 条修改意见':'在画面上圈出要改的地方'
- $('prompt').querySelector('p').textContent=draw?'按住画面并拖动，圈出要调整的位置。':draft?stamp(draft.time)+' · 可再次圈选来调整位置。':after?'播放视频，看看预设修改在移动画面中的效果。':notes.length?'点意见回看或编辑。点「圈选」继续添加。':'拖动进度条，点「圈选」添加第一条意见。'
+ const sample=notes.length===3&&notes.every((n,i)=>matches(n)&&n.which===template[i].which)
+ $('prompt').querySelector('h2').textContent=draft?(selected<0?'添加意见':'编辑第 '+(selected+1)+' 条意见'):after?'修改后':sample?'同一镜头的三条修改意见':notes.length?'共 '+notes.length+' 条修改意见':'在画面上圈出要改的地方'
+ $('prompt').querySelector('p').textContent=draw?'按住画面并拖动，圈出要调整的位置。':draft?'标注画面 '+stamp(draft.time)+'，可重新圈选。':after?'播放查看车灯变化，暂停后可对比原版。':notes.length?'点意见查看标注，或在画面上继续圈选。':'拖动进度条，点「圈选」添加第一条意见。'
  $('editor').hidden=!draft
- $('act').textContent=draft?(selected<0?'添加意见':'保存修改'):'预览交给 AI 的清单'
+ $('act').textContent=draft?(selected<0?'添加意见':'保存修改'):'预览修改清单'
  $('act').hidden=!draft&&!notes.length
  $('cancel').hidden=!draft
  $('remove').hidden=selected<0
- $('tip').textContent=after?'仅演示预设效果，不执行自定义修改。':'仅供体验，不上传、不调用 AI。'
+ $('tip').textContent=after?'仅展示保留的预设效果。':'互动示例，改稿为预设效果。'
  $('compareDemo').hidden=!!draft||!edits().length
- $('compareDemo').textContent=after?'返回原版':'查看改后'
+ $('compareDemo').textContent=after?'返回原版':'对比改稿'
  $('reset').hidden=!!draft||sample&&!after
  for(const el of targets)el.hidden=!!draft||after
  $('items').hidden=!!draft
  $('items').replaceChildren()
  notes.forEach((n,i)=>{
   const b=document.createElement('button'),label=document.createElement('span'),number=document.createElement('b'),t=document.createElement('time')
-  number.textContent=i+1;t.textContent=stamp(n.time);label.append(t,n.text)
+  number.textContent=i+1;t.textContent=scopeText(n);label.append(t,n.text)
   b.append(number,label);b.title=n.text
   b.onclick=()=>{jump(n.time);edit(n.coords,n.which,i)}
   $('items').append(b)
  })
  shapes()
- if(draft)ring(draft.coords)
+ $('scopeControls').hidden=!draft
+ if(draft){
+  ring(draft.coords)
+  for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===draft.kind))
+  $('interval').hidden=draft.kind!=='range'
+  if(draft.kind==='range'){
+   $('from').value=draft.start
+   $('to').value=draft.end
+  }
+ }
  sync()
+}
+function revealFrame(){
+ const top=document.querySelector('header').getBoundingClientRect().bottom+10
+ const box=frame.getBoundingClientRect()
+ if(box.top<top||box.bottom>innerHeight)window.scrollBy(0,box.top-top)
 }
 function edit(coords,which,i=-1){
  movie.pause()
  after=false
  setDrawing(false)
+ const text=draft?$('note').value:i>=0?notes[i].text:''
+ const previous=draft||(i>=0?notes[i]:null)
+ const time=i>=0?notes[i].time:Math.min(11.96,tick(movie.readyState?movie.currentTime:pendingTime)/25)
+ if(previous?.kind==='range'&&!(time>=previous.start&&time<previous.end)) {
+  render()
+  $('status').textContent='请先回到选定片段内，再调整圈选位置。'
+  return
+ }
  if(!draft)selected=i
- const text=draft?$('note').value:i>=0?notes[i].text:which>=0?titles[0]:''
- draft={coords,which,time:i>=0?notes[i].time:movie.readyState?movie.currentTime:pendingTime}
+ draft={kind:'frame',...previous,coords,which,time}
  $('note').value=text
  render()
+ if(i>=0)revealFrame()
 }
 function finish(){
  setDrawing(false);draft=null;selected=-1;after=false;render()
@@ -220,6 +259,18 @@ targets.forEach((el,i)=>{el.onclick=()=>{
  const k=notes.findIndex(n=>n.which===i&&tick(n.time)===tick(now))
  edit(k<0?zone(i,now):notes[k].coords,i,k)
 }})
+for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>{
+ if(!draft||draft.kind===b.dataset.kind)return
+ draft.kind=b.dataset.kind
+ if(draft.kind==='range'){
+  draft.start=Math.max(0,tick(draft.time)-25)/25
+  draft.end=Math.min(300,tick(draft.time)+25)/25
+ }else{delete draft.start;delete draft.end}
+ render()
+}
+for(const id of ['from','to'])$(id).oninput=()=>{
+ if(draft?.kind==='range')draft[id==='from'?'start':'end']=$(id).valueAsNumber
+}
 $('cancel').onclick=finish
 $('remove').onclick=()=>{notes.splice(selected,1);finish()}
 $('reset').onclick=()=>{notes=defaults();jump(5);finish()}
@@ -228,6 +279,14 @@ $('act').onclick=()=>{
  if(!draft){packet();return}
  const text=$('note').value.trim()
  if(!text){$('status').textContent='请填写修改意见。';$('note').focus();return}
+ if(draft.kind==='range'){
+  const a=$('from').valueAsNumber,b=$('to').valueAsNumber
+  if(!(a>=0&&a<=draft.time&&b>draft.time&&b<=12&&$('from').validity.valid&&$('to').validity.valid)){
+   $('status').textContent='片段须包含标注帧 '+stamp(draft.time)+'。起止时间为 0 至 12 秒，每帧 0.04 秒。'
+   return
+  }
+  draft.start=a;draft.end=b
+ }
  const add=selected<0
  notes[add?notes.length:selected]={...draft,text}
  finish()
@@ -235,6 +294,7 @@ $('act').onclick=()=>{
 }
 $('draw').onclick=()=>{
  movie.pause();after=false;setDrawing(!frame.classList.contains('drawing'));render()
+ if(frame.classList.contains('drawing'))revealFrame()
 }
 function point(e){
  const box=frame.getBoundingClientRect()
@@ -262,6 +322,10 @@ frame.onpointerup=e=>{
  edit(shape,hits.length===1?hits[0]:-1)
 }
 frame.onpointercancel=e=>{if(drag?.id===e.pointerId){setDrawing(false);render()}}
+// Keep local source previews usable without a directory index.
+if(location.protocol==='file:'){
+ for(const a of document.querySelectorAll('a[href^="app/"]'))a.href=a.href.replace(/app\/(?=\?|$)/,'app/index.html')
+}
 let reader
 function packet(){
  movie.pause()
@@ -275,7 +339,7 @@ function packet(){
   const fig=document.createElement('figure'),c=document.createElement('canvas'),caption=document.createElement('figcaption'),t=document.createElement('time')
   c.width=640;c.height=360
   c.setAttribute('aria-label','标注画面 '+(i+1))
-  t.textContent='No. '+(i+1)+'　'+stamp(n.time)
+  t.textContent=(i+1)+'　'+scopeText(n)
   caption.append(t,n.text)
   fig.append(c,caption);entries.append(fig)
   queue.push({n,c})
@@ -311,8 +375,8 @@ render()
 function view(client){
  $('internal').setAttribute('aria-pressed',String(!client))
  $('external').setAttribute('aria-pressed',String(client))
- const data=client?['客户仅查看获邀版本。','发片人设置权限和有效期，预览客户视角后再分享个人链接。客户可在手机或电脑上按权限反馈，只能看到自己的意见和相关回复。',[['客户','两边的热气球保留橙色。'],['回复','已确认，只调整中间这只的颜色。']],'本次邀请','第 1 版 · 可批注 · 有效期 3 天。内部讨论及其他客户意见不可见。']:
- ['同一处画面，三条意见。','同事在同一帧提出不同建议。负责人结合原意，确认改什么、保留什么。剪辑师按已确认的清单执行，改稿后再逐条验收。',[['制片','三只热气球太像了，想突出中间这只。'],['运营','把中间那只放大一点？'],['设计','再放大会碰到画面上沿，换个颜色就好。']],'负责人确认的方案','只把中间的热气球改成蓝色，大小、位置和飞行路线不变。']
+ const data=client?['客户只看本次分享的版本','客户只看到自己的意见和相关回复。团队内部讨论以及其他客户的意见均不可见。',[['客户','两边的热气球保留橙色。'],['回复','已确认，只调整中间这只的颜色。']],'本次邀请','第 1 版 · 可批注 · 有效期 3 天。内部讨论及其他客户意见不可见。']:
+ ['三位同事对同一处画面提出建议','各条意见都保留原文和对应画面。负责人确认最终要求，剪辑师按清单修改，团队再逐条验收。',[['制片','三只热气球太像了，想突出中间这只。'],['运营','把中间那只放大一点？'],['设计','再放大会碰到画面上沿，换个颜色就好。']],'最终修改要求','只把中间的热气球改成蓝色，大小、位置和飞行路线不变。']
  $('context').querySelector('h3').textContent=data[0]
  $('context').querySelector('p').textContent=data[1]
  $('quotes').replaceChildren(...data[2].map(([author,text])=>{

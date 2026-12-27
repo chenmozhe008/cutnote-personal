@@ -1,8 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" role="img" aria-label="CutNote 日光橙">
-<defs><linearGradient id="sun" x1=".08" y1="0" x2=".83" y2="1"><stop stop-color="#FFD782"/><stop offset=".49" stop-color="#FF9C43"/><stop offset="1" stop-color="#F57535"/></linearGradient></defs>
-<rect width="1254" height="1254" rx="300" fill="url(#sun)"/>
-<g fill="#fff">
-<path d="M744 258 C503 161 225 350 225 622 C225 838 397 1010 612 1010 C772 1010 911 917 976 773" stroke="#fff" stroke-width="105" stroke-linecap="round" fill="none"/>
-<path d="M506 646 710 436A74 74 0 0 1 814 541L613 751ZM499 668 592 759 482 807Q456 814 462 788Z"/>
-<path d="M938 235 Q952 316 1028 328 Q952 340 938 421 Q924 340 848 328 Q924 316 938 235"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="CutNote · 开口 C">
+<defs><linearGradient id="sun" x1=".1" y1="0" x2=".82" y2="1"><stop stop-color="#FFD37B"/><stop offset=".49" stop-color="#FF993D"/><stop offset="1" stop-color="#F56D27"/></linearGradient></defs>
+<rect width="100" height="100" rx="24" fill="url(#sun)"/>
+<g fill="currentColor" color="white"><path d="M71 28A30 30 0 1 0 47 80" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path transform="translate(46 49) scale(1)" d="M-8 -10Q-8 -14 -4 -12L12 -2 Q15 0 12 2L-4 12Q-8 14 -8 10Z"/><g transform="translate(58 74) rotate(43) scale(1.19)"><rect x="-5.4" y="-31" width="10.8" height="24" rx="3.2"/><path d="M-5 -5.5H5L1 1Q0 2 -1 1Z"/></g></g></svg>

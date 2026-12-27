@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Bump the build id with each shell change. Only cache these local public assets.
-const base=new URL('./',self.location.href),prefix='cutnote-shell-'+base.pathname+'-',build=prefix+'20261227.6';
-const files=['./','app.js','install.js','exchange.js','style.css','../logo.svg','manifest.webmanifest','icon192.png','icon512.png'];
+const base=new URL('./',self.location.href),prefix='cutnote-shell-'+base.pathname+'-',build=prefix+'20261227.7';
+const files=['./','app.js','install.js','exchange.js','style.css','../logo.svg','../poster.jpg','manifest.webmanifest','icon192.png','icon512.png'];
 const assets=files.map(f=>new URL(f,base).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);

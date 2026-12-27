@@ -67,6 +67,7 @@ function save(p=project) {
 }
 addEventListener('pagehide',()=>save());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+const sampleId='cutnote-bay-example-v1';
 function library() {
   save();
   project=null;
@@ -77,13 +78,25 @@ function library() {
   $('desk').hidden=$('deliver').hidden=true;
   $('library').hidden=$('import').hidden=false;
   $('history').replaceChildren();
+  $('olderList').replaceChildren();
   for(const p of [...projects.values()].sort((a,b)=>b.updated-a.updated)) {
     const b=element('button','');
     b.append(element('span',p.versions[0].name,'spacer'),element('small',p.versions.length+' 版 · '+p.notes.length+' 条意见 ›'));
     b.onclick=()=>show(p,p.index);
-    $('history').append(b);
+    // Only the canonical example belongs in Recents. Keep old annotations reachable.
+    if(p.versions[0].demo&&p.id!==sampleId){
+      const authored=p.notes.length||p.versions.length>1||p.versions.some(({draft:d})=>
+        d.text||d.shapes.length||d.image||d.at!=null||d.start!=null);
+      if(authored||p.imported)$('olderList').append(b);
+    }else $('history').append(b);
   }
-  if(!projects.size)$('history').textContent='暂无本机记录';
+  $('older').hidden=!$('olderList').childElementCount;
+  if(!$('history').childElementCount){
+    const row=element('button','');
+    row.append(element('span','归帆 · 示例片','spacer'),element('small','查看 3 条示例意见 ›'));
+    row.onclick=openExample;
+    $('history').append(row);
+  }
 }
 function show(p,index,at) {
   if(project)save();
@@ -105,6 +118,7 @@ function show(p,index,at) {
   const src=source(current);
   $('reopen').hidden=!!src||current.demo;
   const v=current;
+  if(p.id===sampleId&&v===p.versions[0])loadExampleImages(p,v);
   if(src)video.src=src;
   else{
     video.removeAttribute('src');
@@ -131,9 +145,48 @@ function show(p,index,at) {
   save();
 }
 function source(v){return v.demo?(v.sample==='bay'?window.bayClip:window.localClip):urls.get(v.id)}
+function openExample(){
+  const existing=projects.get(sampleId);
+  if(existing){show(existing,existing.index);return}
+  const version={id:uid(),name:'归帆 · 示例片',sample:'bay',size:0,demo:true,draft:newDraft()};
+  const mark=(text,at,start,end,cx,cy,rx,ry)=>({text,at,start,end,index:0,image:'',done:false,
+    shapes:[[cx/960,cy/540,rx/960,ry/540]]});
+  const notes=[
+    mark('落日边缘闪了一帧白光，去掉这道光。',1.52,null,null,687,249,47,27),
+    mark('只去掉飞过主帆的这只鸟，保留上面的两只。',5.2,3.32,6.64,489,222,43,25),
+    mark('船尾这张帆换成米白色，另外两张保留红色。',1.28,0,10,300,294,45,69)
+  ];
+  show({id:sampleId,versions:[version],index:0,notes},0,1.28);
+}
+// Decode the sample in a separate player. Creating thumbnails never seeks the editor.
+let examplePending=false;
+async function loadExampleImages(p,v){
+  const missing=p.notes.slice(0,3).filter(n=>!n.image);
+  if(!missing.length||examplePending)return;
+  examplePending=true;
+  const clip=document.createElement('video');
+  clip.muted=true;clip.playsInline=true;clip.preload='auto';
+  const once=event=>new Promise((ok,fail)=>{
+    const done=e=>{clearTimeout(timer);clip.removeEventListener(event,done);clip.removeEventListener('error',done);
+      if(e?.type===event)ok();else fail()};
+    const timer=setTimeout(done,10000);
+    clip.addEventListener(event,done);clip.addEventListener('error',done);
+  });
+  try{
+    await sampleClip(v);
+    if(!source(v))return;
+    clip.src=source(v);await once('loadedmetadata');
+    for(const n of missing){
+      clip.currentTime=n.at;await once('seeked');
+      n.image=capture(n,clip);
+    }
+    if(project===p){renderNotes();save()}
+  }catch{/* Text, timestamps and vector annotations remain usable. */}
+  finally{clip.removeAttribute('src');clip.load();examplePending=false}
+}
 function openMovie(file,isNew=false) {
-  const v={id:uid(), name:file?file.name:'归帆 · 示例片',sample:file?undefined:'bay', size:file?.size||0,demo:!file,draft:newDraft()};
-  if(file)urls.set(v.id, URL.createObjectURL(file));
+  const v={id:uid(),name:file.name,size:file.size,demo:false,draft:newDraft()};
+  urls.set(v.id,URL.createObjectURL(file));
   const p=isNew?project:{id:uid(),versions:[],notes:[]};
   p.versions.push(v);
   show(p,p.versions.length-1);
@@ -151,7 +204,7 @@ $('movie').onchange=()=>{
 $('reopen').onclick=()=>pick('restore');
 $('open').onclick=()=>pick('open');
 $('addVersion').onclick=()=>pick('next');
-$('demo').onclick=()=>openMovie(null);
+$('demo').onclick=openExample;
 $('version').onchange=()=>show(project,Number($('version').value));
 $('home').onclick=$('back').onclick=library;
 $('help').onclick=()=>{video.pause();$('guide').showModal()};
@@ -188,7 +241,7 @@ function paint(shapes){
   marks.replaceChildren();
   for(const [x,y,rx,ry] of shapes){
     const e=document.createElementNS(marks.namespaceURI,'ellipse');
-    for(const [k,v] of Object.entries({cx:x*1000,cy:y*1000,rx:rx*1000,ry:ry*1000,fill:'none',stroke:'#ff7020','stroke-width':3,'vector-effect':'non-scaling-stroke'}))e.setAttribute(k,v);
+    for(const [k,v] of Object.entries({cx:x*1000,cy:y*1000,rx:rx*1000,ry:ry*1000,fill:'none',stroke:preview?'#fffde3':'#ff7020','stroke-width':preview?2.5:3,'vector-effect':'non-scaling-stroke'}))e.setAttribute(k,v);
     marks.append(e);
   }
 }
@@ -212,16 +265,17 @@ function refresh(){
   }
 }
 for(const name of ['timeupdate','seeked','loadeddata','emptied'])video.addEventListener(name,refresh);
-function capture(d){
-  if(!ready()||Math.abs(d.at-video.currentTime)>.02)return '';
+function capture(d,clip=video){
+  if(clip.readyState<2||clip.seeking||Math.abs(d.at-clip.currentTime)>.02)return '';
   try{
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-    const scale=Math.min(1,960/Math.max(video.videoWidth,video.videoHeight));
-    const w=canvas.width=Math.round(video.videoWidth*scale),h=canvas.height=Math.round(video.videoHeight*scale);
-    ctx.drawImage(video,0,0,w,h);
+    const scale=Math.min(1,960/Math.max(clip.videoWidth,clip.videoHeight));
+    const w=canvas.width=Math.round(clip.videoWidth*scale),h=canvas.height=Math.round(clip.videoHeight*scale);
+    ctx.drawImage(clip,0,0,w,h);
     for(const [x,y,rx,ry] of d.shapes){
       ctx.beginPath();ctx.ellipse(x*w,y*h,rx*w,ry*h,0,0,2*Math.PI);
-      ctx.strokeStyle='#ff7020';ctx.lineWidth=4;ctx.stroke();
+      if(clip!==video){ctx.strokeStyle='#342010a6';ctx.lineWidth=6;ctx.stroke()}
+      ctx.strokeStyle=clip!==video?'#fffde3':'#ff7020';ctx.lineWidth=clip!==video?3:4;ctx.stroke();
     }
     return canvas.toDataURL('image/jpeg',.8);
   }catch{return ''}
@@ -303,17 +357,49 @@ $('save').onclick=()=>{
   if(!d.image)notify('已记录时间和文字，未附截图。');
 };
 
+function timeline(){
+  const ticks=$('ticks');
+  ticks.replaceChildren();
+  if(!project||!Number.isFinite(video.duration)||!video.duration)return;
+  const pct=t=>Math.min(100,100*t/video.duration);
+  for(const n of project.notes){
+    if(n.index!==project.index)continue;
+    const tick=element('i','',n.start===null?'point':'range');
+    tick.style.left=pct(n.start??n.at)+'%';
+    if(n.start!==null){
+      tick.style.width=Math.max(0,pct(n.end)-pct(n.start))+'%';
+      if(n.start===0&&n.end>=video.duration-.01)tick.classList.add('whole');
+    }
+    if(n.done)tick.classList.add('passed');
+    if(n===preview)tick.classList.add('selected');
+    ticks.append(tick);
+  }
+}
+video.addEventListener('loadedmetadata',timeline);
+video.addEventListener('emptied',timeline);
 function renderNotes(){
+  timeline();
   const list=$('list');
+  list.classList.toggle('example',project.id===sampleId);
   list.replaceChildren();
   if(!project.notes.length)list.append(element('p','暂停视频，写下第一条意见。'));
   for(const n of project.notes){
     const article=element('article','',n.done?'done':'');
     const row=element('div','','row');
-    const title=element('button','第 '+(n.index+1)+' 版 · '+position(n),'where spacer');
+    const sample=project.versions[n.index].sample==='bay';
+    const scopeLabel=sample?(n.start===null?'单帧 · '+time(n.at):n.start===0&&n.end===10?'整片 · 10 秒':'片段 · '+position(n)):position(n);
+    const title=element('button',(sample&&project.versions.length===1?'':'第 '+(n.index+1)+' 版 · ')+scopeLabel,'where spacer');
+    if(preview===n)article.classList.add('selected');
     title.onclick=()=>{
-      show(project,n.index,n.at);
-      preview=n;refresh();
+      if(n.index===project.index&&ready()){
+        mode(false);seek(n.at);
+      }else show(project,n.index,n.at);
+      preview=n;
+      if(article.isConnected){
+        list.querySelector('.selected')?.classList.remove('selected');
+        article.classList.add('selected');
+      }else renderNotes();
+      timeline();refresh();
       if(!source(current))notify('请重新选择原片以查看对应画面。');
       $('stage').scrollIntoView({block:'nearest'});
     };
@@ -334,7 +420,7 @@ function renderNotes(){
     const actions=element('div','','row');
     const label=element('label',''),box=document.createElement('input');
     box.type='checkbox';box.checked=n.done;
-    box.onchange=()=>{n.done=box.checked;article.classList.toggle('done',n.done);save()};
+    box.onchange=()=>{n.done=box.checked;article.classList.toggle('done',n.done);timeline();save()};
     const state=element('span',n.done?'已通过':'标为通过');
     box.addEventListener('change',()=>state.textContent=box.checked?'已通过':'标为通过');
     label.append(box,state);
@@ -351,7 +437,9 @@ function renderNotes(){
       compare.onclick=()=>compareNote(n);
       actions.append(compare);
     }
-    article.append(row,element('p',n.text||'见画面圈选'),actions);
+    const body=element('p',n.text||'见画面圈选');
+    if(sample){body.classList.add('sampleText');body.onclick=title.onclick}
+    article.append(row,body,actions);
     list.append(article);
   }
 }
@@ -480,7 +568,7 @@ function restore(input){
     check(valid(n.index));
     return {...parse(n),index:n.index,done:n.done===true};
   });
-  return {id:uid(),versions,index:p.index,notes};
+  return {id:uid(),versions,index:p.index,notes,imported:true};
 }
 $('import').onclick=()=>{$('backup').value='';$('backup').click()};
 $('backup').onchange=async()=>{
@@ -520,7 +608,7 @@ function sampleClip(v){
   });
 }
 if(!document.querySelector('script[data-session]')) connect().then(()=>{
-  if(new URLSearchParams(location.search).get('demo')==='1')openMovie(null);
+  if(new URLSearchParams(location.search).get('demo')==='1')openExample();
   else library();
   if(!database)notify('浏览器未开放本机存储。关闭前请下载备份。');
 });

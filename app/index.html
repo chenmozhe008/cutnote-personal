@@ -26,23 +26,24 @@
 </header>
 <main id="library">
 <section class="welcome">
-<h1>打开视频，<br>圈出要改的地方。</h1>
-<p>原片留在你的设备上。每条意见都能定位到相应画面。</p>
-<div class="row">
-<button id="open" class="main">选择本机视频</button>
-<button id="demo">打开示例片《归帆》</button>
-</div>
+<div class="intro"><h1>打开视频，<br>圈出要改的地方。</h1>
+<p>暂停画面，圈选细节，写下修改意见。<br>视频和批注都留在本机。</p>
+<button id="open" class="main">选择本机视频</button></div>
+<button id="demo" aria-label="打开归帆示例项目，查看单帧、片段和整片意见">
+<span class="demoCaption"><span><strong>归帆</strong><span class="sampleScope">示例项目　·　单帧、片段与整片批注</span></span>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="white"/><path d="M13 20H27M21 14L27 20L21 26" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+</section>
+<section>
+<div class="row"><h2>最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
+<div id="history"></div>
+<details id="older" hidden><summary>以前的示例与备份副本</summary><div id="olderList"></div></details>
+<p class="storageHint">重新打开本机项目时，请再次选择原片。导入个人版 JSON 备份会新建副本。</p>
 </section>
 <section id="installControls" hidden>
 <div><b>CutNote 个人版 · 2.0.1</b><small id="readyState" role="status">在线使用</small></div>
 <button id="checkUpdate" hidden>检查更新</button>
 <button id="installApp" hidden>安装到桌面</button>
 <a href="../#guide" target="_blank" rel="noreferrer">连接 Agent 助手</a>
-</section>
-<section>
-<div class="row"><h2>最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
-<div id="history"></div>
-<p>重新打开本机项目时，请再次选择原片。导入个人版 JSON 备份会新建副本，不会覆盖现有项目。</p>
 </section>
 </main>
 <main id="desk" hidden>
@@ -59,7 +60,7 @@
 <button id="reopen" hidden>重新选择原片</button>
 </div>
 <div id="transport">
-<div class="row"><time id="now">00:00.00</time><input id="seek" type="range" aria-label="播放进度" min="0" max="1" value="0" step="0.001"><time id="end">00:00.00</time></div>
+<div class="row"><time id="now">00:00.00</time><div class="track"><input id="seek" type="range" aria-label="播放进度" min="0" max="1" value="0" step="0.001"><div id="ticks" aria-hidden="true"></div></div><time id="end">00:00.00</time></div>
 <div class="row tools">
 <button id="play" aria-label="播放">▶</button>
 <button id="start">设起点</button>

@@ -6,6 +6,13 @@ const vid=all('.stage video'),versions=all('.versions button'),overlay=one('.sta
 const play=one('#play'),pos=one('#pos'),clock=one('#clock'),meta=one('.bayHint')
 const stamp=t=>'00:'+t.toFixed(2).padStart(5,'0')
 const marks=window.cutnoteExample
+const stage=one('.stage'),preview=one('#preview'),cover=one('#preview img')
+const compact=matchMedia('(max-width: 820px)').matches||navigator.connection?.saveData
+let loadingTimer
+function loading(v){
+ clearTimeout(loadingTimer)
+ loadingTimer=setTimeout(()=>{if(v===active()&&(v.readyState<2||v.seeking))stage.toggleAttribute('data-loading',true)},260)
+}
 // Keep a drag that started in the headline within the copy, without blocking normal text selection.
 const lead=one('.lead'),headline=one('.first h1')
 let selecting=false
@@ -65,7 +72,16 @@ function annotate(t,v){
 }
 const active=()=>vid[index]
 function update(){
- const v=active(),t=v.readyState?v.currentTime:target
+ const v=active(),ready=v.readyState>=2&&!v.seeking,t=ready?v.currentTime:target
+ if(ready){
+   clearTimeout(loadingTimer)
+   stage.removeAttribute('data-loading')
+   preview.hidden=true
+   vid.forEach(el=>el.style.visibility=el===v?'visible':'hidden')
+ }
+ // Only draw on a decoded frame, or on the matching initial still.
+ const initial=!preview.hidden&&cover.complete&&cover.naturalWidth&&index===0&&frame(t)===frame(marks[0].at)
+ stage.toggleAttribute('data-ready',!!(ready||initial))
  clock.textContent='00:'+t.toFixed(2).padStart(5,'0');pos.value=t
  play.setAttribute('aria-label',v.paused?(range()?'播放片段':'播放'):'暂停')
  play.querySelector('path').setAttribute('d',v.paused?'M4 2L18 10 4 18Z':'M3 2H8V18H3ZM12 2H17V18H12Z')
@@ -79,8 +95,9 @@ function update(){
 function stopClock(){++runId;cancelAnimationFrame(rangeFrame)}
 function jump(i,t){
  stopClock();active().pause();target=t;index=i
- vid.forEach((v,j)=>{v.style.visibility=i===j?'visible':'hidden'})
- const v=active();if(v.readyState)v.currentTime=t;else loadClip(v)
+ const v=active()
+ if(v.readyState&&!v.error){v.currentTime=t;loading(v)}
+ else if(i!==0||frame(t)!==frame(marks[0].at)||preview.hidden)loadClip(v)
  update()
 }
 notes.forEach((b,i)=>b.onclick=()=>{
@@ -88,7 +105,7 @@ notes.forEach((b,i)=>b.onclick=()=>{
  jump(0,range()?.start??marks[i].at)
  if(i===3){
    meta.textContent='点「试听原片」听近景配乐，再点「改稿」试听降低 8 分贝的效果。'
-   loadClip(vid[1]);return
+   return
  }
  meta.textContent=range()?'点画面播放所选片段，到终点自动暂停。':'点「改稿」查看同一帧的修改效果。'
 })
@@ -110,35 +127,39 @@ pos.oninput=()=>{
 vid.forEach(v=>{
  v.onloadedmetadata=()=>{if(v===active())v.currentTime=target}
  for(const e of ['pause','play','seeked','timeupdate','loadeddata'])v.addEventListener(e,update)
- v.onerror=()=>{meta.textContent='视频未能加载，请检查网络后点播放重试。'}
+ v.onerror=()=>{
+   if(v!==active())return
+   clearTimeout(loadingTimer);stage.removeAttribute('data-loading')
+   meta.textContent='视频未能加载，请检查网络后点播放重试。'
+ }
 })
 // Use a local blob so frame seeks also work on hosts without range requests.
 async function loadClip(v){
+ loading(v)
  if(v.src&&!v.error)return
  if(v.pending)return v.pending
- const wait=setTimeout(()=>{if(v===active())meta.textContent='正在加载高清样片…'},450)
- v.addEventListener('loadeddata',()=>{
-  clearTimeout(wait)
-  if(v===active()&&meta.textContent.includes('加载高清'))meta.textContent=index?'点「原片」回看同一帧。':'点一条意见查看位置，再切换到「改稿」对比。'
- },{once:true})
- v.addEventListener('error',()=>clearTimeout(wait),{once:true})
+ v.preload='auto'
+ const src=compact?v.dataset.mobile:v.dataset.src
  v.pending=(async()=>{
-  if(location.protocol==='file:'){v.src=v.dataset.src;return}
-  try{
-   const response=await fetch(v.dataset.src)
-   if(!response.ok)throw Error()
-   v.src=URL.createObjectURL(await response.blob())
-  }catch{v.src=v.dataset.src}
+   if(location.protocol==='file:'){v.src=src;return}
+   try{
+     const response=await fetch(src)
+     if(!response.ok)throw Error()
+     v.src=URL.createObjectURL(await response.blob())
+   }catch{v.src=v.dataset.src}
+   v.load()
  })()
- await v.pending;v.pending=null
+ try{await v.pending}finally{v.pending=null}
 }
-loadClip(active())
+cover.addEventListener('load',update)
+cover.addEventListener('error',()=>{if(!active().src)loadClip(active())})
+if(cover.complete&&!cover.naturalWidth)loadClip(active())
 async function playback(whole=false,fromButton=false){
  const v=active()
  stopClock()
  if(!whole&&!v.paused){v.pause();return}
  if(selected===3&&!whole&&fromButton)audible(true)
- if(whole){selected=-1;v.pause();meta.textContent='正在播放整片，选择意见可定位到相应画面。'}
+ if(whole){selected=-1;target=0;v.pause();meta.textContent='正在播放整片，选择意见可定位到相应画面。'}
  const m=range(),run=runId
  try{
    if(!v.src||v.error)await loadClip(v)
@@ -175,7 +196,10 @@ function compare(){
 }
 wipe.oninput=compare
 wipeControl.onclick=()=>{wipe.value=+wipe.value<50?93:0;compare()}
-Ink.paint(one('.compareView canvas'),marks[1].shapes)
+const before=one('.compareView img')
+function paintComparison(){Ink.paint(one('.compareView canvas'),marks[1].shapes)}
+if(before.complete&&before.naturalWidth)paintComparison()
+else before.addEventListener('load',paintComparison,{once:true})
 compare()
 // Pausable, seekable 15-second illustration. No user data or Agent connection.
 function initTour(){
@@ -238,24 +262,16 @@ const $=id=>document.getElementById(id)
 if(location.protocol==='file:'){
  for(const a of document.querySelectorAll('a[href^="personal/"]'))a.href=a.href.replace(/personal\/(?=\?|$)/,'personal/index.html')
 }
-const teamView=[$('context').querySelector('h3').textContent,$('context').querySelector('p').textContent,
- [...$('quotes').children].map(el=>[el.firstElementChild.textContent,el.lastChild.textContent]),
- $('decision').firstElementChild.textContent,$('decision').lastElementChild.textContent]
+const clientCopy=[$('context').querySelector('b').textContent,$('context').querySelector('p').textContent]
 function view(client){
  $('internal').setAttribute('aria-pressed',String(!client))
  $('external').setAttribute('aria-pressed',String(client))
- const data=client?['客户只看本次分享的版本','客户只看到自己的意见和相关回复。团队内部讨论以及其他客户的意见均不可见。',[['客户','能听一下近景配乐调低后的效果吗？'],['回复','已经调低了 8 分贝，请从近景开始试听。']],'本次邀请','第 1 版 · 可批注 · 有效期 3 天。内部讨论及其他客户意见不可见。']:teamView
- $('context').querySelector('h3').textContent=data[0]
- $('context').querySelector('p').textContent=data[1]
- $('quotes').replaceChildren(...data[2].map(([author,text])=>{
-  const line=document.createElement('div'),b=document.createElement('b')
-  b.textContent=author;line.append(b,text);return line
- }))
- $('decision').firstElementChild.textContent=data[3]
- $('decision').lastElementChild.textContent=data[4]
+ const [title,description]=client?clientCopy:['负责人汇总团队和客户的反馈','核对客户原话和团队内部意见，确认哪些修改需要执行。新版本要单独分享。']
+ $('context').querySelector('b').textContent=title
+ $('context').querySelector('p').textContent=description
 }
-if($('internal'))$('internal').onclick=()=>view(false)
-if($('external'))$('external').onclick=()=>view(true)
+$('internal').onclick=()=>view(false)
+$('external').onclick=()=>view(true)
 
 $('copyMail').onclick=async()=>{
  const button=$('copyMail'),address=decodeURIComponent(document.querySelector('#contact a[href^="mailto:"]').pathname)

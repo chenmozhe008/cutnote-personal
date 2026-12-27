@@ -269,3 +269,7 @@ article.selected{background:#fff3e6}
 #installGuide li+li{margin-top:6px}
 #installGuide #nativeInstall{display:block;width:100%;margin-top:22px;min-height:44px}
 #projectShelf{margin-bottom:28px}
+
+.credits #trialLink{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--ink);font-weight:560;text-decoration:none}
+.credits #trialLink:hover{text-decoration:underline}
+@media(max-width:760px){.credits #trialLink{order:-1;flex-basis:100%;justify-content:center}}

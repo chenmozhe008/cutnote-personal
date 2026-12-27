@@ -26,19 +26,21 @@
 
 ## 把意见交给 Agent
 
-[首次连接](https://cutnote-studio.pages.dev/#guide) 时，把官网的连接指令发给能读写本机文件、运行 Node.js 20 或更高版本的 Agent，例如 Codex、Antigravity 或 WorkBuddy。也可直接[下载 Agent 助手包](https://cutnote-studio.pages.dev/downloads/CutNote-Agent.zip)，按[使用指南](AGENT-GUIDE.md)配置。
+[首次连接](https://cutnote-studio.pages.dev/#guide) 时，把官网的连接指令发给能读写本机文件、运行 Node.js 20 或更高版本的 Agent，例如 Codex、Antigravity 或 WorkBuddy。指令会让 Agent 优先复用已有助手，缺少时再下载。若 Agent 无法下载，请手动[下载 Agent 助手包](https://cutnote-studio.pages.dev/downloads/CutNote-Agent.zip)，按[使用指南](AGENT-GUIDE.md)配置。
 
 1. **「开始审片」**　视频做好后，在原对话里说这句话。Agent 打开 CutNote，你在画面上标注意见，等待「已同步」。
 2. **「审完了」**　Agent 读取待处理意见和截图，按授权继续修改。「Agent 已读」表示意见已送达。看到「收到改稿」后，点开预览。
 
-CutNote 负责交接。实际修改取决于 Agent 可用的工具、素材和授权。你也可以自己修改，或在「分享与导出」中下载图文包交给剪辑师。导出 CSV 或 EDL 时请核对帧率和标记位置，EDL 从零时码起算。
+请在 Agent 打开的窗口里标注，记录与网页片库分开保存。实际修改取决于 Agent 可用的工具、素材和授权。你也可以自己修改，或在「分享与导出」中下载图文包交给剪辑师。导出 CSV 或 EDL 时请核对帧率和标记位置，EDL 从零时码起算。
 
-**核对改稿**　直接播放新版，或在原项目里「添加新版」，点原意见旁的「对比」查看同一时刻的画面。剪辑节奏有变化时，可手动定位。
+## 版本管理与改稿对比
+
+直接播放新版，或在原项目里「添加新版」，点原意见旁的「对比」查看同一时刻的画面。剪辑节奏有变化时，可手动定位。
 
 ## 安装与数据管理
 
-- **网页版**　推荐使用桌面版 Edge 或 Chrome。联网打开时自动检查更新，也可在片库点「检查更新」。审片时会先提示，保存后返回片库再更新。
-- **离线版**　[下载离线包](https://cutnote-studio.pages.dev/downloads/CutNote-Offline.zip)，完整解压后打开 `personal/index.html`。离线包和 Agent 助手包需单独下载更新。
+- **网页版**　在电脑上推荐使用 Edge 或 Chrome。添加到桌面后，同一浏览器配置下从官网同一入口打开，仍可使用原有片库。联网打开时自动检查更新，也可在片库点「检查更新」。审片时会先提示，保存后返回片库再更新。
+- **离线版**　[下载离线包](https://cutnote-studio.pages.dev/downloads/CutNote-Offline.zip)，完整解压后打开 `personal/index.html`。离线包的片库与网页版分开保存。离线包和 Agent 助手包需单独下载更新。
 - **片库**　首页最多列出 6 个最近项目。点「浏览全部」分页查看，也可以单选或批量移入「最近删除」，之后可恢复。移入后仍占用本机存储空间。
 - **备份**　意见、截图和草稿保存在当前浏览器。换电脑或清理浏览器数据前，请在「分享与导出」下载 JSON 备份，另存各版原片。把 JSON 文件拖到片库，或点「浏览全部」里的「导入项目」，即可新建副本。片库为空时，也可以点「选择本机视频」选取 JSON 文件。
 - **隐私**　个人版不会自动上传原片。图文包、备份和交接目录可能包含敏感画面，请只向获准的人和工具提供。外部 Agent 的数据处理方式和费用取决于所选服务。
@@ -85,7 +87,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 反馈与许可
 
-[报告问题或提出建议](https://github.com/chenmozhe008/cutnote-personal/issues/new) · [了解企业版](https://cutnote-studio.pages.dev/#versions)
+[报告问题或提出建议](https://github.com/chenmozhe008/cutnote-personal/issues/new) · [了解企业版](https://cutnote-studio.pages.dev/#team)
 
 个人版适合独立审片和 Agent 交接。企业版另提供共享片库、客户审片及负责人审批。GitHub Issues 公开可见，请勿提交联系方式、客户资料、未公开影片或访问链接。
 

@@ -10,7 +10,11 @@ with ZipFile(root/'downloads/CutNote-Agent.zip','w') as out:
 
 with ZipFile(root/'downloads/CutNote-Offline.zip','w') as out:
     for path in ['LICENSE','poster.jpg','revision.mp4','personal/example.js','personal/shelf.js','logo.svg','personal/index.html','personal/ink.js','personal/app.js','personal/style.css','personal/install.js','personal/exchange.js','personal/demo.js','personal/manifest.webmanifest','personal/icon192.png','personal/icon512.png']:
-        out.writestr(ZipInfo('CutNote/'+path),(root/path).read_bytes(),compress_type=ZIP_DEFLATED)
+        data=(root/path).read_bytes()
+        if path=='personal/index.html':
+            # Offline downloads do not include the public website.
+            data=data.replace(b'href="../index.html#trial"', b'href="https://cutnote-studio.pages.dev/#trial"')
+        out.writestr(ZipInfo('CutNote/'+path),data,compress_type=ZIP_DEFLATED)
 
     # file:// video needs a same-document source for canvas capture.
     clip=base64.b64encode((root/'film.mp4').read_bytes())

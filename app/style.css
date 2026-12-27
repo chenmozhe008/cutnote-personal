@@ -95,3 +95,9 @@ dialog{padding:18px}
 #photo{width:min(94vw,1000px)}
 #caption,#subject{white-space:pre-wrap;overflow-wrap:anywhere}
 #large{display:block;width:100%;max-height:70dvh;object-fit:contain}
+#progress{margin:8px 14px;white-space:normal;background:#fff0e1;color:var(--ink);font-size:14px}
+#agent p{overflow-wrap:anywhere}#phase{color:var(--ink);margin-top:16px}#agentPrompt,#incoming{margin-top:16px}
+#agentPrompt button{width:100%}#agent small{display:block;margin-top:14px}
+#exchangeError{color:#a32b21}#returned{width:100%;max-height:35vh;background:black;border-radius:12px}
+#editSummary{white-space:pre-wrap}
+@media(max-width:820px){#progress{order:2}}

@@ -12,22 +12,24 @@
 <main id="top">
 <section class="wrap first">
 <h1>AI 时代，改视频，<br>就用 CutNote。</h1>
-<p class="lead">圈出想改的地方，写下要求，连同画面一起交给 AI。</p>
+<p class="lead">圈出要改的地方，连同画面一起交给 AI。</p>
 <div id="demo">
 <div class="player">
 <div class="frame" id="frame">
 <video playsinline muted preload="metadata" poster="poster.jpg" src="film.mp4" aria-label="沿海列车，12 秒无声示例片"></video>
-<span id="caption" class="caption">下一站，海边。</span>
-<svg id="marks" viewBox="0 0 1000 562.5" aria-hidden="true"><ellipse id="ellipse" cx="500" cy="305" rx="191" ry="72"/></svg>
-<button id="target" aria-label="圈选字幕"></button>
+<canvas id="preview" width="1280" height="720" aria-hidden="true"></canvas>
+<svg id="marks" viewBox="0 0 1000 562.5" aria-hidden="true"><ellipse id="ellipse" cx="470" cy="87" rx="67" ry="78"/></svg>
+<button class="air" aria-label="圈选左侧热气球"></button>
+<button class="air" id="target" aria-label="圈选中间热气球"></button>
+<button class="air" aria-label="圈选右侧热气球"></button>
 </div>
 <div class="controls"><button id="play" aria-label="播放"><svg viewBox="0 0 20 20"><path d="M5 2 18 10 5 18Z"/></svg></button><time id="time">00:05.00</time><input aria-label="视频进度" id="seek" type="range" min="0" max="12" step=".04" value="5"><time>00:12.00</time><button id="draw" aria-pressed="false" title="在画面上拖动圈选"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7.5" transform="rotate(-22 12 12)" fill="none" stroke="currentColor" stroke-width="2"/></svg>圈选</button></div>
 </div>
 <div class="side"><div class="meta"><span class="dot"></span>互动示例<span class="count">12 秒</span></div>
-<div id="prompt"><h2>字幕挡住了车窗。</h2><p>拖动进度条定位画面。点击字幕直接标记，或选择「圈选」自行划定范围。</p></div>
+<div id="prompt"><h2>三只气球，只改一只。</h2><p>点一只热气球，试试把它改成蓝色。也可以选「圈选」，自己在画面上画个圈。</p></div>
 <div id="editor" hidden><label for="note">修改意见</label><textarea maxlength="160" id="note" rows="3" placeholder="写下修改要求"></textarea></div>
 <p id="status" role="status"></p>
-<div class="actions"><button class="cta" id="act">圈出字幕</button><button class="link" id="reset" hidden>重新体验</button></div>
+<div class="actions"><button class="cta" id="act">圈出中间这只</button><button class="link" id="reset" hidden>重新体验</button></div>
 <small id="tip">使用内置样片，无需上传视频。</small>
 </div></div>
 <div class="quick"><a href="app/index.html?demo=1">在个人版中打开样片</a><a href="#guide">查看使用指南</a></div>
@@ -35,12 +37,12 @@
 <section id="flow" class="wrap block">
 <span class="eyebrow">使用流程</span>
 <h2>跟 AI 说半天，<br>不如直接圈一下。</h2>
-<p class="intro">不用反复解释是哪一秒、哪一行字幕。把你的原话、标注图和时间一起交给 AI，或发给剪辑师。</p>
+<p class="intro">三只热气球在画面里移动。想改哪一只，圈出来就清楚了。把你的原话、标注图和时间一起交给 AI，或发给剪辑师。</p>
 <div class="thirds"><article><strong>01</strong><h3>定位画面</h3><p>暂停视频，圈出需要调整的区域。问题持续几秒，可以选中整段。</p></article>
-<article><strong>02</strong><h3>说明修改要求</h3><p>“字幕往下挪一点，字别变小。” 写一句话就够了。设备支持时也可用听写输入。</p></article>
+<article><strong>02</strong><h3>说明修改要求</h3><p>“只把这只改成蓝色，另外两只不动。”设备支持时也可用听写输入。</p></article>
 <article><strong>03</strong><h3>对比修改结果</h3><p>打开改稿，按原意见逐项对照。确认改好的部分，只把还需调整的地方退回。</p></article></div>
-<div class="compare"><figure><div class="still"><span class="caption">下一站，海边。</span></div><figcaption>修改前　<span>字幕遮挡车窗</span></figcaption></figure><figure><div class="still"><span class="caption moved">下一站，海边。</span></div><figcaption>修改后　<span>仅调整位置，保留文案和字号</span></figcaption></figure></div>
-<small>以上为预设字幕对比。CutNote 记录并传递修改要求，实际改片由你、制作人员或已授权的 AI 助手完成。</small>
+<div class="compare"><figure><img class="still" src="poster.jpg" loading="lazy" alt="海岸列车上空有三只橙色热气球"><figcaption>修改前　<span>三只热气球颜色相同</span></figcaption></figure><figure><img class="still" src="after.jpg" loading="lazy" alt="中间的热气球变为蓝色，左右两只仍是橙色"><figcaption>修改后　<span>仅将中间这只改为蓝色</span></figcaption></figure></div>
+<small>以上为预设改色示例。CutNote 记录并传递修改要求，实际改片由你、制作人员或已授权的 AI 助手完成。</small>
 </section>
 <section class="wash" id="team"><div class="wrap block">
 <span class="eyebrow">团队与客户　·　限邀内测</span><h2>汇总多方意见，<br>统一修改方案。</h2>
@@ -49,8 +51,8 @@
 <div class="collab">
 <div id="context"><h3>同一处画面，三条意见。</h3><p>同事在同一帧提出不同建议。负责人结合原意，确认改什么、保留什么。剪辑师按已确认的清单执行，改稿后再逐条验收。</p></div>
 <div class="paper"><div class="row"><b>海岸列车　·　第 1 版</b><time>00:05.00</time></div>
-<div id="quotes"><div><b>制片</b>字幕挡住车窗了。</div><div><b>运营</b>字号缩小一点？</div><div><b>设计</b>手机上看，字再小就看不清了。</div></div>
-<div id="decision"><b>负责人确认的方案</b><span>字幕移到列车下方，保留原文和字号。</span></div>
+<div id="quotes"><div><b>制片</b>三只热气球太像了，想突出中间这只。</div><div><b>运营</b>把中间那只放大一点？</div><div><b>设计</b>再放大会碰到画面上沿，换个颜色就好。</div></div>
+<div id="decision"><b>负责人确认的方案</b><span>只把中间的热气球改成蓝色，大小、位置和飞行路线不变。</span></div>
 </div></div><small>视角切换仅供演示，不会创建链接或发送邀请。</small>
 </div></section>
 <section class="block wrap" id="why"><span class="eyebrow">产品优势</span><h2>从第一条意见，<br>到最后一次确认。</h2>
@@ -61,30 +63,32 @@
 <div><b>客户审片</b><span>来回传文件，还要单独整理客户反馈。</span><strong>客户从个人链接进入，在手机或电脑上直接反馈。</strong></div>
 </div>
 <div class="notes"><article><h3>从本机开始</h3><p>个人审片无需注册，也无需先把视频上传到协作平台。画面、时间和修改要求一起导出，可以继续用熟悉的剪辑工具或 AI 助手。</p></article>
-<article><h3>专业剪辑交付</h3><p>团队内测版支持逐帧检查、参考附件和标记导出。DaVinci Resolve 可用 OTIO 新建时间线，Final Cut Pro 可用 XML。已验证 25 fps 样片，正式交付前请核对帧率与位置。</p></article></div>
+<article><h3>专业剪辑交付</h3><p>企业版内测支持逐帧检查、参考附件和标记导出。DaVinci Resolve 可用 OTIO 新建时间线，Final Cut Pro 可用 XML。已验证 25 fps 样片，正式交付前请核对帧率与位置。</p></article></div>
 </section>
-<section id="guide" class="wrap block"><span class="eyebrow">使用指南</span><h2>从记录意见到收到改稿。</h2>
-<div class="steps"><article><h3>个人版 · 手动交给 AI</h3>
-<ol><li>在电脑浏览器中打开个人版，选择本机视频。暂停、圈选，写下意见并保存。</li>
-<li>导出图文意见，核对后交给能读取该文件的 AI 助手。需要实际改片时，再提供获准使用的素材或工程。</li>
-<li>在原对话里查看回复。拿到新视频后，回到个人版添加新版并对比。个人版不读取 AI 的对话和进度。</li></ol>
-<a href="app/index.html">开始本机审片</a></article>
-<article><h3>团队版 · 查看 Agent 进度</h3>
-<ol><li>用原团队包打开片库，选择「连接 Agent」。把安装指令和助手目录交给电脑上的 AI，按提示确认，重启后核对工具。</li>
-<li>保存意见后选择「交给 AI 修改」，按提示选择交接目录。首次把项目文件夹和复制的指令交给 Agent，保持任务运行。</li>
-<li>回到审片台查看回执。仍在等待读取时，核对目录和 Agent 任务。收到改稿后先核对版本，再逐条验收。</li></ol>
+<section id="guide" class="wrap block"><span class="eyebrow">使用指南</span><h2>交给自己的 AI 助手，<br>在原项目里查看改稿。</h2>
+<p class="intro">个人版可以连接能读写本机文件的 AI 助手（Agent）。用 Mac 或 Windows 电脑上的 Edge、Chrome 打开网页版，常规审片无需安装程序。</p>
+<div class="steps"><article><h3>首次连接</h3><ol>
+<li>导入视频，圈选画面，写下要求并点「添加意见」。</li>
+<li>在「分享与导出」选择「交给本机 Agent」。选一个专用空文件夹，写入视频副本、标注图和待处理意见。</li>
+<li>复制指令，连同文件夹路径发给你的助手。只授权处理这次的素材。</li></ol>
+<a href="app/index.html?demo=1">用样片试一次</a></article>
+<article><h3>查看进度和新版本</h3><ol>
+<li>保持项目打开。助手读取并写回回执后，意见区会显示「Agent 已读」。</li>
+<li>看到「收到改稿」，点开预览视频和修改说明。选择「添加为新版」，再点原意见的「对比」逐条验收。</li>
+<li>下一轮仍用这个文件夹。交接本版意见后，在原对话里告诉助手“审完了，请看最新一轮”。</li></ol>
+<a href="https://github.com/chenmozhe008/cutnote-personal#agent">查看连接与排查指南</a></article></div>
+<p class="hint">助手需要具备相应的剪辑能力和素材权限。一般聊天工具可使用图文包，手动交接没有读取回执。</p>
+</section>
+<section id="versions" class="wrap block"><span class="eyebrow">版本说明</span><h2>个人创作与团队协作</h2>
+<div class="steps"><article><strong>免费开源</strong><h3>个人版</h3><p>在本机审片、标注、连接自己的 Agent、对比版本和导出。网页版可直接打开。离线包解压后打开 app/index.html，更新需重新下载。</p>
+<a href="app/index.html">打开个人版</a>　<a href="https://github.com/chenmozhe008/cutnote-personal/archive/refs/heads/main.zip">下载离线包</a>　<a href="https://github.com/chenmozhe008/cutnote-personal">源代码</a></article>
+<article><strong>限邀内测</strong><h3>企业版</h3><p>汇总同事的意见，确认统一方案，给客户发送专属审片链接，保留定稿记录。已获邀请的团队继续使用原入口。独立部署仍在评估。</p>
 <a href="#contact">咨询团队试用</a></article></div>
-<p class="hint">安装助手只完成工具配置。只有 Agent 读取了这一版的意见，才会显示已读。聊天中的“改好了”也需要对应的新视频才能验收。</p>
-</section>
-<section id="versions" class="wrap block"><span class="eyebrow">版本说明</span><h2>选择适合你的工作方式。</h2>
-<div class="thirds"><article><strong>免费开源</strong><h3>个人版</h3><p>在本机标注、对比和导出。直接用浏览器打开，或下载源码，解压后打开 app/index.html。</p><a href="https://github.com/chenmozhe008/cutnote-personal">查看源代码</a>　<a href="https://github.com/chenmozhe008/cutnote-personal/archive/refs/heads/main.zip">下载离线包</a></article>
-<article><strong>限邀内测</strong><h3>团队版</h3><p>成员批注、意见汇总、客户个人链接和定稿记录。客户由发片人邀请，暂未开放自助注册。</p></article>
-<article><strong>规划中</strong><h3>企业版</h3><p>独立部署、组织管理与存储策略正在评估，欢迎反馈实际使用需求。</p></article></div>
 <div class="local"><b>数据保存在何处？</b><p>首页的示例意见刷新即清除。个人版的记录保存在当前浏览器，换设备或清理数据之前请先导出备份，并单独保留原片。交给外部 AI 的文件由你选择，其隐私规则和费用取决于所用服务。</p></div>
 </section>
 <section class="wrap" id="contact"><div><span class="eyebrow">联系我们</span><h2>团队试用与企业合作</h2>
 <p>欢迎来信说明团队规模、日常审片方式和希望解决的问题。</p>
-<a id="email" href="mailto:327529709@qq.com?subject=CutNote%20%E5%9B%A2%E9%98%9F%E8%AF%95%E7%94%A8%E4%B8%8E%E4%BC%81%E4%B8%9A%E5%90%88%E4%BD%9C">327529709@qq.com</a>
+<span id="email" hidden></span>
 <small>请勿附带客户资料、未公开影片或审片链接。</small></div>
 <div class="contact-actions"><a class="cta" href="mailto:327529709@qq.com?subject=CutNote%20%E5%9B%A2%E9%98%9F%E8%AF%95%E7%94%A8%E4%B8%8E%E4%BC%81%E4%B8%9A%E5%90%88%E4%BD%9C">发送邮件</a>
 <button class="link" id="copyMail" aria-live="polite">复制邮箱</button></div></section>

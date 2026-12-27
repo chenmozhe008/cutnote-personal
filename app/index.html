@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob: data:; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
 <title>CutNote · 个人版</title>
 <link rel="icon" href="../logo.svg">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
+<script src="exchange.js" defer></script>
 </head>
 <body>
 <input id="movie" type="file" accept="video/*" hidden>
@@ -61,6 +62,7 @@
 </div>
 <aside>
 <div class="row summary"><h2>修改意见</h2><div class="spacer"></div><small id="status" role="status"></small></div>
+<button id="progress" hidden></button>
 <div id="list"></div>
 <div id="compose">
 <div class="row"><button id="anchor" title="查看意见对应的画面"></button><div class="spacer"></div><button id="clear" hidden>重置位置</button></div>
@@ -76,7 +78,7 @@
 <p>选择本机视频，或将视频拖到片库。暂停后点「圈选」，在画面上拖动。涉及一段视频时，先设起点，拖动进度条，再设终点。输入要求，点「添加意见」。</p>
 <h3>交给 AI 修改</h3>
 <p>在「分享与导出」中下载图文包，交给能读取文件的 AI 助手或剪辑师。请自行提供可编辑素材，并告诉对方要保留哪些内容。</p>
-<p>个人版没有连接 Agent，不会自动发片或收到已读回执。对方需要交回实际的新版视频。</p>
+<p>使用本机 Agent 时，选择「分享与导出 → 交给本机 Agent」。首次选择专用空文件夹，把路径与指令发给能读写本机文件的 Agent。保持项目打开，在意见区查看回执和改稿。手动复制文字或下载图文包不产生回执。</p>
 <h3>核对改稿</h3>
 <p>打开原项目，点「添加新版」。点旧意见的「对比」查看原截图与新版相同时刻的画面。若剪辑改变了时间位置，请手动定位后核对。确认修改后勾选「已通过」。</p>
 <h3>本机保存</h3>
@@ -84,8 +86,8 @@
 <dialog id="share"><form method="dialog"><button>关闭</button></form><h2>分享与导出</h2>
 <p id="scope"></p>
 <h3>交给 AI 修改</h3>
-<p>个人版未连接 Agent。请手动提交待处理意见，附上原片或工程。图文包中含截图，请确认收件人。</p>
-<div class="row"><button class="main" id="html">下载图文包</button><button id="copy">复制修改要求</button></div>
+<p id="handoffHelp">本机交接可查看读取回执和改稿。也可以手动分享图文包或文字。</p>
+<div class="row"><button class="main" id="handoff">交给本机 Agent</button><button id="html">下载图文包</button><button id="copy">复制修改要求</button></div>
 <textarea id="fallback" hidden readonly aria-label="手动复制文字"></textarea>
 <h3>导出修改意见</h3>
 <p>全部版本，含时间、修改要求和验收状态。</p>
@@ -93,6 +95,25 @@
 <h3>导出剪辑标记</h3>
 <p>仅导出当前版本。请核对时间线帧率。EDL 以零时码起算，仅适用于整数帧率。</p>
 <div class="row"><button id="csv">CSV</button><select id="fps" aria-label="时间线帧率"><option value="">选择帧率</option><option>24</option><option>25</option><option>30</option></select><button id="edl" disabled>EDL</button></div>
+</dialog>
+<dialog id="agent">
+<form method="dialog"><button>关闭</button></form>
+<h2>本机 Agent</h2>
+<p id="exchangeInfo"></p>
+<h3 id="phase" role="status"></h3>
+<p id="route"></p>
+<button class="main" id="sendRound">选择文件夹并交接</button>
+<div id="agentPrompt" hidden>
+<p>首次使用，把下方指令和交接文件夹的路径发给电脑上的 Agent。请保持项目和助手任务打开。</p>
+<button id="promptCopy">复制 Agent 指令</button>
+<textarea id="promptText" hidden readonly rows="5" aria-label="本机交接指令"></textarea>
+</div>
+<div id="incoming" hidden>
+<video controls playsinline id="returned"></video>
+<p id="editSummary"></p><button class="main" id="useReturn" disabled>添加为新版</button>
+</div>
+<p id="exchangeError" role="alert"></p>
+<small>自动交接需要支持文件夹读写的桌面浏览器和可操作本机文件的 Agent。CutNote 不上传视频。请另行核对 AI 工具的隐私设置和费用。</small>
 </dialog>
 <dialog id="compare"><form method="dialog"><button>关闭</button></form><h2>对比修改结果</h2>
 <p id="subject"></p><div class="pair"><figure><figcaption id="before"></figcaption><img alt="原意见截图" id="still"></figure>

@@ -39,6 +39,7 @@ function connect() {
   });
 }
 function save(p=project) {
+  window.refreshExchange?.();
   clearTimeout(saveTimer);
   if(!p)return;
   p.updated=Date.now();
@@ -58,6 +59,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function library() {
   save();
   project=null;
+  window.refreshExchange?.();
   video.pause();
   video.removeAttribute('src');
   video.load();

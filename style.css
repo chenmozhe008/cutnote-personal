@@ -15,10 +15,10 @@ h1{font-size:clamp(36px,4.8vw,66px)}br{display:none}.lead{font-size:clamp(19px,1
 .player{background:#151516;display:flex;flex-direction:column;justify-content:center}
 .frame,.still{aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden}
 video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
-.caption{background:#111b21cf;color:white;border-radius:.2em;padding:.06em .54em;top:54.2%;left:50%;position:absolute;font-weight:600;letter-spacing:.07em;font-size:4.5cqw;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;line-height:1.55}
-.caption.moved{top:83%}#marks{width:100%;height:100%;position:absolute;inset:0;fill:none;pointer-events:none;stroke:#ffce54;stroke-width:3.2;stroke-dasharray:9 7;filter:drop-shadow(0 1px 2px #1f1010c9)}
+#preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#marks{width:100%;height:100%;position:absolute;inset:0;fill:none;pointer-events:none;stroke:#fffbd1;stroke-width:4;stroke-dasharray:9 7;filter:drop-shadow(0 1px 2px #1f1010c9)}
 .frame.marked #marks{stroke:#fff39f;stroke-width:4.5;stroke-dasharray:none}
-#target{position:absolute;left:30%;top:41%;width:40%;height:26%}
+.air{position:absolute;min-width:40px;min-height:44px;transform:translate(-50%,-50%);border-radius:50%}.air:hover{outline:2px solid #fff8}
 .frame.drawing{touch-action:none;cursor:crosshair}.drawing :is(video,button){pointer-events:none}
 .controls{gap:14px;padding:6px 18px;color:#fff}.controls button{display:flex;align-items:center;justify-content:center;min-width:35px;height:44px;font-size:14px;gap:5px}.controls svg{width:20px;height:20px;fill:currentColor}
 #draw[aria-pressed=true]{color:#ffb976}time{font:13px ui-monospace,Menlo,monospace}
@@ -32,7 +32,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 h2{font-size:clamp(34px,3.7vw,50px)}.intro{font-size:19px;margin:20px 0 34px;max-width:710px}
 .thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:40px 0}
 article strong{color:var(--accent);font-weight:600;font-size:15px}h3{font-size:23px;letter-spacing:-.03em;margin:6px 0}article a{display:inline-block;margin-top:12px}
-.compare,.collab{display:grid;grid-template-columns:1fr 1fr;gap:18px}.still{border-radius:16px;background:#2a6574 url(poster.jpg) center/cover}
+.compare,.collab{display:grid;grid-template-columns:1fr 1fr;gap:18px}.still{display:block;width:100%;height:auto;border-radius:16px}
 figcaption{font-weight:600;margin:9px 0 20px}figcaption span{font-size:14px;font-weight:400;color:var(--dim)}
 .wash{background:#f1ede7}.wash .block{border:none}.switch{padding:4px;background:#e4dfd7;width:max-content;border-radius:14px}.switch button{height:40px;padding:0 23px;font-weight:550;font-size:15px}.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #2617051c;border-radius:11px}
 .collab{grid-template-columns:.8fr 1fr;gap:7%;align-items:center;margin:24px 0}#context h3{font-size:30px}#context p{font-size:18px;line-height:1.8}
@@ -59,7 +59,11 @@ footer.row{padding:25px 0 44px;border-top:1px solid var(--line);font-size:14px;c
 @media(max-width:900px){nav{gap:12px}.bar .cta{padding-inline:13px}}
 @media(max-width:680px){.quick{font-size:13px;gap:12px}nav{gap:2px}nav a{font-size:clamp(12px,3.4vw,14px)}.notes,.steps,#contact{display:block}.notes,.steps{padding:0;border:0}.contact-actions{margin-top:22px}#contact{margin-bottom:34px}.steps h3{font-size:19px}}
 
-#contact{margin-bottom:30px}#email{display:inline-block;font-size:clamp(20px,2vw,26px);font-weight:600;margin:4px 0 10px;overflow-wrap:anywhere}
+#contact{margin-bottom:30px}#email:not([hidden]){display:inline-block;font-size:clamp(20px,2vw,26px);font-weight:600;margin:4px 0 10px;overflow-wrap:anywhere}
 .feedback{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;padding-bottom:42px}
 .feedback span{color:var(--dim);font-size:15px}.feedback a{margin-left:auto}
 @media(max-width:680px){.feedback{display:grid;gap:4px}.feedback a{margin:4px 0 0}#contact .link{min-height:36px}}
+
+#versions .steps p{margin:10px 0 18px;color:var(--dim)}
+#versions .steps strong{display:block;color:var(--accent);font-size:14px;margin-bottom:7px}
+@media(max-width:680px){.steps article+article{margin-top:32px}}

@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CutNote 视频审片与修改协作。在画面上标注，汇总修改意见，对照新旧版本。">
 <title>CutNote · 视频审片与修改协作</title>
-<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="demo.js?v=4" defer></script>
-<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=4"><script src="site.js?v=4" defer></script></head>
+<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="demo.js?v=5" defer></script>
+<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=5"><script src="site.js?v=4" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg?v=3" alt="">CutNote</a>
 <nav><a href="#flow">画面批注</a><a href="#guide">连接 Agent 助手</a><a href="#team">团队与客户</a><a href="#editing">剪辑标记</a><a href="#versions">安装</a></nav>
@@ -12,53 +12,31 @@
 <main id="top">
 <section class="wrap first">
 <h1>AI 时代，改视频，<br>就用 CutNote。</h1>
-<p class="lead">圈出画面里的细节，说明改哪一帧、哪一段，或整部视频。</p>
-<div class="launch"><a class="cta" href="app/">打开个人版</a><a href="app/?install=1">安装到桌面</a></div>
-<div id="demo">
-<div class="player">
-<div class="frame" id="frame">
-<video playsinline muted preload="metadata" poster="poster.jpg" data-src="film.mp4" aria-label="沿海列车，12 秒无声示例片"></video>
-<canvas id="preview" width="1280" height="720" aria-hidden="true"></canvas>
-<svg id="marks" viewBox="0 0 1000 562.5" aria-hidden="true"><g id="savedMarks"></g><ellipse id="ellipse" hidden/></svg>
-<button class="air" aria-label="圈选左侧热气球"></button>
-<button class="air" id="target" aria-label="圈选中间热气球"></button>
-<button class="air" aria-label="圈选右侧热气球"></button>
-</div>
-<div class="controls"><button id="play" aria-label="播放"><svg viewBox="0 0 20 20"><path d="M5 2 18 10 5 18Z"/></svg></button><time id="time">00:05.00</time><input aria-label="视频进度" id="seek" type="range" min="0" max="12" step=".04" value="5"><time>00:12.00</time><button id="draw" aria-pressed="false" title="在画面上拖动圈选"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7.5" transform="rotate(-22 12 12)" fill="none" stroke="currentColor" stroke-width="2"/></svg>圈选</button></div>
-</div>
-<div class="side">
-<div class="meta"><span class="dot"></span>互动样片<span class="count">12 秒</span></div>
-<div id="prompt"><h2>一帧、一段、整片</h2><p>点「对比改稿」，看哪朵白花变成了粉色。</p></div>
-<div id="items" aria-label="样片修改意见"></div>
-<div id="editor" hidden><label for="note">修改意见</label><textarea maxlength="180" id="note" rows="3" placeholder="说明需要调整和保留的细节"></textarea></div>
-<div id="scopeControls" hidden>
-<div role="group" aria-label="适用范围"><button data-kind="frame">单帧</button><button data-kind="range">片段</button><button data-kind="all">整片</button></div>
-<div id="interval" hidden><label>起点（秒）<input type="number" id="from" min="0" max="11.96" step=".04"></label><label>终点（秒）<input type="number" id="to" min=".04" max="12" step=".04"></label></div></div>
-<p id="status" role="status"></p>
-<div class="actions"><button class="cta" id="act">预览修改清单</button><button class="link" id="compareDemo">对比改稿</button><button class="link" id="cancel" hidden>取消</button><button class="link" id="remove" hidden>删除</button></div>
-<div class="demoFoot"><small id="tip">预设效果演示，未调用 AI。</small><button class="link" id="reset">重新体验</button></div>
-</div>
-<dialog id="packet" aria-labelledby="packetHeading">
-<div class="row"><h2 id="packetHeading">修改清单</h2><button id="closePacket" class="link">关闭</button></div>
-<p>海岸列车 · 第 1 版　<span id="total"></span></p>
-<div id="entries"></div>
-<small>每条意见都附有参考画面和适用范围。此处仅供预览，内容不会发送。</small>
-<div class="actions"><a class="cta" href="app/">打开个人版</a><button class="link" id="returnDemo">继续标注</button></div>
-</dialog></div>
-
-<div class="quick"><a href="app/?demo=1">用样片练习标注</a><a href="#versions">查看版本区别</a><a href="#guide">连接 Agent 助手</a></div>
+<p class="lead">圈出要改的地方，写一句要求。收到改稿后，逐条对照原片。</p>
+<div class="demo">
+<div class="screen">
+<div class="stage"><video muted playsinline preload="auto" poster="poster.jpg?v=5" aria-label="归帆原片" data-src="film.mp4?v=5"></video><video muted playsinline preload="metadata" poster="after.jpg?v=5" style="visibility:hidden" aria-label="归帆改稿" data-src="revision.mp4?v=5"></video><svg viewBox="0 0 960 540" aria-hidden="true"><ellipse style="display:none"/></svg></div>
+<div class="transport">
+<button id="play" aria-label="播放"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/></svg></button>
+<time id="clock">00:01.28</time><input id="pos" aria-label="视频进度" type="range" min="0" max="10" step="0.04" value="1.28"><time id="length">00:10</time>
+<div class="versions"><button aria-pressed="true">原片</button><button aria-pressed="false">改稿</button></div>
+</div></div>
+<aside><div class="bayTitle"><b>修改意见</b><small>共 3 条</small></div>
+<button class="note"><span>单帧　<time>00:01.52</time></span>落日边缘闪了一帧白光，去掉这道光。</button>
+<button class="note"><span>片段　<time>00:03.32 – 00:06.64</time></span>只去掉飞过主帆的这只鸟，保留上面的两只。</button>
+<button class="note"><span>整片</span>船尾这张帆换成米白色，另外两张保留红色。</button>
+<div class="bayHint" aria-live="polite">点一条意见查看位置，再切换到「改稿」对比。</div>
+</aside></div>
+<div class="foot"><span>归帆　·　10 秒动画短片　·　预制改稿示例</span><a href="app/?install=1">安装到桌面</a><a href="app/?demo=1">在审片台打开这支原片 ›</a></div>
 </section>
 <section class="wrap block" id="flow">
 <span class="eyebrow">画面批注</span>
 <h2>跟 AI 说半天，<br>不如直接圈一下。</h2>
 <div class="explain">
-<figure><figcaption>只用文字描述</figcaption><p>“列车过桥时，画面下方有一簇花。两朵黄花中间偏上的那朵白花，跟着镜头往左移的那朵……把花瓣改成粉色。”</p>
-<canvas id="flowerOriginal" width="720" height="360" role="img" aria-label="放大的原片，桥下有多朵相似的白花和黄花"></canvas>
-</figure>
-<figure><figcaption>在画面上圈选</figcaption><p>“这朵改成粉色，花心不变。”</p>
-<canvas id="flowerResult" width="720" height="360" role="img" aria-label="局部改稿示例，仅圈中的白花变为粉色，橙色花心保留"></canvas>
-</figure></div>
-<div class="detail-caption"><span>第 5 秒局部对比　·　修改范围 00:04.00 – 00:06.60</span><button class="link" id="playFlower">播放这段改稿</button></div>
+<figure><figcaption>只用文字描述</figcaption><p>“船上有三张红帆，靠左边、被主帆挡住一部分的那张……想让它跟另外两张区分开。”</p>
+<div class="stillBay"><img loading="lazy" src="poster.jpg?v=5" alt="原片中的三张红帆"></div></figure>
+<figure><figcaption>直接圈出要改的地方</figcaption><p>“这张帆换成米白色，另外两张不动。”</p>
+<div class="stillBay"><img loading="lazy" src="after.jpg?v=5" alt="改稿中船尾的帆变成米白色"></div></figure></div>
 <h3 class="workflow">从标注到验收</h3>
 <figure class="deskshot"><a class="zoom" href="shots/desktop.jpg"><img src="shots/desktop.jpg" alt="个人审片台，气球和车身被分别圈出，右侧列出三条带图意见" loading="lazy"></a>
 <figcaption>个人版审片台　<span>同一帧可圈多处，每条意见都能回到对应画面。点图放大。</span></figcaption></figure>
@@ -73,10 +51,10 @@
 <div class="assist">
 <div class="conversation"><small>连接后的对话示例</small>
 <p class="mine">开始审片</p>
-<p>已打开《海岸列车》。在画面上圈出要改的地方，写好后点「添加意见」。</p>
+<p>已打开《归帆》。在画面上圈出要改的地方，写好后点「添加意见」。</p>
 <p class="mine">审完了</p>
-<p>收到 3 条意见。塔顶只在第 5 秒闪一帧。第 4 到 6.6 秒，只把圈出的那朵白花改成粉色。中间的气球全程改蓝，保留白条和吊篮。</p>
-<div class="receipt"><img src="poster.jpg" alt="" loading="lazy"><div><b>海岸列车 · 第 1 版</b><small>画面标注　·　时间位置　·　修改要求</small></div></div></div>
+<p>收到 3 条意见。去掉落日边缘的一帧白光。第 3.32 至 6.64 秒移除飞过主帆的鸟。船尾的帆全程改为米白色，另外两张保留红色。</p>
+<div class="receipt"><img src="poster.jpg?v=5" alt="" loading="lazy"><div><b>归帆 · 第 1 版</b><small>画面标注　·　时间位置　·　修改要求</small></div></div></div>
 <div class="setup"><h3>首次连接</h3>
 <p>把下方指令发给能在电脑上读写文件、运行命令的 Agent 助手，并告诉它视频在哪个文件夹。指令里已包含助手包地址，通常不用手动下载。</p>
 <div class="actionline"><button class="cta" id="copySetup">复制连接指令</button><a href="downloads/CutNote-Agent.zip" download>下载 Agent 助手包</a></div>
@@ -99,9 +77,9 @@
 <div class="switch" role="group" aria-label="协作视角示例"><button aria-pressed="true" id="internal">团队审片</button><button aria-pressed="false" id="external">客户视角</button></div>
 <div class="collab">
 <div id="context"><h3>三位同事对同一处画面提出建议</h3><p>各条意见都保留原文和对应画面。负责人确认最终要求，剪辑师按清单修改，团队再逐条验收。</p></div>
-<div class="paper"><div class="row"><b>海岸列车　·　第 1 版</b><time>00:05.00</time></div>
-<div id="quotes"><div><b>制片</b>三只热气球太像了，想突出中间这只。</div><div><b>运营</b>把中间那只放大一点？</div><div><b>设计</b>再放大会碰到画面上沿，换个颜色就好。</div></div>
-<div id="decision"><b>最终修改要求</b><span>只把中间的热气球改成蓝色，大小、位置和飞行路线不变。</span></div>
+<div class="paper"><div class="row"><b>归帆　·　第 1 版</b><time>00:01.28</time></div>
+<div id="quotes"><div><b>制片</b>三张红帆挤在一起，船尾有点看不清。</div><div><b>运营</b>把最后一张帆缩小一点？</div><div><b>设计</b>大小可以保留，换成米白色就能分开。</div></div>
+<div id="decision"><b>最终修改要求</b><span>船尾这张帆改成米白色，大小不变。其余两张保留红色。</span></div>
 </div></div><small>切换视角可预览双方看到的内容，不会发送邀请。</small>
 </div></section>
 <section class="wash" id="editing"><div class="wrap block"><span class="eyebrow">剪辑软件对接　·　团队版限邀内测</span>
@@ -111,9 +89,9 @@
 <figure><a class="zoom" href="shots/otio.jpg"><img loading="lazy" src="shots/otio.jpg" alt="CutNote 中选择 DaVinci Resolve 新建时间线，导出 OTIO 标记"></a><figcaption>DaVinci Resolve</figcaption><p>导入 OTIO 新建时间线，按首帧时码对齐原片。</p><a download href="downloads/sample.otio">下载 OTIO 标记示例</a></figure>
 <figure><a class="zoom" href="shots/fcp.jpg"><img loading="lazy" src="shots/fcp.jpg" alt="CutNote 中选择 Final Cut Pro，导出 XML 标记"></a><figcaption>Final Cut Pro</figcaption><p>导入 FCPXML，在对应时间点查看每一条修改要求。</p><a download href="downloads/sample.fcpxml">下载 FCPXML 标记示例</a></figure>
 </div>
-<div class="timeline"><span>25 fps　·　3 条标记</span><a href="film.mp4" download="海岸列车.mp4">下载配套样片</a></div>
-<div class="track" aria-label="12 秒示例时间线，三个标记"><i></i><i></i><i></i></div>
-<div class="samplemarks"><span><b>单帧 · 00:05.00</b> 塔顶闪光</span><span><b>片段 · 00:04.00–00:06.60</b> 白花改粉色</span><span><b>整片 · 12 秒</b> 中间气球改蓝</span></div>
+<div class="timeline"><span>25 fps　·　3 条标记</span><a href="film.mp4?v=5" download="归帆.mp4">下载配套样片</a></div>
+<div class="track" aria-label="10 秒示例时间线，三个标记"><i></i><i></i><i></i></div>
+<div class="samplemarks"><span><b>单帧 · 00:01.52</b> 去除闪光</span><span><b>片段 · 00:03.32–00:06.64</b> 移除飞鸟</span><span><b>整片 · 10 秒</b> 船尾帆改色</span></div>
 <small>示例文件仅含标记。片段和整片的标记放在起点，范围写在标记说明中。时间线从 01:00:00:00 开始。请在测试工程中导入。个人版可导出 CSV、EDL。</small></div></section>
 <section id="versions" class="wrap block"><span class="eyebrow">版本与安装</span><h2>个人版与团队版</h2>
 <div class="steps"><article><strong>免费开源</strong><h3>个人版</h3><p>自己审片，直接点「打开个人版」→「选择本机视频」。无需登录，视频保留在电脑上。也可以连接自己的 Agent 助手。</p>
@@ -121,7 +99,7 @@
 <article><strong>限邀内测</strong><h3>团队版</h3><p>适合多人汇总意见、邀请客户审片和跟进改稿。团队成员也能单独审片。已加入团队，请从原来的团队入口打开片库，无需再装个人版。</p>
 <a href="#contact">咨询团队试用</a></article></div>
 <div class="local"><b>安装与更新</b>
-<p>个人版在浏览器里就能用。想从桌面启动，可用 Edge 或 Chrome 点「安装到桌面」并确认。以后搜索「CutNote 个人版」即可打开，联网启动时自动检查更新。<a href="downloads/CutNote-Offline.zip" download>独立离线包</a>和 Agent 助手包需重新下载才能更新。</p>
+<p>个人版在浏览器里就能用。想从桌面启动，可用 Edge 或 Chrome 点「安装到桌面」并确认。以后搜索「CutNote 个人版」即可打开，联网启动时自动检查更新，也可在片库点「检查更新」。<a href="downloads/CutNote-Offline.zip" download>独立离线包</a>和 Agent 助手包需重新下载才能更新。</p>
 <p>个人版与团队版的片库相互独立。查看已有项目，请使用原来的入口和浏览器。更换电脑前，请先导出项目备份并保留原片。</p></div>
 </section>
 <section class="wrap" id="contact"><div><span class="eyebrow">联系我们</span><h2>团队试用与企业合作</h2>

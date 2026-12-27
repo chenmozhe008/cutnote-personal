@@ -106,3 +106,15 @@ dialog{padding:18px}
 #installControls a{color:var(--ink);text-decoration:none;font-weight:550;padding:6px}
 #installGuide p{margin:15px 0}#installControls button{color:var(--ink);background:#ffeede}
 @media(max-width:540px){#installControls div{flex-basis:100%}}
+
+@media(max-width:540px){
+ header{padding-inline:10px;gap:5px}
+ header button:not(.main),header .main{font-size:13px;white-space:nowrap}
+ #home{font-size:17px;gap:4px}
+ #home img{width:26px}
+ #home small{display:inline;font-size:12px}
+ #installControls{gap:6px}
+ #installControls button,#installControls a{font-size:13px;padding:9px 7px}
+ .welcome .row{flex-wrap:wrap}
+}
+@media(max-width:360px){#home small{display:none}}

@@ -3,10 +3,10 @@
 <fcpxml version="1.9"><resources>
 <format id="r1" frameDuration="1/25s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)" />
 
-</resources><library><event name="CutNote"><project name="CutNote · 海岸列车 · 第 1 版">
-<sequence format="r1" duration="300/25s" tcStart="90000/25s" tcFormat="NDF"><spine>
-<gap name="CutNote · 海岸列车 · 第 1 版" offset="90000/25s" start="0s" duration="300/25s">
-<marker start="0/25s" duration="1/25s" value="#03 整片 00:00.00–00:12.00 · 只把中间的气球改蓝，保留白条和吊篮。" />
-<marker start="100/25s" duration="1/25s" value="#02 片段 00:04.00–00:06.60 · 以第 5 秒的标注为准，只把圈中白花的花瓣改成粉色，花心和旁边的花保持不变。" />
-<marker start="125/25s" duration="1/25s" value="#01 单帧 00:05.00 · 只让塔顶闪一帧，塔身不变。" />
+</resources><library><event name="CutNote"><project name="CutNote · 归帆 · 第 1 版">
+<sequence format="r1" duration="250/25s" tcStart="90000/25s" tcFormat="NDF"><spine>
+<gap name="CutNote · 归帆 · 第 1 版" offset="90000/25s" start="0s" duration="250/25s">
+<marker start="0/25s" duration="1/25s" value="#03 整片 00:00.00–00:10.00 · 船尾这张帆换成米白色，另外两张保留红色。" />
+<marker start="38/25s" duration="1/25s" value="#01 单帧 00:01.52 · 去掉落日边缘的一帧白光。" />
+<marker start="83/25s" duration="1/25s" value="#02 片段 00:03.32–00:06.64 · 只去掉飞过主帆的这只鸟，保留上面的两只。" />
 </gap></spine></sequence></project></event></library></fcpxml>

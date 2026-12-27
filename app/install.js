@@ -26,20 +26,48 @@
  }
  if(!('serviceWorker' in navigator))return;
  const state=el('readyState');let wasControlled=!!navigator.serviceWorker.controller;
- let upgrade=false;
+ const manual=el('checkUpdate'),notice='cutnote-upgraded:'+location.pathname;
+ let upgrade=false,refreshed=false;
+ try{refreshed=!!sessionStorage.getItem(notice);sessionStorage.removeItem(notice)}catch{}
  function reloadWhenIdle(){
    if(!upgrade||document.hidden||!el('desk').hidden||document.querySelector('dialog[open]'))return;
+   const writes=window.cutnoteSaveState?.();
+   if(writes==='pending')return;
+   if(writes==='failed'){state.textContent='本机保存失败，已暂停更新。请先导出项目备份。';return}
    upgrade=false;
+   try{sessionStorage.setItem(notice,"1")}catch{}
    const clean=new URL(location.href);clean.searchParams.delete('demo');location.replace(clean.href);
  }
  new MutationObserver(reloadWhenIdle).observe(el('desk'),{attributes:true,attributeFilter:['hidden']});
+ addEventListener('cutnote-saved',reloadWhenIdle);
  addEventListener('visibilitychange',reloadWhenIdle);document.addEventListener('close',reloadWhenIdle,true);
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
    if(!wasControlled&&!upgrade){wasControlled=true;state.textContent='可离线打开本机视频';return}
-   upgrade=true;state.textContent='已获取新版，返回片库时更新';reloadWhenIdle();
+   upgrade=true;state.textContent='已获取新版，返回片库时更新';
+   if(!el('desk').hidden&&el('toast').hidden&&typeof notify==='function')notify('新版已就绪，返回片库后自动更新。');
+   reloadWhenIdle();
  });
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-   navigator.serviceWorker.ready.then(()=>{state.textContent='可离线打开本机视频 · 联网自动检查更新'});
+   navigator.serviceWorker.ready.then(()=>{
+     if(!upgrade)state.textContent=refreshed?'已更新到最新版本 · 可离线打开本机视频':'可离线打开本机视频 · 联网自动检查更新';
+     manual.hidden=false;
+   });
+   manual.onclick=async()=>{
+     if(upgrade){reloadWhenIdle();return}
+     if(!navigator.onLine){state.textContent='请联网后再检查更新';return}
+     manual.disabled=true;state.textContent='正在检查更新…';
+     try{
+       await reg.update();
+       const worker=reg.installing||reg.waiting;
+       if(worker){
+         state.textContent='正在获取新版…';
+         worker.addEventListener('statechange',()=>{
+           if(worker.state==='redundant'&&!upgrade)state.textContent='未能完成更新，请稍后重试';
+         });
+       }else if(!upgrade)state.textContent='已是最新版本';
+     }catch{state.textContent='暂时无法检查更新，请稍后重试'}
+     finally{manual.disabled=false}
+   };
    const check=()=>{if(!document.hidden&&navigator.onLine)reg.update().catch(()=>{})};
    addEventListener('online',check);document.addEventListener('visibilitychange',check);
  }).catch(()=>{state.textContent='当前仅支持在线使用'});

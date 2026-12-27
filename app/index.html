@@ -21,7 +21,7 @@
 <button id="home" title="返回片库"><img src="../logo.svg" alt="" width="32">CutNote <small>个人版</small></button>
 <div class="spacer"></div>
 <button id="help">使用说明</button>
-<button id="import">恢复备份</button>
+<button id="import" title="选择个人版 JSON 备份，新建副本，原项目不变">导入项目备份</button>
 <button id="deliver" class="main" hidden>分享与导出</button>
 </header>
 <main id="library">
@@ -30,18 +30,19 @@
 <p>原片留在你的设备上。每条意见都能定位到相应画面。</p>
 <div class="row">
 <button id="open" class="main">选择本机视频</button>
-<button id="demo">体验示例片</button>
+<button id="demo">打开示例片《归帆》</button>
 </div>
 </section>
 <section id="installControls" hidden>
-<div><b>CutNote 个人版</b><small id="readyState" role="status">在线使用</small></div>
+<div><b>CutNote 个人版 · 2.0.1</b><small id="readyState" role="status">在线使用</small></div>
+<button id="checkUpdate" hidden>检查更新</button>
 <button id="installApp" hidden>安装到桌面</button>
 <a href="../#guide" target="_blank" rel="noreferrer">连接 Agent 助手</a>
 </section>
 <section>
 <div class="row"><h2>最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
 <div id="history"></div>
-<p>再次打开本机项目时，需要重新选择原片。清理浏览器数据或更换设备前，请导出备份。</p>
+<p>重新打开本机项目时，请再次选择原片。导入个人版 JSON 备份会新建副本，不会覆盖现有项目。</p>
 </section>
 </main>
 <main id="desk" hidden>
@@ -83,7 +84,7 @@
 <dialog id="installGuide"><form method="dialog"><button>关闭</button></form>
 <h2>安装 CutNote</h2><p id="installHint"></p>
 <button class="main" id="nativeInstall" hidden>安装个人版</button>
-<p>请使用常用的浏览器和同一用户配置。在线启动时自动检查更新，审片过程中不会刷新。</p>
+<p>请使用常用的浏览器和同一用户配置。在线启动时自动检查更新，返回片库后再应用新版。也可以在片库点「检查更新」。</p>
 <small>浏览器和站点之间的片库相互独立。更换入口前，请先在原片库导出备份并保留视频。</small></dialog>
 <dialog id="photo"><form method="dialog"><button>关闭</button></form><p id="caption"></p><img id="large" alt="放大的批注截图"></dialog>
 <dialog id="editor"><form method="dialog"><button>取消</button></form><h2>编辑意见</h2><textarea id="change" rows="4" maxlength="2000" aria-label="修改意见正文"></textarea><button id="update" class="main">保存修改</button></dialog>
@@ -96,7 +97,7 @@
 <h3>核对改稿</h3>
 <p>打开原项目，点「添加新版」。点旧意见的「对比」查看原截图与新版相同时刻的画面。若剪辑改变了时间位置，请手动定位后核对。确认修改后勾选「已通过」。</p>
 <h3>本机保存</h3>
-<p>意见、截图与草稿保存在当前浏览器。原片不会写入备份。建议定期下载 JSON 备份。恢复时将新建项目副本，原有记录保留。</p></dialog>
+<p>意见、截图与草稿保存在当前浏览器。原片不会写入备份。建议定期下载 JSON 备份。点片库的「导入项目备份」可从 JSON 文件新建副本，保留原项目。</p></dialog>
 <dialog id="share"><form method="dialog"><button>关闭</button></form><h2>分享与导出</h2>
 <p id="scope"></p>
 <h3>交给 AI 修改</h3>

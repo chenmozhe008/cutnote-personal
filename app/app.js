@@ -38,6 +38,9 @@ function connect() {
     } catch {resolve()}
   });
 }
+// A page upgrade must wait for IndexedDB, including a final draft on Back.
+const pendingWrites=new Set(),unsavedProjects=new Set();
+window.cutnoteSaveState=()=>pendingWrites.size?'pending':unsavedProjects.size?'failed':'ready';
 function save(p=project) {
   window.refreshExchange?.();
   clearTimeout(saveTimer);
@@ -45,11 +48,19 @@ function save(p=project) {
   p.updated=Date.now();
   projects.set(p.id,p);
   const status=text=>{if(project===p)$('status').textContent=text};
-  const fail=()=>status('仅本次有效，请备份');
+  const write={};
+  pendingWrites.add(write);
+  function finish(ok){
+    pendingWrites.delete(write);
+    if(ok)unsavedProjects.delete(p.id);else unsavedProjects.add(p.id);
+    status(ok?'已保存到本机':'仅本次有效，请备份');
+    window.dispatchEvent(new Event('cutnote-saved'));
+  }
+  const fail=()=>finish(false);
   try {
     status('保存中…');
     const tx=database.transaction('projects','readwrite');
-    tx.oncomplete=()=>status('已保存到本机');
+    tx.oncomplete=()=>finish(true);
     tx.onabort=fail;
     tx.objectStore('projects').put(p);
   } catch {fail()}
@@ -97,9 +108,9 @@ function show(p,index,at) {
   if(src)video.src=src;
   else{
     video.removeAttribute('src');
-    if(v.demo)sampleClip().then(()=>{
+    if(v.demo)sampleClip(v).then(()=>{
       if(v!==current||!project)return;
-      if(window.localClip)video.src=window.localClip;
+      if(source(v))video.src=source(v);
       else notify('示例片加载失败，请联网后重试。');
     });
   }
@@ -119,9 +130,9 @@ function show(p,index,at) {
   refresh();
   save();
 }
-function source(v){return v.demo?window.localClip:urls.get(v.id)}
+function source(v){return v.demo?(v.sample==='bay'?window.bayClip:window.localClip):urls.get(v.id)}
 function openMovie(file,isNew=false) {
-  const v={id:uid(), name:file?file.name:'海岸列车 · 示例片', size:file?.size||0,demo:!file,draft:newDraft()};
+  const v={id:uid(), name:file?file.name:'归帆 · 示例片',sample:file?undefined:'bay', size:file?.size||0,demo:!file,draft:newDraft()};
   if(file)urls.set(v.id, URL.createObjectURL(file));
   const p=isNew?project:{id:uid(),versions:[],notes:[]};
   p.versions.push(v);
@@ -461,7 +472,7 @@ function restore(input){
   const p=input.project;
   const versions=p.versions.map(v=>{
     check(Number.isSafeInteger(v.size)&&v.size>=0&&typeof v.name==='string');
-    return {id:uid(),name:v.name,size:v.size,demo:v.demo===true,draft:parse(v.draft,true)};
+    return {id:uid(),name:v.name,size:v.size,demo:v.demo===true,sample:v.demo===true&&v.sample==='bay'?'bay':undefined,draft:parse(v.draft,true)};
   });
   const valid=i=>Number.isInteger(i)&&i>=0&&i<versions.length;
   check(valid(p.index));
@@ -478,12 +489,28 @@ $('backup').onchange=async()=>{
   try{
     const p=restore(JSON.parse(await file.text()));
     show(p,p.index);
-    notify('已恢复为独立副本。');
+    notify('已导入为独立副本，原项目不变。');
   }catch{notify('无法读取，请使用 CutNote 个人版 JSON 备份。')}
 };
 // Use the bundled, seekable sample on hosts without HTTP byte ranges.
-let loadingSample;
-function sampleClip(){
+let loadingSample,loadingBay;
+function sampleClip(v){
+  // Projects without a sample identifier still refer to the original train.
+  if(v.sample==='bay'){
+    if(location.protocol==='file:'){
+      return loadingBay??=new Promise(resolve=>{
+        const script=document.createElement('script');
+        script.onload=resolve;
+        script.onerror=()=>{window.bayClip='../film.mp4';resolve()};
+        script.src='bay.js';
+        document.head.append(script);
+      });
+    }
+    return loadingBay??=fetch('../film.mp4?v=5').then(async response=>{
+      if(!response.ok)throw Error();
+      window.bayClip=URL.createObjectURL(await response.blob());
+    }).catch(()=>{loadingBay=null});
+  }
   return loadingSample??=new Promise(resolve=>{
     const script=document.createElement('script');
     script.onload=resolve;

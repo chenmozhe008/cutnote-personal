@@ -6,7 +6,9 @@
 </resources><library><event name="CutNote"><project name="CutNote · 归帆 · 第 1 版">
 <sequence format="r1" duration="250/25s" tcStart="90000/25s" tcFormat="NDF"><spine>
 <gap name="CutNote · 归帆 · 第 1 版" offset="90000/25s" start="0s" duration="250/25s">
-<marker start="0/25s" duration="1/25s" value="#03 整片 00:00.00–00:10.00 · 船尾这张帆换成米白色，另外两张保留红色。" />
-<marker start="38/25s" duration="1/25s" value="#01 单帧 00:01.52 · 去掉落日边缘的一帧白光。" />
-<marker start="83/25s" duration="1/25s" value="#02 片段 00:03.32–00:06.64 · 只去掉飞过主帆的这只鸟，保留上面的两只。" />
+<marker start="0/25s" duration="1/25s" value="#05 整片 00:00.00–00:10.00 · 三个镜头里，船尾帆都用同一种米白色。" />
+<marker start="32/25s" duration="1/25s" value="#01 单帧 00:01.28 · 船尾这张帆改成米白色，另外两张保留红色。" />
+<marker start="33/25s" duration="1/25s" value="#02 片段 00:01.32–00:03.32 · 倒影跟着船帆变色，旁边的金色波光保留。" />
+<marker start="38/25s" duration="1/25s" value="#03 单帧 00:01.52 · 去掉山脊上这一帧闪光，保留夕阳的光晕。" />
+<marker start="83/25s" duration="1/25s" value="#04 片段 00:03.32–00:06.64 · 只移除飞过主帆的这只鸟，留下上面两只。" />
 </gap></spine></sequence></project></event></library></fcpxml>

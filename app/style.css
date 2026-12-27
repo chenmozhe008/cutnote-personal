@@ -130,7 +130,7 @@ dialog{padding:18px}
 .demoCaption strong{font-size:clamp(20px,2.2vw,28px);font-weight:630}
 .sampleScope{font-size:clamp(12px,1.15vw,15px);font-weight:450}
 .demoCaption svg{flex-shrink:0;transition:transform .18s}
-#demo:hover svg{transform:translateX(3px)}
+#demo:hover .demoCaption svg{transform:translateX(3px)}
 #history{margin:14px 0 0;border-bottom:1px solid var(--line)}
 #history button:hover,#olderList button:hover{color:var(--ink)}
 #older{margin-block:12px;color:var(--ink)}
@@ -170,3 +170,7 @@ article.selected{background:#fff3e6}
 #list.example article button:not(.thumb){min-height:32px}
 #list.example article label{font-size:13px}
 }
+
+#demo{position:relative}
+#demo .sampleMarks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fffde3;stroke-width:4;filter:drop-shadow(0 1px 3px #442905)}
+.sampleMarks ellipse:not(:first-child){stroke-dasharray:9 8;opacity:.85;stroke-width:3}

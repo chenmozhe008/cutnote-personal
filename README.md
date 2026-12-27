@@ -6,11 +6,13 @@
 
 [直接打开个人版](https://cutnote-studio.pages.dev/app/index.html) · [体验示例片](https://cutnote-studio.pages.dev/app/index.html?demo=1) · [产品官网](https://cutnote-studio.pages.dev/) · [下载离线包](https://cutnote-studio.pages.dev/downloads/CutNote-Offline.zip)
 
-![归帆示例片](poster.jpg)
+![归帆示例片](shots/desktop.jpg)
+
+《归帆》包含五条可编辑的示例意见。打开后，实线圈出要修改的船帆，虚线标明另外两张要保留的帆。点不同的时间码，查看倒影、单帧闪光和飞鸟。官网还可以切换到预制改稿，在同一位置对比。
 
 ## 第一次使用
 
-个人版可以直接在浏览器中使用。已加入团队的用户请沿用团队版入口。两个版本的片库独立，日常使用只需选择其中一个。
+个人版可以直接在浏览器中使用。已加入团队的用户请沿用企业版入口。两个版本的片库独立，日常使用只需选择其中一个。
 
 1. 用电脑浏览器打开个人版。需要离线使用时，下载并完整解压 ZIP，双击 `app/index.html`。无需安装插件或注册账号。建议先用常见的 H.264 MP4 视频。
 2. 选择本机视频。暂停后圈出问题，写一条修改意见。需要指定一段时，分别设置起点、终点。点击已保存的意见可以回看。
@@ -57,9 +59,9 @@ node agent.mjs submit "专用文件夹路径" "本轮编号" "改稿.mp4" "只�
 - 重要项目请在「分享与导出」下载 JSON 备份，另行保存各版视频。换电脑或清理浏览器数据前先验证备份。用「导入项目备份」导入时会新建副本。
 - 备份和图文包可能含有敏感画面。只把获准的内容交给可信的人或工具。下载样片或网页需要网络，个人版代码不会将用户选择的视频上传。
 
-## 反馈与团队试用
+## 反馈与企业版试用
 
-[团队试用与企业合作请通过官网邮件联系](https://cutnote-studio.pages.dev/#contact)。
+[企业版试用与企业合作请通过官网邮件联系](https://cutnote-studio.pages.dev/#contact)。
 
 [在 GitHub Issues 联系我们](https://github.com/chenmozhe008/cutnote-personal/issues/new)。请只提供使用场景、复现步骤和浏览器版本。留言公开，请勿附带真实项目、联系方式、客户资料或访问链接。团队协作另行限邀内测。
 

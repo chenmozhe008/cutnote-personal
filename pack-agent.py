@@ -9,7 +9,7 @@ with ZipFile(root/'downloads/CutNote-Agent.zip','w') as out:
         out.writestr(ZipInfo('CutNote-Agent/'+path),(root/path).read_bytes(),compress_type=ZIP_DEFLATED)
 
 with ZipFile(root/'downloads/CutNote-Offline.zip','w') as out:
-    for path in ['LICENSE','poster.jpg','logo.svg','app/index.html','app/app.js','app/style.css','app/install.js','app/exchange.js','app/demo.js','app/manifest.webmanifest','app/icon192.png','app/icon512.png']:
+    for path in ['LICENSE','poster.jpg','app/example.js','logo.svg','app/index.html','app/app.js','app/style.css','app/install.js','app/exchange.js','app/demo.js','app/manifest.webmanifest','app/icon192.png','app/icon512.png']:
         out.writestr(ZipInfo('CutNote/'+path),(root/path).read_bytes(),compress_type=ZIP_DEFLATED)
 
     # file:// video needs a same-document source for canvas capture.

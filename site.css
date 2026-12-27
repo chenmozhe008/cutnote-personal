@@ -120,3 +120,26 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 }
 .first .lead{margin-bottom:30px}.foot a:last-child{margin-left:auto}.foot a:first-of-type{margin-left:8px}
 @media(max-width:660px){.foot{display:flex;flex-wrap:wrap;gap:0 8px}.foot span{flex-basis:100%}.foot a:first-of-type{margin-left:0}.first .lead{margin-bottom:22px}}
+
+/* Keep markers away from the scrubber thumb and give each scope its own lane. */
+.scrub{position:relative;flex:1;min-width:38px;height:42px;display:flex;align-items:center}
+.scrub #pos{margin:0;width:100%;min-width:0;cursor:pointer}
+.cues{position:absolute;inset:0 7px;pointer-events:none}
+.cues i{position:absolute;top:6px;width:6px;height:6px;border-radius:50%;transform:translateX(-50%);background:#eee}
+.cues .span,.cues .whole{height:3px;border-radius:3px;transform:none;top:31px;background:#f1be92}
+.cues .whole{top:37px;height:2px;background:#928880}
+.cues i.current{background:#ff902f;box-shadow:0 0 0 1px #161618}
+.stage ellipse:not(:first-child){opacity:.82;stroke-width:1.5}
+.demo aside{padding:16px 22px;gap:2px}
+.demo .note{font-size:14px;line-height:1.5;padding:9px 12px;margin:0 -12px;border-radius:11px}
+.demo .note span{margin-bottom:2px;font-variant-numeric:tabular-nums}
+.bayTitle{margin-bottom:5px}.bayHint{margin-top:7px;padding-top:10px}
+.track i:first-child{left:12.8%}
+.track i:nth-child(2){left:13.2%;width:20%}
+.track i:nth-child(3){left:15.2%;top:6px;height:10px}
+.track i:nth-child(3):before{display:block}
+.track i:nth-child(4){left:33.2%;top:18px;width:33.2%;height:7px;border-radius:5px}
+.samplemarks{flex-wrap:wrap}
+#decision b{white-space:normal}
+@media(max-width:970px) and (min-width:661px){.demo aside{grid-template-columns:1fr 1fr;gap:5px 30px}}
+@media(max-width:660px){.demo aside{padding:12px 18px}.demo .note{width:calc(100% + 20px);padding:8px 10px;margin:0 -10px}.bayHint{font-size:12px}}

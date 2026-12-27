@@ -67,7 +67,7 @@ function save(p=project) {
 }
 addEventListener('pagehide',()=>save());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-const sampleId='cutnote-bay-example-v1';
+const sampleId='cutnote-bay-example-v2';
 function library() {
   save();
   project=null;
@@ -93,7 +93,7 @@ function library() {
   $('older').hidden=!$('olderList').childElementCount;
   if(!$('history').childElementCount){
     const row=element('button','');
-    row.append(element('span','归帆 · 示例片','spacer'),element('small','查看 3 条示例意见 ›'));
+    row.append(element('span','归帆 · 示例片','spacer'),element('small','查看 5 条示例意见 ›'));
     row.onclick=openExample;
     $('history').append(row);
   }
@@ -118,7 +118,14 @@ function show(p,index,at) {
   const src=source(current);
   $('reopen').hidden=!!src||current.demo;
   const v=current;
-  if(p.id===sampleId&&v===p.versions[0])loadExampleImages(p,v);
+  if(p.id===sampleId&&index===0){
+    const d=v.draft;
+    if(at==null&&!d.text&&!d.shapes.length&&d.at==null&&d.start==null){
+      preview=p.notes.find(n=>n.index===0)??null;
+      at=preview?.at;
+    }
+    loadExampleImages(p,v);
+  }
   if(src)video.src=src;
   else{
     video.removeAttribute('src');
@@ -149,19 +156,16 @@ function openExample(){
   const existing=projects.get(sampleId);
   if(existing){show(existing,existing.index);return}
   const version={id:uid(),name:'归帆 · 示例片',sample:'bay',size:0,demo:true,draft:newDraft()};
-  const mark=(text,at,start,end,cx,cy,rx,ry)=>({text,at,start,end,index:0,image:'',done:false,
-    shapes:[[cx/960,cy/540,rx/960,ry/540]]});
-  const notes=[
-    mark('落日边缘闪了一帧白光，去掉这道光。',1.52,null,null,687,249,47,27),
-    mark('只去掉飞过主帆的这只鸟，保留上面的两只。',5.2,3.32,6.64,489,222,43,25),
-    mark('船尾这张帆换成米白色，另外两张保留红色。',1.28,0,10,300,294,45,69)
-  ];
-  show({id:sampleId,versions:[version],index:0,notes},0,1.28);
+  const notes=window.cutnoteExample.map(({text,at,start=null,end=null,rings})=>({
+    text,at,start,end,index:0,image:'',done:false,
+    shapes:rings.map(([x,y,rx,ry])=>[x/960,y/540,rx/960,ry/540])
+  }));
+  show({id:sampleId,versions:[version],index:0,notes},0);
 }
 // Decode the sample in a separate player. Creating thumbnails never seeks the editor.
 let examplePending=false;
 async function loadExampleImages(p,v){
-  const missing=p.notes.slice(0,3).filter(n=>!n.image);
+  const missing=p.notes.filter(n=>n.index===0&&!n.image);
   if(!missing.length||examplePending)return;
   examplePending=true;
   const clip=document.createElement('video');
@@ -204,6 +208,18 @@ $('movie').onchange=()=>{
 $('reopen').onclick=()=>pick('restore');
 $('open').onclick=()=>pick('open');
 $('addVersion').onclick=()=>pick('next');
+if(window.cutnoteExample){
+  const cover=document.createElementNS(marks.namespaceURI,'svg');
+  cover.setAttribute('viewBox','0 0 960 540');
+  cover.setAttribute('aria-hidden','true');
+  cover.classList.add('sampleMarks');
+  for(const [cx,cy,rx,ry] of window.cutnoteExample[0].rings){
+    const ring=document.createElementNS(marks.namespaceURI,'ellipse');
+    for(const [k,v] of Object.entries({cx,cy,rx,ry}))ring.setAttribute(k,v);
+    cover.append(ring);
+  }
+  $('demo').prepend(cover);
+}
 $('demo').onclick=openExample;
 $('version').onchange=()=>show(project,Number($('version').value));
 $('home').onclick=$('back').onclick=library;
@@ -242,6 +258,7 @@ function paint(shapes){
   for(const [x,y,rx,ry] of shapes){
     const e=document.createElementNS(marks.namespaceURI,'ellipse');
     for(const [k,v] of Object.entries({cx:x*1000,cy:y*1000,rx:rx*1000,ry:ry*1000,fill:'none',stroke:preview?'#fffde3':'#ff7020','stroke-width':preview?2.5:3,'vector-effect':'non-scaling-stroke'}))e.setAttribute(k,v);
+    if(project?.id===sampleId&&preview&&shapes===preview.shapes&&marks.childElementCount)e.setAttribute('stroke-dasharray','4 4');
     marks.append(e);
   }
 }
@@ -272,7 +289,8 @@ function capture(d,clip=video){
     const scale=Math.min(1,960/Math.max(clip.videoWidth,clip.videoHeight));
     const w=canvas.width=Math.round(clip.videoWidth*scale),h=canvas.height=Math.round(clip.videoHeight*scale);
     ctx.drawImage(clip,0,0,w,h);
-    for(const [x,y,rx,ry] of d.shapes){
+    for(const [i,[x,y,rx,ry]] of d.shapes.entries()){
+      if(clip!==video&&i)ctx.setLineDash([8,6]);
       ctx.beginPath();ctx.ellipse(x*w,y*h,rx*w,ry*h,0,0,2*Math.PI);
       if(clip!==video){ctx.strokeStyle='#342010a6';ctx.lineWidth=6;ctx.stroke()}
       ctx.strokeStyle=clip!==video?'#fffde3':'#ff7020';ctx.lineWidth=clip!==video?3:4;ctx.stroke();

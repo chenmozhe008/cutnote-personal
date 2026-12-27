@@ -74,6 +74,16 @@ node agent.mjs submit "专用文件夹路径" "本轮编号" "改稿.mp4" "将�
 
 </details>
 
+## 仓库结构
+
+| 目录或文件 | 用途 |
+| --- | --- |
+| `index.html`、`site.js`、`site.css` | 官网首页和交互 |
+| [personal/](personal/) | 个人版审片台、批注工具、示例和离线缓存 |
+| [shots/](shots/) 和根目录演示素材 | 功能截图、样片和改稿对照 |
+| [AGENT-GUIDE.md](AGENT-GUIDE.md)、`start.mjs`、`agent.mjs` | 启动本机审片会话，交接意见和改稿 |
+| [downloads/](downloads/) 和 `pack-agent.py` | 助手包、离线包及剪辑软件示例 |
+
 ## 本地运行与测试
 
 需要 Python 3 和 Node.js 20 或更高版本，无需构建。在仓库根目录运行以下命令。

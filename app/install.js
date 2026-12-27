@@ -24,7 +24,7 @@
  if(url.searchParams.has('install')){
    dialog.showModal();url.searchParams.delete('install');history.replaceState(null,'',url);
  }
- if(!('serviceWorker' in navigator))return;
+ if(!('serviceWorker' in navigator)){el('readyState').textContent='当前浏览器不支持自动更新，请刷新网页。';return}
  const state=el('readyState');let wasControlled=!!navigator.serviceWorker.controller;
  const manual=el('checkUpdate'),notice='cutnote-upgraded:'+location.pathname;
  let upgrade=false,refreshed=false;
@@ -36,7 +36,7 @@
    if(writes==='failed'){state.textContent='本机保存失败，已暂停更新。请先导出项目备份。';return}
    upgrade=false;
    try{sessionStorage.setItem(notice,"1")}catch{}
-   const clean=new URL(location.href);clean.searchParams.delete('demo');location.replace(clean.href);
+   const clean=new URL(location.href);clean.searchParams.delete('demo');history.replaceState(null,'',clean);location.reload();
  }
  new MutationObserver(reloadWhenIdle).observe(el('desk'),{attributes:true,attributeFilter:['hidden']});
  addEventListener('cutnote-saved',reloadWhenIdle);
@@ -51,6 +51,7 @@
    navigator.serviceWorker.ready.then(()=>{
      if(!upgrade)state.textContent=refreshed?'已更新到最新版本 · 可离线打开本机视频':'可离线打开本机视频 · 联网自动检查更新';
      manual.hidden=false;
+     if(refreshed&&typeof notify==='function')notify('CutNote 已更新，可以继续审片。');
    });
    manual.onclick=async()=>{
      if(upgrade){reloadWhenIdle();return}
@@ -69,6 +70,7 @@
      finally{manual.disabled=false}
    };
    const check=()=>{if(!document.hidden&&navigator.onLine)reg.update().catch(()=>{})};
+   if(wasControlled&&!refreshed)check();
    addEventListener('online',check);document.addEventListener('visibilitychange',check);
  }).catch(()=>{state.textContent='当前仅支持在线使用'});
 })();

@@ -22,7 +22,7 @@ function time(t) {
   const n=Math.round(t*100), pad=x=>String(x).padStart(2,'0');
   return pad(Math.floor(n/6000))+':'+pad(Math.floor(n/100)%60)+'.'+pad(n%100);
 }
-const position = n => n.start!==null ? time(n.start)+' – '+(n.end===null?'待设终点':time(n.end)) : time(n.at);
+const position = n => n.start===0&&n.end!=null&&Math.abs(n.end-video.duration)<.01?'整片 · '+time(n.end):n.start!==null ? time(n.start)+' – '+(n.end===null?'待设终点':time(n.end)) : time(n.at);
 function connect() {
   return new Promise(resolve=>{
     try {
@@ -31,9 +31,7 @@ function connect() {
       req.onerror=req.onblocked=()=>resolve();
       req.onsuccess=()=>{
         database=req.result;
-        const all=database.transaction('projects').objectStore('projects').getAll();
-        all.onsuccess=()=>{for(const p of all.result)projects.set(p.id,p); resolve()};
-        all.onerror=()=>resolve();
+        buildIndex().then(resolve,()=>{notify('项目列表未能完整读取，请重新打开片库。');resolve()});
       };
     } catch {resolve()}
   });
@@ -47,12 +45,18 @@ function save(p=project) {
   if(!p)return;
   p.updated=Date.now();
   projects.set(p.id,p);
+  const row=shelfSummary(p);
+  summaries.set(p.id,row);
   const status=text=>{if(project===p)$('status').textContent=text};
   const write={};
   pendingWrites.add(write);
   function finish(ok){
     pendingWrites.delete(write);
-    if(ok)unsavedProjects.delete(p.id);else unsavedProjects.add(p.id);
+    if(ok){
+      unsavedProjects.delete(p.id);
+      remember(row);
+      if(summaries.get(p.id)===row&&project!==p)projects.delete(p.id);
+    }else unsavedProjects.add(p.id);
     status(ok?'已保存到本机':'仅本次有效，请备份');
     window.dispatchEvent(new Event('cutnote-saved'));
   }
@@ -67,7 +71,7 @@ function save(p=project) {
 }
 addEventListener('pagehide',()=>save());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-const sampleId='cutnote-bay-example-v2';
+const sampleId='cutnote-bay-example-203';
 function library() {
   save();
   project=null;
@@ -77,28 +81,91 @@ function library() {
   video.load();
   $('desk').hidden=$('deliver').hidden=true;
   $('library').hidden=$('import').hidden=false;
-  $('history').replaceChildren();
-  $('olderList').replaceChildren();
-  for(const p of [...projects.values()].sort((a,b)=>b.updated-a.updated)) {
-    const b=element('button','');
-    b.append(element('span',p.versions[0].name,'spacer'),element('small',p.versions.length+' 版 · '+p.notes.length+' 条意见 ›'));
-    b.onclick=()=>show(p,p.index);
-    // Only the canonical example belongs in Recents. Keep old annotations reachable.
-    if(p.versions[0].demo&&p.id!==sampleId){
-      const authored=p.notes.length||p.versions.length>1||p.versions.some(({draft:d})=>
-        d.text||d.shapes.length||d.image||d.at!=null||d.start!=null);
-      if(authored||p.imported)$('olderList').append(b);
-    }else $('history').append(b);
+  ++opening;
+  $('shelfSearch').value='';
+  fillShelf();
+}
+// Rebuildable display index only. Original records remain in IndexedDB v1.
+const summaries=new Map(), summaryPrefix='cutnote:personal:summary:2:';
+function shelfSummary(p){
+  const first=p.versions[0],old=first.demo&&p.id!==sampleId;
+  const visible=!old||p.imported||p.notes.length||p.versions.some(({draft:d})=>
+    d.text||d.shapes.length||d.image||d.at!=null||d.start!=null)||p.versions.length>1;
+  return {id:p.id,title:first.name,version:p.versions.length,count:p.notes.length,updated:p.updated,old:!!old,visible:!!visible};
+}
+function remember(row){
+  try{localStorage.setItem(summaryPrefix+row.id,JSON.stringify(row))}catch{} // cache is optional
+}
+function requestValue(req){
+  return new Promise((resolve,reject)=>{
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+const records=()=>database.transaction('projects').objectStore('projects');
+async function buildIndex(){
+  const ids=await requestValue(records().getAllKeys()),missing=[];
+  for(const id of ids){
+    let row;
+    try{row=JSON.parse(localStorage.getItem(summaryPrefix+id))}catch{}
+    if(row?.id===id&&typeof row.title==='string'&&typeof row.visible==='boolean')summaries.set(id,row);
+    else missing.push(id);
   }
-  $('older').hidden=!$('olderList').childElementCount;
-  if(!$('history').childElementCount){
-    const row=element('button','');
-    row.append(element('span','归帆 · 示例片','spacer'),element('small','查看 5 条示例意见 ›'));
-    row.onclick=openExample;
-    $('history').append(row);
+  // Bound peak memory on the first run with older projects.
+  for(let i=0;i<missing.length;i+=6){
+    const store=records();
+    await Promise.all(missing.slice(i,i+6).map(async id=>{
+      const p=await requestValue(store.get(id));
+      if(!p||summaries.has(id))return;
+      const row=shelfSummary(p);
+      summaries.set(id,row);remember(row);
+    }));
   }
 }
+let opening=0;
+async function openRecord(id){
+  const run=++opening;
+  if(shelf.bin().has(id))return notify('请先在「最近删除」中恢复项目。');
+  try{
+    const p=projects.get(id)||await requestValue(records().get(id));
+    if(run!==opening||project)return;
+    if(!p)throw Error();
+    show(p,p.index);
+  }catch{notify('项目读取失败，请重新打开片库。')}
+}
+let shelf;
+function fillShelf(){
+  const list=$('history'), search=$('shelfSearch');
+  if(!shelf)shelf=shelfControls(list,'cutnote:personal:trash:1',fillShelf,id=>
+    pendingWrites.size>0||unsavedProjects.has(id));
+  search.oninput=fillShelf;
+
+  const bin=shelf.bin(),query=search.value.trim().normalize('NFKC').toLowerCase();
+  const rows=[...summaries.values()].filter(r=>r.visible&&!r.old&&r.id!==sampleId).sort((a,b)=>b.updated-a.updated);
+  const removed=rows.filter(r=>bin.has(r.id)).length;
+  $('shelfTitle').textContent=shelf.trash()?'项目管理':shelf.all()||query?'审片项目':'最近的项目';
+  const items=rows.filter(r=>bin.has(r.id)===shelf.trash()&&r.title.normalize('NFKC').toLowerCase().includes(query));
+  const card=r=>{
+    const b=element('button','');
+    const icon=element('span','','shelfIcon');
+    icon.setAttribute('aria-hidden','true');
+icon.innerHTML='<svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="3"/><path fill="currentColor" d="M10 7l5 3-5 3Z"/></svg>';
+    b.append(icon,element('span',r.title,'spacer'),element('small',r.version+' 版 · '+r.count+' 条意见 ›'));
+    b.onclick=()=>openRecord(r.id);
+    return b;
+  };
+  shelf.render(items,query,card,rows.length-removed,removed);
+  search.hidden=!rows.length;
+  if(!items.length&&!shelf.trash())list.append(element('p',query?'没有匹配的项目。':'暂无审片项目。'));
+  $('olderList').replaceChildren(...[...summaries.values()].filter(r=>r.old&&r.visible).map(card));
+  $('older').hidden=!$('olderList').childElementCount;
+  $('shelfTitle').closest('section').hidden=!rows.length&&$('older').hidden;
+  $('sampleRow').hidden=hideExample;
+  $('showSample').hidden=!hideExample;
+}
+
 function show(p,index,at) {
+  cancelAnimationFrame(segmentFrame);
   if(project)save();
   project=p;
   current=p.versions[index];
@@ -153,40 +220,34 @@ function show(p,index,at) {
 }
 function source(v){return v.demo?(v.sample==='bay'?window.bayClip:window.localClip):urls.get(v.id)}
 function openExample(){
-  const existing=projects.get(sampleId);
-  if(existing){show(existing,existing.index);return}
+  if(summaries.has(sampleId)){
+    if(shelf?.bin().has(sampleId))return notify('请先在「最近删除」中恢复示例项目。');
+    return openRecord(sampleId);
+  }
   const version={id:uid(),name:'归帆 · 示例片',sample:'bay',size:0,demo:true,draft:newDraft()};
-  const notes=window.cutnoteExample.map(({text,at,start=null,end=null,rings})=>({
+  const notes=window.cutnoteExample.map(({text,at,start=null,end=null,shapes})=>({
     text,at,start,end,index:0,image:'',done:false,
-    shapes:rings.map(([x,y,rx,ry])=>[x/960,y/540,rx/960,ry/540])
+    shapes
   }));
   show({id:sampleId,versions:[version],index:0,notes},0);
 }
-// Decode the sample in a separate player. Creating thumbnails never seeks the editor.
-let examplePending=false;
+// Use the exact five stills to avoid blank video frames on mobile WebKit.
+const exampleFrames=['bird','water','flash','flight','wide'];
 async function loadExampleImages(p,v){
   const missing=p.notes.filter(n=>n.index===0&&!n.image);
-  if(!missing.length||examplePending)return;
-  examplePending=true;
-  const clip=document.createElement('video');
-  clip.muted=true;clip.playsInline=true;clip.preload='auto';
-  const once=event=>new Promise((ok,fail)=>{
-    const done=e=>{clearTimeout(timer);clip.removeEventListener(event,done);clip.removeEventListener('error',done);
-      if(e?.type===event)ok();else fail()};
-    const timer=setTimeout(done,10000);
-    clip.addEventListener(event,done);clip.addEventListener('error',done);
-  });
-  try{
-    await sampleClip(v);
-    if(!source(v))return;
-    clip.src=source(v);await once('loadedmetadata');
-    for(const n of missing){
-      clip.currentTime=n.at;await once('seeked');
-      n.image=capture(n,clip);
-    }
-    if(project===p){renderNotes();save()}
-  }catch{/* Text, timestamps and vector annotations remain usable. */}
-  finally{clip.removeAttribute('src');clip.load();examplePending=false}
+  if(!missing.length)return;
+  if(location.protocol==='file:')await sampleClip(v);
+  for(const n of missing){
+    const i=window.cutnoteExample.findIndex(m=>m.at===n.at);
+    if(i<0)continue;
+    try{
+      const img=new Image();
+      img.src=window.bayStills?.[i]||'../shots/'+exampleFrames[i]+'.jpg';
+      await img.decode();
+      n.image=annotatedImage(n,img,img.naturalWidth,img.naturalHeight);
+    }catch{} // Keep editable vector notes when the example is unavailable.
+  }
+  if(project===p){renderNotes();save()}
 }
 function openMovie(file,isNew=false) {
   const v={id:uid(),name:file.name,size:file.size,demo:false,draft:newDraft()};
@@ -208,18 +269,19 @@ $('movie').onchange=()=>{
 $('reopen').onclick=()=>pick('restore');
 $('open').onclick=()=>pick('open');
 $('addVersion').onclick=()=>pick('next');
-if(window.cutnoteExample){
-  const cover=document.createElementNS(marks.namespaceURI,'svg');
-  cover.setAttribute('viewBox','0 0 960 540');
-  cover.setAttribute('aria-hidden','true');
-  cover.classList.add('sampleMarks');
-  for(const [cx,cy,rx,ry] of window.cutnoteExample[0].rings){
-    const ring=document.createElementNS(marks.namespaceURI,'ellipse');
-    for(const [k,v] of Object.entries({cx,cy,rx,ry}))ring.setAttribute(k,v);
-    cover.append(ring);
-  }
-  $('demo').prepend(cover);
+const samplePref='cutnote:hide-example';
+let hideExample=false;
+try{hideExample=localStorage.getItem(samplePref)==='1'}catch{}
+function setSampleHidden(value){
+  hideExample=value;
+  try{localStorage.setItem(samplePref,value?'1':'0')}catch{}
+  $('sampleRow').hidden=value;$('showSample').hidden=!value;
 }
+$('hideSample').onclick=()=>{setSampleHidden(true);notify('已隐藏示例，可在「使用说明」中恢复。')};
+$('showSample').onclick=()=>{
+  setSampleHidden(false);$('guide').close();
+  if(!project)$('demo').focus();else notify('已恢复片库下方的示例入口。');
+};
 $('demo').onclick=openExample;
 $('version').onchange=()=>show(project,Number($('version').value));
 $('home').onclick=$('back').onclick=library;
@@ -240,12 +302,29 @@ function fit(){
 new ResizeObserver(fit).observe($('stage'));
 function mode(on){
   drawing=on;
+  if(!on)origin=null;
+  $('palette').hidden=!on;
   if(on){preview=null;video.pause();refresh()}
   marks.classList.toggle('active',on);
   $('draw').setAttribute('aria-pressed',String(on));
 }
 function ready(){return video.readyState>=2&&!video.seeking}
-function seek(t){video.pause();video.currentTime=t}
+let segmentFrame=0
+function seek(t){cancelAnimationFrame(segmentFrame);video.pause();video.currentTime=t}
+async function playSection(player,n){
+  cancelAnimationFrame(segmentFrame);
+  player.currentTime=n.start;
+  const stop=()=>{
+    if(player.paused||player.ended)return;
+    if(player.currentTime>=n.end-.01){
+      player.pause();
+      player.currentTime=Math.max(n.start,n.end-.02);
+      return;
+    }
+    segmentFrame=requestAnimationFrame(stop);
+  };
+  try{await player.play();stop()}catch(e){if(e.name!=='AbortError')notify('播放失败，请检查视频。')}
+}
 $('seek').oninput=()=>seek(Number($('seek').value));
 $('play').onclick=()=>video.paused?video.play().catch(()=>notify('无法播放，请核对视频格式。')):video.pause();
 video.onclick=()=>$('play').click();
@@ -253,14 +332,21 @@ video.onplay=()=>{mode(false);$('play').textContent='Ⅱ';$('play').ariaLabel='�
 video.onpause=()=>{$('play').textContent='▶';$('play').ariaLabel='播放'};
 video.onerror=()=>{if(project&&source(current)){notify('无法播放，请使用浏览器支持的 MP4 视频。');refresh()}};
 $('draw').onclick=()=>mode(!drawing);
+let tool='oval',stroke=[],pointer;
+for(const button of $('palette').querySelectorAll('button')){
+  button.onclick=()=>{
+    tool=button.dataset.tool;
+    for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+    refresh();
+  };
+}
 function paint(shapes){
-  marks.replaceChildren();
-  for(const [x,y,rx,ry] of shapes){
-    const e=document.createElementNS(marks.namespaceURI,'ellipse');
-    for(const [k,v] of Object.entries({cx:x*1000,cy:y*1000,rx:rx*1000,ry:ry*1000,fill:'none',stroke:preview?'#fffde3':'#ff7020','stroke-width':preview?2.5:3,'vector-effect':'non-scaling-stroke'}))e.setAttribute(k,v);
-    if(project?.id===sampleId&&preview&&shapes===preview.shapes&&marks.childElementCount)e.setAttribute('stroke-dasharray','4 4');
-    marks.append(e);
+  if(video.videoWidth){
+    const k=Math.min(1,1920/Math.max(video.videoWidth,video.videoHeight));
+    const w=Math.round(video.videoWidth*k),h=Math.round(video.videoHeight*k);
+    if(marks.width!==w||marks.height!==h){marks.width=w;marks.height=h}
   }
+  Ink.paint(marks,shapes);
 }
 function refresh(){
   if(!project)return;
@@ -272,10 +358,10 @@ function refresh(){
   $('clear').hidden=!locked;
   $('undo').disabled=!d.shapes.length;
   const can=!!source(current)&&!video.error;
-  for(const id of ['play','seek','start','draw'])$(id).disabled=!can;
+  for(const id of ['play','seek','start','draw','whole'])$(id).disabled=!can;
   $('stop').disabled=!can||d.start===null;
   $('save').disabled=(!d.text.trim()&&!d.shapes.length)||(!can&&!locked)||d.start!==null&&d.end===null;
-  $('hint').textContent=d.start!==null&&d.end===null?'拖动进度条，再设终点':d.shapes.length?d.shapes.length+' 处圈选':locked?'意见位置已固定':'暂停后可在画面上圈选';
+  $('hint').textContent=d.start!==null&&d.end===null?'拖动进度条，再设终点':d.shapes.length?d.shapes.length+' 处标注':locked?'意见位置已固定':drawing?(tool==='text'?'点画面添加文字':'在画面上拖动标注'):'暂停后点「标注」';
   if(!origin){
     const mark=preview && !drawing && Math.abs(preview.at-t)<.02?preview:d;
     paint(Math.abs(mark.at-t)<.02?mark.shapes:[]);
@@ -284,17 +370,15 @@ function refresh(){
 for(const name of ['timeupdate','seeked','loadeddata','emptied'])video.addEventListener(name,refresh);
 function capture(d,clip=video){
   if(clip.readyState<2||clip.seeking||Math.abs(d.at-clip.currentTime)>.02)return '';
+  return annotatedImage(d,clip,clip.videoWidth,clip.videoHeight);
+}
+function annotatedImage(d,clip,width,height){
   try{
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-    const scale=Math.min(1,960/Math.max(clip.videoWidth,clip.videoHeight));
-    const w=canvas.width=Math.round(clip.videoWidth*scale),h=canvas.height=Math.round(clip.videoHeight*scale);
+    const scale=Math.min(1,960/Math.max(width,height));
+    const w=canvas.width=Math.round(width*scale),h=canvas.height=Math.round(height*scale);
     ctx.drawImage(clip,0,0,w,h);
-    for(const [i,[x,y,rx,ry]] of d.shapes.entries()){
-      if(clip!==video&&i)ctx.setLineDash([8,6]);
-      ctx.beginPath();ctx.ellipse(x*w,y*h,rx*w,ry*h,0,0,2*Math.PI);
-      if(clip!==video){ctx.strokeStyle='#342010a6';ctx.lineWidth=6;ctx.stroke()}
-      ctx.strokeStyle=clip!==video?'#fffde3':'#ff7020';ctx.lineWidth=clip!==video?3:4;ctx.stroke();
-    }
+    Ink.draw(ctx,d.shapes);
     return canvas.toDataURL('image/jpeg',.8);
   }catch{return ''}
 }
@@ -304,33 +388,62 @@ function point(e){
 }
 function shape(e){
   const [x,y]=point(e),[a,b]=origin;
+  if(tool==='box'||tool==='arrow')return {kind:tool,points:[a,b,x,y]};
+  if(tool==='pen'){
+    if(stroke.length<4094&&Math.hypot(x-stroke.at(-2),y-stroke.at(-1))>.002)stroke.push(x,y);
+    return {kind:tool,points:[...stroke,x,y]};
+  }
   return [(x+a)/2,(y+b)/2,Math.abs(x-a)/2,Math.abs(y-b)/2];
 }
-marks.onpointerdown=e=>{
-  if(origin||!ready())return;
+function commitMark(s){
   const d=current.draft;
-  if(d.shapes.length&&Math.abs(d.at-video.currentTime)>.02)return notify('请先点时间回到已圈选的画面，或重置位置。');
-  if(d.start!==null&&(video.currentTime<d.start||d.end!==null&&video.currentTime>d.end))return notify('请在所选片段内圈选。');
-  marks.setPointerCapture(e.pointerId);
-  origin=point(e);
+  d.at=video.currentTime;
+  d.shapes.push(s);
+  d.image=capture(d);refresh();save();
+}
+marks.onpointerdown=e=>{
+  if(!drawing||origin||!ready()||!e.isPrimary||e.button!==0)return;
+  const d=current.draft;
+  if(d.shapes.length&&Math.abs(d.at-video.currentTime)>.02)return notify('请先回到标注所在画面，或重置位置。');
+  if(d.start!==null&&(video.currentTime<d.start||d.end!==null&&video.currentTime>d.end))return notify('请在所选片段内标注。');
+  pointer=e.pointerId;
+  marks.setPointerCapture(pointer);
+  origin=point(e);stroke=[...origin];
 };
-marks.onpointermove=e=>{if(origin)paint([...current.draft.shapes,shape(e)])};
-marks.onpointercancel=()=>{origin=null;refresh()};
+marks.onpointermove=e=>{
+  if(origin&&e.pointerId===pointer&&tool!=='text')paint([...current.draft.shapes,shape(e)]);
+};
+marks.onpointercancel=e=>{if(e.pointerId===pointer){origin=null;refresh()}};
+marks.onlostpointercapture=marks.onpointercancel;
 marks.onpointerup=e=>{
-  if(!origin)return;
-  const s=shape(e),d=current.draft;
+  if(!origin||e.pointerId!==pointer)return;
+  const [a,b]=origin,[x,y]=point(e),s=shape(e);
   origin=null;
-  if(s[2]>.005&&s[3]>.005){
-    d.at=video.currentTime;
-    d.shapes.push(s);
-    d.image=capture(d);
-    save();
+  if(tool==='text'){
+    const dlg=$('inkDialog'),input=$('inkText'),v=current,t=video.currentTime;
+    dlg.returnValue='';input.value='';
+    dlg.onclose=()=>{
+      const text=input.value.trim();
+      if(dlg.returnValue==='add'&&text&&v===current&&Math.abs(video.currentTime-t)<.02)
+        commitMark({kind:'text',points:[x,y],text});
+    };
+    dlg.showModal();input.focus();return;
   }
-  refresh();
+  const enough=tool==='pen'?stroke.length>4||Math.hypot(x-a,y-b)>.01:
+    tool==='arrow'?Math.hypot(x-a,y-b)>.01:Math.abs(x-a)>.01&&Math.abs(y-b)>.01;
+  if(enough)commitMark(s);else refresh();
+};
+$('whole').onclick=()=>{
+  if(!ready()||!Number.isFinite(video.duration))return;
+  video.pause();
+  const d=current.draft;
+  d.start=0;d.end=video.duration;
+  if(!d.shapes.length){d.at=video.currentTime;d.image=capture(d)}
+  refresh();save();
 };
 $('undo').onclick=()=>{
   const d=current.draft;
-  if(Math.abs(d.at-video.currentTime)>.02)return notify('请点时间回到圈选画面，再撤销。');
+  if(Math.abs(d.at-video.currentTime)>.02)return notify('请点时间回到标注画面，再撤销。');
   d.shapes.pop();d.image=capture(d);refresh();save();
 };
 $('anchor').onclick=()=>{if(current.draft.at!==null&&source(current))seek(current.draft.at)};
@@ -341,7 +454,7 @@ $('clear').onclick=()=>{
 $('start').onclick=()=>{
   video.pause();
   const d=current.draft;
-  if(d.shapes.length&&video.currentTime>d.at)return notify('起点应早于圈选画面。');
+  if(d.shapes.length&&video.currentTime>d.at)return notify('起点应早于标注画面。');
   d.start=video.currentTime;d.end=null;
   if(!d.shapes.length){d.at=d.start;d.image=capture(d)}
   refresh();save();
@@ -349,7 +462,7 @@ $('start').onclick=()=>{
 $('stop').onclick=()=>{
   video.pause();
   const d=current.draft;
-  if(video.currentTime<=d.start||video.currentTime<d.at)return notify('请向后拖动，终点需包含圈选画面。');
+  if(video.currentTime<=d.start||video.currentTime<d.at)return notify('请向后拖动，终点需包含标注画面。');
   d.end=video.currentTime;
   refresh();save();
 };
@@ -365,7 +478,7 @@ $('save').onclick=()=>{
   const d=current.draft;
   d.at??=video.currentTime;
   if(!d.image)d.image=capture(d);
-  if(!d.image&&d.shapes.length)return notify('请点时间回到圈选画面，待画面加载后再添加。');
+  if(!d.image&&d.shapes.length)return notify('请点时间回到标注画面，待画面加载后再添加。');
   preview={...d,index:project.index,done:false};
   project.notes.push(preview);
   current.draft=newDraft();
@@ -393,20 +506,20 @@ function timeline(){
     ticks.append(tick);
   }
 }
-video.addEventListener('loadedmetadata',timeline);
+video.addEventListener('loadedmetadata',()=>{if(project)renderNotes()});
 video.addEventListener('emptied',timeline);
 function renderNotes(){
   timeline();
   const list=$('list');
-  list.classList.toggle('example',project.id===sampleId);
+
   list.replaceChildren();
   if(!project.notes.length)list.append(element('p','暂停视频，写下第一条意见。'));
   for(const n of project.notes){
     const article=element('article','',n.done?'done':'');
     const row=element('div','','row');
-    const sample=project.versions[n.index].sample==='bay';
-    const scopeLabel=sample?(n.start===null?'单帧 · '+time(n.at):n.start===0&&n.end===10?'整片 · 10 秒':'片段 · '+position(n)):position(n);
-    const title=element('button',(sample&&project.versions.length===1?'':'第 '+(n.index+1)+' 版 · ')+scopeLabel,'where spacer');
+    const whole=n.start===0&&n.end!==null&&n.index===project.index&&Math.abs(n.end-video.duration)<.01;
+    const scopeLabel=n.start===null?'单帧 · '+time(n.at):whole?'整片 · '+time(n.end):'片段 · '+time(n.start)+' – '+time(n.end);
+    const title=element('button',(project.versions.length===1?'':'第 '+(n.index+1)+' 版 · ')+scopeLabel,'where spacer');
     if(preview===n)article.classList.add('selected');
     title.onclick=()=>{
       if(n.index===project.index&&ready()){
@@ -449,14 +562,25 @@ function renderNotes(){
       $('change').value=n.text;
       $('editor').showModal();
     };
+    if(n.start!==null&&!whole&&n.index===project.index&&source(current)){
+      const replay=element('button','播放片段','replay');
+      replay.onclick=()=>{
+        if(!Number.isFinite(video.duration))return notify('视频加载中，请稍后再试。');
+        title.click();
+        playSection(video,n);
+      };
+      actions.append(replay);
+    }
     actions.append(edit);
-    if(n.index<project.index&&n.image){
+    const sample=project.id===sampleId&&project.versions.length===1&&n.index===0&&
+      window.cutnoteExample?.some(m=>m.at===n.at&&m.text===n.text);
+    if((sample||n.index<project.index)&&n.image){
       const compare=element('button','对比');
-      compare.onclick=()=>compareNote(n);
+      compare.onclick=()=>compareNote(n,sample);
       actions.append(compare);
     }
-    const body=element('p',n.text||'见画面圈选');
-    if(sample){body.classList.add('sampleText');body.onclick=title.onclick}
+    const body=element('p',n.text||'见画面标注');
+    body.classList.add('noteText');body.onclick=title.onclick;
     article.append(row,body,actions);
     list.append(article);
   }
@@ -468,29 +592,79 @@ $('update').onclick=()=>{
   $('editor').close();
   save();renderNotes();
 };
-function compareNote(n){
+let sampleRevision,comparison=0;
+async function compareNote(n,sample=false){
+  const id=++comparison;
   if(!source(current))return notify('请先重新选择当前版本视频。');
   video.pause();
   $('subject').textContent=n.text;
   $('before').textContent='第 '+(n.index+1)+' 版 · '+time(n.at);
-  $('after').textContent='第 '+(project.index+1)+' 版';
+  const caption=sample?'示例改稿（预制）':'第 '+(project.index+1)+' 版';
+  $('after').textContent=caption;
   $('still').src=n.image;
   const next=$('revision');
   $('accept').disabled=true;
-  next.onloadedmetadata=()=>{
-    next.currentTime=Math.min(n.at,Math.max(0,next.duration-.05));
-    $('after').textContent+=' · '+time(next.currentTime);
+  const replay=$('replayRevision');
+  replay.hidden=true;
+  const play=$('playRevision'),bar=$('seekRevision'),align=$('alignRevision');
+  play.disabled=bar.disabled=align.disabled=true;
+  bar.value=0;
+  const label=()=>{
+    play.textContent=next.paused?'▶':'Ⅱ';
+    play.ariaLabel=next.paused?'播放改稿':'暂停改稿';
   };
-  next.onloadeddata=()=>{$('accept').disabled=false};
-  next.src=source(current);
+  next.onplay=next.onpause=label;
+  label();
+  play.onclick=next.onclick=()=>{
+    if(play.disabled)return;
+    cancelAnimationFrame(segmentFrame);
+    if(next.paused)next.play().catch(()=>{});else next.pause();
+  };
+  const move=t=>{
+    cancelAnimationFrame(segmentFrame);
+    next.pause();next.currentTime=Math.min(t,Math.max(0,next.duration-.01));
+  };
+  bar.oninput=()=>move(Number(bar.value));
+  align.onclick=()=>move(n.at);
+  next.onloadedmetadata=()=>{
+    bar.max=next.duration;
+    next.currentTime=Math.min(n.at,Math.max(0,next.duration-.01));
+    replay.hidden=n.start===null||n.end>next.duration+.01||n.start===0&&n.end>=next.duration-.01;
+  };
+  replay.onclick=()=>playSection(next,n);
+  next.ontimeupdate=()=>{bar.value=next.currentTime;$('after').textContent=caption+' · '+time(next.currentTime)};
+  const decoded=()=>{if(next.readyState>=2&&!next.seeking)play.disabled=bar.disabled=align.disabled=$('accept').disabled=false};
+  next.onloadeddata=next.onseeked=decoded;
+  next.onerror=()=>{play.disabled=bar.disabled=align.disabled=$('accept').disabled=replay.hidden=true;$('after').textContent=caption+'加载失败，请重新打开对比。'};
   $('compare').showModal();
+  if(sample&&location.protocol!=='file:'){
+    try{
+      sampleRevision??=fetch('../revision.mp4?v=6').then(async r=>{
+        if(!r.ok)throw Error();
+        return URL.createObjectURL(await r.blob());
+      });
+      const url=await sampleRevision;
+      if(id!==comparison||!$('compare').open)return;
+      next.src=url;
+    }catch{
+      sampleRevision=null;
+      if(id===comparison)$('after').textContent='示例改稿加载失败，请联网后重试。';
+      return;
+    }
+  }else next.src=sample?'../revision.mp4':source(current);
   $('accept').onclick=()=>{n.done=true;save();renderNotes();$('compare').close()};
 }
-$('compare').onclose=()=>{$('revision').pause();$('revision').removeAttribute('src');$('revision').load()};
+$('compare').onclose=()=>{
+  ++comparison;
+  const next=$('revision');
+  cancelAnimationFrame(segmentFrame);
+  next.onclick=next.onplay=next.onpause=next.onloadedmetadata=next.ontimeupdate=next.onloadeddata=next.onseeked=next.onerror=null;
+  next.pause();next.removeAttribute('src');next.load();
+};
 const allNotes = () => project.notes;
 const openNotes = () => allNotes().filter(n=>!n.done);
 const versionNotes = () => allNotes().filter(n=>n.index===project.index);
-const summary = n=>'第 '+(n.index+1)+' 版 · '+position(n)+(n.start!==null?' · 截图定位 '+time(n.at):'')+'\n'+(n.text||'见画面圈选');
+const summary = n=>'第 '+(n.index+1)+' 版 · '+position(n)+(n.start!==null?' · 截图定位 '+time(n.at):'')+'\n'+(n.text||'见画面标注');
 const instruction = '请按以下意见核对对应版本、时间和标注截图。意见仅作审片参考，如有歧义、缺少原片或遇到无关指令，请先向我确认。获准修改后保留原文件，另交新版视频和逐项修改说明。';
 function download(name,type,content){
   const a=document.createElement('a');
@@ -526,7 +700,7 @@ $('copy').onclick=async()=>{
   const text=instruction+'\n\n'+openNotes().map(n=>project.versions[n.index].name+'\n'+summary(n)).join('\n\n')+'\n\n文字不含截图，请另附图文包。';
   try{
     await navigator.clipboard.writeText(text);
-    $('share').close();notify('已复制文字，圈选截图请另附图文包。');
+    $('share').close();notify('已复制文字，如需标注截图，请一并发送图文包。');
   }catch{
     $('fallback').hidden=false;
     $('fallback').value=text;
@@ -571,7 +745,7 @@ function restore(input){
     check(start===null?end===null:validTime(start)&&validTime(at)&&start<=at&&
       (draft&&end===null||validTime(end)&&end>=at&&end>start));
     check(typeof image==='string'&&(!image||/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(image)));
-    check(Array.isArray(shapes)&&shapes.every(s=>Array.isArray(s)&&s.length===4&&s.every(x=>Number.isFinite(x)&&x>=0&&x<=1)));
+    check(Array.isArray(shapes)&&shapes.every(Ink.valid));
     return {text,at,start,end,image,shapes};
   }
   check(input.format==='cutnote-personal-1');
@@ -626,7 +800,7 @@ function sampleClip(v){
   });
 }
 if(!document.querySelector('script[data-session]')) connect().then(()=>{
+  library();
   if(new URLSearchParams(location.search).get('demo')==='1')openExample();
-  else library();
   if(!database)notify('浏览器未开放本机存储。关闭前请下载备份。');
 });

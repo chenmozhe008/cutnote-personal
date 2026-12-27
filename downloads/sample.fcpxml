@@ -6,9 +6,9 @@
 </resources><library><event name="CutNote"><project name="CutNote · 归帆 · 第 1 版">
 <sequence format="r1" duration="250/25s" tcStart="90000/25s" tcFormat="NDF"><spine>
 <gap name="CutNote · 归帆 · 第 1 版" offset="90000/25s" start="0s" duration="250/25s">
-<marker start="0/25s" duration="1/25s" value="#05 整片 00:00.00–00:10.00 · 三个镜头里，船尾帆都用同一种米白色。" />
-<marker start="32/25s" duration="1/25s" value="#01 单帧 00:01.28 · 船尾这张帆改成米白色，另外两张保留红色。" />
-<marker start="33/25s" duration="1/25s" value="#02 片段 00:01.32–00:03.32 · 倒影跟着船帆变色，旁边的金色波光保留。" />
-<marker start="38/25s" duration="1/25s" value="#03 单帧 00:01.52 · 去掉山脊上这一帧闪光，保留夕阳的光晕。" />
-<marker start="83/25s" duration="1/25s" value="#04 片段 00:03.32–00:06.64 · 只移除飞过主帆的这只鸟，留下上面两只。" />
+<marker start="0/25s" duration="1/25s" value="#05 整片 00:00.00–00:10.00 · 三个镜头里，船尾这张帆都用同一种米白色。中间和船头的两张帆保持红色。" />
+<marker start="33/25s" duration="1/25s" value="#02 片段 00:01.32–00:03.32 · 船向右行驶时，左边这片红色倒影也随船帆改成米白色。右边的金色波光保持原样。" />
+<marker start="38/25s" duration="1/25s" value="#03 单帧 00:01.52 · 太阳右下方的山脊上闪了一下。只修这一帧的亮斑，保留夕阳的光晕。" />
+<marker start="83/25s" duration="1/25s" value="#04 片段 00:03.32–00:06.64 · 从右往左飞过三张帆的黑色鸟影，整个镜头都要擦掉。帆面上的横线要连起来。" />
+<marker start="130/25s" duration="1/25s" value="#01 单帧 00:05.20 · 只把框里的帆改成米白色，保留帆布的纹理和明暗。中间红帆上的黑色鸟影要擦掉，天空中画线的两只飞鸟留下。" />
 </gap></spine></sequence></project></event></library></fcpxml>

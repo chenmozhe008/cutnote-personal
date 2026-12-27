@@ -64,6 +64,13 @@ dialog form{float:right;margin-left:8px}
 dialog .row{flex-wrap:wrap}
 dialog .row+textarea{margin-top:10px}
 #compare{width:min(92vw,1050px)}
+#compare figure{min-width:0}
+.compareTools{gap:8px;margin-top:6px}
+.compareTools input{flex:1;min-width:0;accent-color:#b2470c}
+.compareTools button{flex:none;min-height:36px;padding:5px 9px;font-size:13px}
+#playRevision{width:36px}
+#compare p{margin:10px 0}
+#compare form button{min-height:34px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pair img,.pair video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#151516;display:block;border-radius:8px}
 #toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);border-radius:16px;background:#252525;color:white;padding:10px 20px;width:max-content;max-width:90vw;pointer-events:none}
@@ -124,13 +131,6 @@ dialog{padding:18px}
 .welcome h1{font-size:clamp(30px,4.1vw,49px);line-height:1.2}
 .welcome p{margin:18px 0 26px;font-size:clamp(14px,1.35vw,17px)}
 #open{border-radius:24px;padding:11px 21px}
-#demo{aspect-ratio:16/9;display:flex;align-items:end;width:100%;min-width:0;overflow:hidden;padding:0;text-align:left;border-radius:20px;background:#173643 url('../poster.jpg') center/cover;color:white;box-shadow:0 12px 32px -20px #24262059}
-.demoCaption{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12% 5% 4%;background:linear-gradient(transparent,#06141bce)}
-.demoCaption strong,.sampleScope{display:block}
-.demoCaption strong{font-size:clamp(20px,2.2vw,28px);font-weight:630}
-.sampleScope{font-size:clamp(12px,1.15vw,15px);font-weight:450}
-.demoCaption svg{flex-shrink:0;transition:transform .18s}
-#demo:hover .demoCaption svg{transform:translateX(3px)}
 #history{margin:14px 0 0;border-bottom:1px solid var(--line)}
 #history button:hover,#olderList button:hover{color:var(--ink)}
 #older{margin-block:12px;color:var(--ink)}
@@ -139,6 +139,9 @@ dialog{padding:18px}
 #installControls{border-bottom:0;margin:0}
 #installControls button{background:#eeede9;color:#292824;font-weight:500}
 #installControls b{font-size:14px}
+#list article .row:last-child{flex-wrap:wrap;gap:6px}
+#list article .row:last-child button{padding:6px 9px;font-size:14px}
+#list article .replay{color:var(--ink);background:transparent}
 article .where:hover{text-decoration:underline}
 article .where{font-variant-numeric:tabular-nums}
 article.selected{background:#fff3e6}
@@ -146,8 +149,6 @@ article.selected{background:#fff3e6}
 .welcome{grid-template-columns:1fr;gap:24px;padding:30px 0}
 .welcome h1{font-size:clamp(29px,7.6vw,39px)}
 .welcome p{margin:12px 0 17px}
-#demo{max-width:540px;border-radius:16px}
-.demoCaption svg{width:32px}
 #installControls{gap:6px}
 #installControls div{flex-basis:100%}
 #library{max-width:590px}
@@ -161,16 +162,65 @@ article.selected{background:#fff3e6}
 #ticks .whole{top:8px;height:2px;opacity:.65}
 #ticks .passed{background:#7eccb4}
 #ticks .selected{background:#fff;opacity:1}
-#drawing ellipse{filter:drop-shadow(0 1px 2px #462c16)}
-.sampleText{cursor:pointer}
+.noteText{cursor:pointer}
 @media(min-width:821px){
-#list.example article{padding:10px 18px}
-#list.example article p{margin:4px 0;font-size:14px}
-#list.example article img{width:88px}
-#list.example article button:not(.thumb){min-height:32px}
-#list.example article label{font-size:13px}
+#list article{padding:10px 18px}
+#list article p{margin:4px 0;font-size:14px}
+#list article img{width:88px}
+#list article button:not(.thumb){min-height:32px}
+#list article label{font-size:13px}
 }
 
-#demo{position:relative}
-#demo .sampleMarks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fffde3;stroke-width:4;filter:drop-shadow(0 1px 3px #442905)}
-.sampleMarks ellipse:not(:first-child){stroke-dasharray:9 8;opacity:.85;stroke-width:3}
+
+.shelfBar,.shelfSelect{display:flex;align-items:center;gap:10px}
+.shelfBar{flex-wrap:wrap;justify-content:flex-end;margin:10px 0;font-size:14px}
+.shelfBar strong{margin-right:auto}
+.shelfBar button{font:inherit;padding:8px 10px;min-height:38px;border:0;border-radius:10px;color:var(--ink);background:var(--soft,#efede8);cursor:pointer}
+.shelfBar button:hover{background:var(--tint,#fff0df)}
+.shelfBar button:disabled{opacity:.5;cursor:default}
+.shelfBar button.shelfDanger{color:#b3261e;background:#fff0ed}
+.shelfSelect{cursor:pointer;border-top:1px solid var(--rule,#edeae6)}
+.shelfSelect>input{width:20px;height:20px;flex:none;accent-color:#b4490c;margin:0 0 0 6px}
+.shelfSelect>:last-child{flex:1;min-width:0;pointer-events:none}
+.shelfSelect button:disabled{opacity:1}
+.shelfStatus:not(:empty){font-size:14px;padding:8px 0}
+@media(max-width:600px){.shelfBar{gap:6px}.shelfBar button{min-height:44px;padding:8px}}
+
+#shelfSearch{width:100%;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;padding:10px 14px;margin-top:14px}
+#history .shelfIcon{width:46px;height:32px;flex:none;border-radius:7px;background:#f1ede7;display:grid;place-items:center;color:#786e63;object-fit:cover}
+#history .shelfSelect button{border-top:0}
+@media(max-width:560px){#history button{flex-wrap:wrap}#history button small{font-size:12px}#history .shelfIcon{width:34px;height:28px}}
+
+/* Keep the library actions in reach even when there are many projects. */
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(117deg,#fff7ec,#ffead1);border:1px solid #f4dfc6;border-radius:22px;margin:30px 0 0;padding:34px 38px}
+.welcome h1{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.04em;line-height:1.22}
+.welcome p{font-size:15px;margin:12px 0 0}
+#open{display:flex;align-items:center;gap:7px;font-size:16px;min-height:48px;border-radius:14px}
+#installControls{padding:14px 0;margin-bottom:24px}
+#installControls #readyState{font-size:12px}
+#sampleRow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:16px 0}
+#sampleRow button{background:transparent;white-space:normal;padding:0}
+#demo{display:flex;align-items:center;gap:16px;flex:1;text-align:left;line-height:1.5}
+#demo img{width:120px;aspect-ratio:16/9;border-radius:10px}
+#demo small{display:block;font-weight:400;margin-top:3px}
+#hideSample{font-size:13px;color:var(--ink);white-space:nowrap!important}
+#palette{display:flex;justify-content:center;gap:5px;padding-top:9px}
+#palette button{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:42px}
+#palette svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#inkDialog form{display:grid;gap:16px}
+#inkDialog input{font:inherit;font-size:16px;border:1px solid #c8c7c5;border-radius:10px;padding:12px;width:100%;min-width:0}
+#inkDialog .row{justify-content:end}
+#inkDialog{width:min(380px,95vw)}
+#desk #transport button[aria-pressed=true]{color:#261a10}
+@media(max-width:760px){
+ .welcome{display:grid;grid-template-columns:1fr;padding:22px;gap:18px;margin-top:16px}
+ .welcome p{font-size:14px}
+ #open{justify-content:center}
+ #demo img{width:76px}#demo{gap:10px}
+ #demo small{font-size:12px}
+ #palette{justify-content:space-between}
+ #palette button{flex-direction:column;gap:2px;font-size:12px;flex:1;padding:5px}
+ .tools button{font-size:13px;padding-inline:7px}
+ .tools{gap:4px}
+}
+@media(max-width:365px){.tools .spacer{display:none}.tools{justify-content:space-between}.tools button{padding-inline:5px}}

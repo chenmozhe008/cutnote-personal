@@ -11,7 +11,9 @@
 <title>CutNote · 个人版</title>
 <link rel="icon" href="../logo.svg">
 <link rel="stylesheet" href="style.css">
+<script src="ink.js" defer></script>
 <script src="example.js" defer></script>
+<script src="shelf.js" defer></script>
 <script src="app.js" defer></script>
 <script src="exchange.js" defer></script>
 </head>
@@ -27,24 +29,25 @@
 </header>
 <main id="library">
 <section class="welcome">
-<div class="intro"><h1>打开视频，<br>圈出要改的地方。</h1>
-<p>暂停画面，圈选细节，写下修改意见。<br>视频和批注都留在本机。</p>
-<button id="open" class="main">选择本机视频</button></div>
-<button id="demo" aria-label="打开归帆示例项目，查看单帧、片段和整片意见">
-<span class="demoCaption"><span><strong>归帆</strong><span class="sampleScope">示例项目　·　单帧、片段与整片批注</span></span>
-<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="white"/><path d="M13 20H27M21 14L27 20L21 26" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<div class="intro"><h1>视频哪里要改，<br>直接标在画面上。</h1>
+<p>拖入视频，自己审片，或把修改意见交给 Agent。<br>批注保存在当前浏览器，原片留在本机。</p></div>
+<button id="open" class="main"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>选择本机视频</button>
 </section>
-<section>
-<div class="row"><h2>最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
+<section id="installControls" hidden>
+<div><b>CutNote 个人版 · 2.0.3</b><small id="readyState" role="status">在线使用</small></div>
+<button id="checkUpdate" hidden>检查更新</button>
+<button id="installApp" hidden>安装到桌面</button>
+<a href="../#guide" target="_blank" rel="noreferrer">连接 Agent 助手</a>
+</section><section>
+<div class="row"><h2 id="shelfTitle">最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
+<input id="shelfSearch" type="search" autocomplete="off" placeholder="搜索全部项目" aria-label="搜索全部项目">
 <div id="history"></div>
 <details id="older" hidden><summary>以前的示例与备份副本</summary><div id="olderList"></div></details>
 <p class="storageHint">重新打开本机项目时，请再次选择原片。导入个人版 JSON 备份会新建副本。</p>
 </section>
-<section id="installControls" hidden>
-<div><b>CutNote 个人版 · 2.0.2</b><small id="readyState" role="status">在线使用</small></div>
-<button id="checkUpdate" hidden>检查更新</button>
-<button id="installApp" hidden>安装到桌面</button>
-<a href="../#guide" target="_blank" rel="noreferrer">连接 Agent 助手</a>
+<section id="sampleRow" hidden>
+<button id="demo"><img alt="" src="../poster.jpg"><span><strong>打开示例片《归帆》</strong><small>10 秒 · 5 条意见，可标注、回放和对比改稿</small></span></button>
+<button id="hideSample" title="隐藏示例，可从使用说明重新打开">隐藏示例</button>
 </section>
 </main>
 <main id="desk" hidden>
@@ -57,7 +60,7 @@
 </div>
 <div id="stage">
 <div id="fit"><video id="video" playsinline preload="auto"></video>
-<svg id="drawing" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="圈选画面"></svg></div>
+<canvas id="drawing" width="1920" height="1080" aria-label="画面标注"></canvas></div>
 <button id="reopen" hidden>重新选择原片</button>
 </div>
 <div id="transport">
@@ -67,8 +70,16 @@
 <button id="start">设起点</button>
 <button id="stop">设终点</button>
 <div class="spacer"></div>
-<button id="draw" aria-pressed="false">◯ 圈选</button>
+<button id="whole">整片</button>
+<button id="draw" aria-pressed="false" aria-controls="palette">标注</button>
 <button id="undo" disabled>撤销</button>
+</div>
+<div id="palette" role="group" aria-label="标注工具" hidden>
+<button data-tool="oval" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg>圈选</button>
+<button data-tool="box"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/></svg>方框</button>
+<button data-tool="arrow"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M8 4H20V16"/></svg>箭头</button>
+<button data-tool="pen"><svg viewBox="0 0 24 24"><path d="M4 15L16 3Q18 1 21 5L8 18 3 20ZM13 20H21"/></svg>画笔</button>
+<button data-tool="text"><svg viewBox="0 0 24 24"><path d="M4 7V4H20V7M12 4V20M8 20H16"/></svg>文字</button>
 </div>
 </div>
 </div>
@@ -79,7 +90,7 @@
 <div id="compose">
 <div class="row"><button id="anchor" title="查看意见对应的画面"></button><div class="spacer"></div><button id="clear" hidden>重置位置</button></div>
 <textarea id="note" rows="3" maxlength="2000" aria-label="修改意见" placeholder="写下修改意见…" ></textarea>
-<div class="row"><small class="spacer" id="hint">暂停后可在画面上圈选</small><button id="save" class="main">添加意见</button></div>
+<div class="row"><small class="spacer" id="hint">暂停后点「标注」</small><button id="save" class="main">添加意见</button></div>
 </div>
 </aside>
 </main>
@@ -90,16 +101,19 @@
 <small>浏览器和站点之间的片库相互独立。更换入口前，请先在原片库导出备份并保留视频。</small></dialog>
 <dialog id="photo"><form method="dialog"><button>关闭</button></form><p id="caption"></p><img id="large" alt="放大的批注截图"></dialog>
 <dialog id="editor"><form method="dialog"><button>取消</button></form><h2>编辑意见</h2><textarea id="change" rows="4" maxlength="2000" aria-label="修改意见正文"></textarea><button id="update" class="main">保存修改</button></dialog>
+<dialog id="inkDialog"><form method="dialog"><label for="inkText">画面文字</label>
+<input id="inkText" maxlength="40" required autocomplete="off" placeholder="例如，移除这只鸟">
+<div class="row"><button class="main" type="submit" value="add">添加文字</button><button value="cancel" formnovalidate>取消</button></div></form></dialog>
 <dialog id="guide"><form method="dialog"><button>关闭</button></form><h2>个人版使用说明</h2>
 <h3>记录修改意见</h3>
-<p>选择本机视频，或将视频拖到片库。暂停后点「圈选」，在画面上拖动。涉及一段视频时，先设起点，拖动进度条，再设终点。输入要求，点「添加意见」。</p>
+<p>选择本机视频，或将视频拖到片库。暂停后点「标注」，在画面上圈选、画框、画箭头或用画笔描出范围。选「文字」后点画面添加说明。涉及一段视频时，先设起点，拖动进度条，再设终点。输入要求，点「添加意见」。</p>
 <h3>交给 AI 修改</h3>
 <p>在「分享与导出」中下载图文包，交给能读取文件的 AI 助手或剪辑师。请自行提供可编辑素材，并告诉对方要保留哪些内容。</p>
 <p>使用本机 Agent 时，选择「分享与导出 → 交给本机 Agent」。首次选择专用空文件夹，把路径与指令发给能读写本机文件的 Agent。保持项目打开，在意见区查看回执和改稿。手动复制文字或下载图文包不产生回执。</p>
 <h3>核对改稿</h3>
 <p>打开原项目，点「添加新版」。点旧意见的「对比」查看原截图与新版相同时刻的画面。若剪辑改变了时间位置，请手动定位后核对。确认修改后勾选「已通过」。</p>
 <h3>本机保存</h3>
-<p>意见、截图与草稿保存在当前浏览器。原片不会写入备份。建议定期下载 JSON 备份。点片库的「导入项目备份」可从 JSON 文件新建副本，保留原项目。</p></dialog>
+<p>意见、截图与草稿保存在当前浏览器。原片不会写入备份。建议定期下载 JSON 备份。点片库的「导入项目备份」可从 JSON 文件新建副本，保留原项目。</p><button id="showSample" hidden>在片库显示《归帆》示例</button></dialog>
 <dialog id="share"><form method="dialog"><button>关闭</button></form><h2>分享与导出</h2>
 <p id="scope"></p>
 <h3>交给 AI 修改</h3>
@@ -134,8 +148,9 @@
 </dialog>
 <dialog id="compare"><form method="dialog"><button>关闭</button></form><h2>对比修改结果</h2>
 <p id="subject"></p><div class="pair"><figure><figcaption id="before"></figcaption><img alt="原意见截图" id="still"></figure>
-<figure><figcaption id="after"></figcaption><video controls id="revision" playsinline></video></figure></div>
+<figure><figcaption id="after"></figcaption><video id="revision" playsinline></video>
+<div class="row compareTools"><button id="playRevision" aria-label="播放改稿">▶</button><input type="range" id="seekRevision" aria-label="改稿进度" min="0" max="1" step="0.001" value="0"><button id="alignRevision">回到原时间</button></div></figure></div>
 <p>按原时间定位。若镜头位置有变化，请拖动进度条核对。</p>
-<button class="main" id="accept">确认通过</button></dialog>
+<button id="replayRevision" hidden>播放改稿片段</button> <button class="main" id="accept">确认通过</button></dialog>
 <div id="toast" hidden role="alert"></div>
 </body></html>

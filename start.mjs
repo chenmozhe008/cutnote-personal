@@ -60,7 +60,7 @@ const publicInfo=v=>({name:basename(v.file),size:v.size});
 async function serve(folder,first){
   const secret=randomBytes(32).toString('hex'),prefix='/cn-local/'+secret+'/';
   const control=randomBytes(32).toString('hex');
-  const assets=new Map([['app/app.js','text/javascript'],['app/style.css','text/css'],['logo.svg','image/svg+xml'],
+  const assets=new Map([['app/ink.js','text/javascript'],['app/app.js','text/javascript'],['app/style.css','text/css'],['logo.svg','image/svg+xml'],
     ['app/index.html','text/html'],['app/local-session.js','text/javascript']]);
   let host,version=1,revision=0,all=[],read=null,next=null,busy=false;
   const versions=[first];
@@ -84,7 +84,7 @@ async function serve(folder,first){
           let text=await readFile(new URL(key,import.meta.url),'utf8');
           if(key==='app/index.html'){
             text=text.replace(/<script\b[^>]*>\s*<\/script>/ig,'').replace(/<link[^>]*rel="(?:manifest|apple-touch-icon)"[^>]*>/ig,'')
-              .replace('</head>','<script src="app.js" defer></script><script data-session src="local-session.js" defer></script></head>');
+              .replace('</head>','<script src="ink.js" defer></script><script src="app.js" defer></script><script data-session src="local-session.js" defer></script></head>');
           }
           res.writeHead(200,{'content-type':assets.get(key)+'; charset=utf-8'});return res.end(text);
         }

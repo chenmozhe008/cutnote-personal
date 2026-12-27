@@ -3,17 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CutNote 视频审片与修改协作。在画面上标注，汇总修改意见，对照新旧版本。">
 <title>CutNote · 视频审片与修改协作</title>
-<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="demo.js?v=3" defer></script>
-<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=3"><script src="site.js" defer></script></head>
+<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="demo.js?v=4" defer></script>
+<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=4"><script src="site.js?v=4" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg?v=3" alt="">CutNote</a>
-<nav><a href="#flow">画面批注</a><a href="#guide">连接 AI</a><a href="#team">团队与客户</a><a href="#editing">剪辑标记</a><a href="#versions">安装</a></nav>
-<a class="cta" href="app/">打开审片台</a></div></header>
+<nav><a href="#flow">画面批注</a><a href="#guide">连接 Agent 助手</a><a href="#team">团队与客户</a><a href="#editing">剪辑标记</a><a href="#versions">安装</a></nav>
+<a class="cta" href="app/">打开个人版</a></div></header>
 <main id="top">
 <section class="wrap first">
 <h1>AI 时代，改视频，<br>就用 CutNote。</h1>
-<p class="lead">圈出要改的地方，标明修改范围。</p>
-<div class="launch"><a class="cta" href="app/">打开审片台</a><a href="app/?install=1">安装到桌面</a></div>
+<p class="lead">圈出画面里的细节，说明改哪一帧、哪一段，或整部视频。</p>
+<div class="launch"><a class="cta" href="app/">打开个人版</a><a href="app/?install=1">安装到桌面</a></div>
 <div id="demo">
 <div class="player">
 <div class="frame" id="frame">
@@ -28,7 +28,7 @@
 </div>
 <div class="side">
 <div class="meta"><span class="dot"></span>互动样片<span class="count">12 秒</span></div>
-<div id="prompt"><h2>同一镜头的三条修改意见</h2><p>点意见查看标注，或在画面上继续圈选。</p></div>
+<div id="prompt"><h2>一帧、一段、整片</h2><p>点「对比改稿」，看哪朵白花变成了粉色。</p></div>
 <div id="items" aria-label="样片修改意见"></div>
 <div id="editor" hidden><label for="note">修改意见</label><textarea maxlength="180" id="note" rows="3" placeholder="说明需要调整和保留的细节"></textarea></div>
 <div id="scopeControls" hidden>
@@ -43,48 +43,53 @@
 <p>海岸列车 · 第 1 版　<span id="total"></span></p>
 <div id="entries"></div>
 <small>每条意见都附有参考画面和适用范围。此处仅供预览，内容不会发送。</small>
-<div class="actions"><a class="cta" href="app/">打开审片台</a><button class="link" id="returnDemo">继续标注</button></div>
+<div class="actions"><a class="cta" href="app/">打开个人版</a><button class="link" id="returnDemo">继续标注</button></div>
 </dialog></div>
 
-<div class="quick"><a href="app/?demo=1">在审片台练习标注</a><a href="app/?install=1">安装个人版</a><a href="#guide">连接 AI 助手</a></div>
+<div class="quick"><a href="app/?demo=1">用样片练习标注</a><a href="#versions">查看版本区别</a><a href="#guide">连接 Agent 助手</a></div>
 </section>
 <section class="wrap block" id="flow">
 <span class="eyebrow">画面批注</span>
 <h2>跟 AI 说半天，<br>不如直接圈一下。</h2>
-<div class="explain"><p><b>只用文字描述</b>“火车快开到右边那根电线杆的时候，上面有三只气球。中间偏高的那只，整个镜头都改成蓝色。白条、吊篮和另外两只都别动。”</p>
-<p><b>圈选后写意见</b>“这只改蓝，白条和吊篮不变。”<br>位置由画面标明，时间范围随意见一起保存。</p></div>
+<div class="explain">
+<figure><figcaption>只用文字描述</figcaption><p>“列车过桥时，画面下方有一簇花。两朵黄花中间偏上的那朵白花，跟着镜头往左移的那朵……把花瓣改成粉色。”</p>
+<canvas id="flowerOriginal" width="720" height="360" role="img" aria-label="放大的原片，桥下有多朵相似的白花和黄花"></canvas>
+</figure>
+<figure><figcaption>在画面上圈选</figcaption><p>“这朵改成粉色，花心不变。”</p>
+<canvas id="flowerResult" width="720" height="360" role="img" aria-label="局部改稿示例，仅圈中的白花变为粉色，橙色花心保留"></canvas>
+</figure></div>
+<div class="detail-caption"><span>第 5 秒局部对比　·　修改范围 00:04.00 – 00:06.60</span><button class="link" id="playFlower">播放这段改稿</button></div>
+<h3 class="workflow">从标注到验收</h3>
 <figure class="deskshot"><a class="zoom" href="shots/desktop.jpg"><img src="shots/desktop.jpg" alt="个人审片台，气球和车身被分别圈出，右侧列出三条带图意见" loading="lazy"></a>
 <figcaption>个人版审片台　<span>同一帧可圈多处，每条意见都能回到对应画面。点图放大。</span></figcaption></figure>
 <div class="thirds"><article><strong>01　定位画面</strong><h3>暂停或选择片段</h3><p>打开本机视频，暂停在需要修改的位置。如果修改持续一段时间，分别点「设起点」和「设终点」。</p></article>
 <article><strong>02　记录意见</strong><h3>在画面上圈选</h3><p>点「圈选」，按住并拖动。同一帧可以圈多处。写明修改要求，点「添加意见」。</p></article>
 <article><strong>03　验收改稿</strong><h3>对比新旧版本</h3><p>将改稿添加为新版，点原意见旁的「对比」，逐条检查改动是否符合要求。</p></article></div>
-<div class="compare"><figure><img class="still" src="poster.jpg" loading="lazy" alt="原版三只橙色气球"><figcaption>原版　<span>三只气球都是橙色</span></figcaption></figure>
-<figure><img class="still" src="after.jpg" loading="lazy" alt="新版仅中间的热气球变蓝"><figcaption>改稿示例　<span>中间的气球变蓝，车身保留橙色</span></figcaption></figure></div>
 </section>
 <section id="guide" class="guide"><div class="wrap block">
-<span class="eyebrow">个人版　·　连接 AI 助手</span>
-<h2>在原来的 AI 对话里审片</h2>
-<p class="intro">连接后，说「开始审片」打开视频。添加意见后说「审完了」，助手就能读取标注截图、时间和修改要求。</p>
+<span class="eyebrow">个人版　·　连接 Agent 助手</span>
+<h2>让 Agent 助手读取你的标注</h2>
+<p class="intro">在制作视频的同一段对话里，说「开始审片」打开视频。添加意见后说「审完了」，Agent 助手就能读取对应的画面、时间和要求。</p>
 <div class="assist">
 <div class="conversation"><small>连接后的对话示例</small>
 <p class="mine">开始审片</p>
 <p>已打开《海岸列车》。在画面上圈出要改的地方，写好后点「添加意见」。</p>
 <p class="mine">审完了</p>
-<p>已读取 3 条意见。第 5 秒塔顶闪一帧，第 2 至 6.6 秒车灯渐亮再渐暗。中间的气球全程改蓝，保留白条和吊篮。</p>
+<p>收到 3 条意见。塔顶只在第 5 秒闪一帧。第 4 到 6.6 秒，只把圈出的那朵白花改成粉色。中间的气球全程改蓝，保留白条和吊篮。</p>
 <div class="receipt"><img src="poster.jpg" alt="" loading="lazy"><div><b>海岸列车 · 第 1 版</b><small>画面标注　·　时间位置　·　修改要求</small></div></div></div>
 <div class="setup"><h3>首次连接</h3>
-<p>把连接指令粘贴到能操作本机文件的 AI 助手中，指定视频和工作目录。助手会检查电脑是否装有 Node.js 20 或更高版本。</p>
-<div class="actionline"><button class="cta" id="copySetup">复制连接指令</button><a href="downloads/CutNote-Agent.zip" download>下载助手包</a></div>
-<textarea id="setupText" hidden readonly aria-label="复制给自己的本机助手"></textarea><p id="copyResult" role="status"></p>
+<p>把下方指令发给能在电脑上读写文件、运行命令的 Agent 助手，并告诉它视频在哪个文件夹。指令里已包含助手包地址，通常不用手动下载。</p>
+<div class="actionline"><button class="cta" id="copySetup">复制连接指令</button><a href="downloads/CutNote-Agent.zip" download>下载 Agent 助手包</a></div>
+<textarea id="setupText" hidden readonly aria-label="复制给本机 Agent 助手"></textarea><p id="copyResult" role="status"></p>
 <ol><li><b>说「开始审片」</b>，助手在浏览器打开这次的视频。</li>
 <li>添加意见，看到「已同步」后，回到同一对话说<b>「审完了」</b>。助手即可读取意见和标注图。</li>
 <li>助手按授权交回视频后，点<b>「收到改稿」</b>预览，确认后添加为新版。</li></ol>
-<small>如果助手无法读取本机文件，请在「分享与导出」中下载图文包。实际修改由你选用的助手执行，模型费用由其服务商决定。</small>
+<small>助手包需要 Node.js 20 或更高版本。若只用普通聊天工具，可从「分享与导出」下载图文包。能否直接修改视频及相关费用取决于你使用的助手。</small>
 </div></div>
 </div></section>
 <section id="team" class="wrap block">
 <div class="duo"><div>
-<span class="eyebrow">团队与客户　·　企业版限邀内测</span>
+<span class="eyebrow">团队与客户　·　团队版限邀内测</span>
 <h2>发给客户审片，<br>保留内部讨论</h2>
 <p class="intro">客户打开专属链接，就能在手机或电脑上标注画面、填写意见。无需安装软件，也看不到团队内部讨论。</p>
 <div class="pairnotes"><b>发给客户前</b><p>设置有效期和可见范围，预览客户能看到的内容。</p><b>收齐意见后</b><p>保留每个人的原话。负责人确认改什么、保留什么，再把一份清单交给制作人员。</p></div>
@@ -97,9 +102,9 @@
 <div class="paper"><div class="row"><b>海岸列车　·　第 1 版</b><time>00:05.00</time></div>
 <div id="quotes"><div><b>制片</b>三只热气球太像了，想突出中间这只。</div><div><b>运营</b>把中间那只放大一点？</div><div><b>设计</b>再放大会碰到画面上沿，换个颜色就好。</div></div>
 <div id="decision"><b>最终修改要求</b><span>只把中间的热气球改成蓝色，大小、位置和飞行路线不变。</span></div>
-</div></div><small>视角切换仅供演示，不会创建链接或发送邀请。</small>
+</div></div><small>切换视角可预览双方看到的内容，不会发送邀请。</small>
 </div></section>
-<section class="wash" id="editing"><div class="wrap block"><span class="eyebrow">专业剪辑标记　·　企业版限邀内测</span>
+<section class="wash" id="editing"><div class="wrap block"><span class="eyebrow">剪辑软件对接　·　团队版限邀内测</span>
 <h2>将修改意见导出为剪辑标记</h2>
 <p class="intro">导入标记文件后，剪辑师可以在时间线上直接查看相应位置的修改要求。导出前，请在「分享与导出」中选择「导出剪辑标记」，核对帧率和首帧时码。</p>
 <div class="exports">
@@ -108,16 +113,16 @@
 </div>
 <div class="timeline"><span>25 fps　·　3 条标记</span><a href="film.mp4" download="海岸列车.mp4">下载配套样片</a></div>
 <div class="track" aria-label="12 秒示例时间线，三个标记"><i></i><i></i><i></i></div>
-<div class="samplemarks"><span><b>单帧 · 00:05.00</b> 塔顶闪光</span><span><b>片段 · 00:02.00–00:06.60</b> 车灯渐亮再渐暗</span><span><b>整片 · 12 秒</b> 中间气球改蓝</span></div>
+<div class="samplemarks"><span><b>单帧 · 00:05.00</b> 塔顶闪光</span><span><b>片段 · 00:04.00–00:06.60</b> 白花改粉色</span><span><b>整片 · 12 秒</b> 中间气球改蓝</span></div>
 <small>示例文件仅含标记。片段和整片的标记放在起点，范围写在标记说明中。时间线从 01:00:00:00 开始。请在测试工程中导入。个人版可导出 CSV、EDL。</small></div></section>
-<section id="versions" class="wrap block"><span class="eyebrow">版本与安装</span><h2>个人版与企业版</h2>
-<div class="steps"><article><strong>免费开源</strong><h3>个人版</h3><p>点「打开审片台」，再选「选择本机视频」。无需登录即可标注、对比和导出。视频留在本机，可按需连接自己的 AI 助手。</p>
-<a class="cta" href="app/">打开审片台</a>　<a href="app/?install=1">安装到桌面</a></article>
-<article><strong>限邀内测</strong><h3>企业版</h3><p>团队共同审片，给客户发送个人链接，汇总意见、跟进修改并记录定稿。已安装的同事请打开原来的「CutNote 审片」，继续使用团队片库。</p>
+<section id="versions" class="wrap block"><span class="eyebrow">版本与安装</span><h2>个人版与团队版</h2>
+<div class="steps"><article><strong>免费开源</strong><h3>个人版</h3><p>自己审片，直接点「打开个人版」→「选择本机视频」。无需登录，视频保留在电脑上。也可以连接自己的 Agent 助手。</p>
+<a class="cta" href="app/">打开个人版</a>　<a href="app/?install=1">安装到桌面</a></article>
+<article><strong>限邀内测</strong><h3>团队版</h3><p>适合多人汇总意见、邀请客户审片和跟进改稿。团队成员也能单独审片。已加入团队，请从原来的团队入口打开片库，无需再装个人版。</p>
 <a href="#contact">咨询团队试用</a></article></div>
 <div class="local"><b>安装与更新</b>
-<p>使用 Edge 或 Chrome 打开审片台，点「安装到桌面」并确认。下次直接搜索「CutNote 个人版」。网页版和安装到桌面的应用都会在联网启动时检查更新。<a href="downloads/CutNote-Offline.zip" download>独立离线包</a>和本机助手包需要重新下载才能更新。</p>
-<p>片库按网站和浏览器分别保存。更换站点或电脑前，先在原项目导出 JSON 备份，再从新入口恢复，并保留各版视频。</p></div>
+<p>个人版在浏览器里就能用。想从桌面启动，可用 Edge 或 Chrome 点「安装到桌面」并确认。以后搜索「CutNote 个人版」即可打开，联网启动时自动检查更新。<a href="downloads/CutNote-Offline.zip" download>独立离线包</a>和 Agent 助手包需重新下载才能更新。</p>
+<p>个人版与团队版的片库相互独立。查看已有项目，请使用原来的入口和浏览器。更换电脑前，请先导出项目备份并保留原片。</p></div>
 </section>
 <section class="wrap" id="contact"><div><span class="eyebrow">联系我们</span><h2>团队试用与企业合作</h2>
 <p>欢迎来信说明团队规模、日常审片方式和希望解决的问题。</p>

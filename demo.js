@@ -46,7 +46,7 @@ function zone(i,t){
 }
 const defaults=()=>[
  {time:5,kind:'frame',coords:[86,149,38,39],text:'只让塔顶闪一帧，塔身不变。',which:3},
- {time:5,kind:'range',start:2,end:6.6,coords:[789,339,38,34],text:'列车过桥时，车灯渐亮再渐暗。',which:4},
+ {time:5,kind:'range',start:4,end:6.6,coords:[496.4,479.5,22,22],text:'这朵改成粉色，花心不变。',which:4},
  {time:5,kind:'all',coords:zone(1,5),text:'只把这只气球改蓝，白条和吊篮不变。',which:1}
 ]
 const template=defaults()
@@ -59,7 +59,7 @@ function scopeText(n){
  return '单帧　'+stamp(n.time)
 }
 let notes=defaults(),draft=null,selected=-1,drag=null,after=false
-let pendingTime=5
+let pendingTime=5,excerpt=false
 const tick=t=>Math.min(299,Math.round(t*25))
 function stamp(t){
  const f=Math.round(t*25)*4
@@ -70,16 +70,54 @@ function halo(x,y,r) {
  g.addColorStop(0,'white');g.addColorStop(.11,'#fffec0');g.addColorStop(.32,'#ffbf3aa1');g.addColorStop(1,'#ff8a0000')
  overlay.fillStyle=g;overlay.fillRect(x-r,y-r,r*2,r*2)
 }
+// In the original 25 fps sample, meadow flower 252 follows this path.
+// These constants belong only to the public demo, never to imported movies.
+function flowerAt(t){
+ const sec=tick(t)/25
+ return [652.0891+(5-sec)*202+17.64*Math.sin(252+sec*2),613.7275]
+}
+function pinkPetals(ctx,t){
+ const [x,y]=flowerAt(t)
+ ctx.save()
+ ctx.translate(x,y)
+ ctx.scale(1.475,1.475)
+ ctx.beginPath()
+ ctx.rect(-11,-11,22,22)
+ ctx.moveTo(3,0)
+ ctx.arc(0,0,3,0,2*Math.PI)
+ ctx.clip('evenodd')
+ ctx.fillStyle='#ff558e'
+ for(let j=0;j<6;j++){
+  const angle=j*Math.PI/3
+  ctx.beginPath()
+  ctx.ellipse(5*Math.cos(angle),4*Math.sin(angle),5,2.8,angle,0,Math.PI*2)
+  ctx.fill()
+ }
+ ctx.restore()
+}
+function detailPreview(){
+ const still=new Image()
+ still.onload=()=>{
+  for(const id of ['flowerOriginal','flowerResult']){
+   const ctx=$(id).getContext('2d')
+   ctx.setTransform(2.4,0,0,2.4,-485*2.4,-537*2.4)
+   ctx.drawImage(still,0,0,1280,720)
+   if(id==='flowerResult'){
+    pinkPetals(ctx,5)
+    ctx.beginPath();ctx.arc(...flowerAt(5),27,0,Math.PI*2)
+    ctx.shadowColor='#25180e';ctx.shadowBlur=5
+    ctx.lineWidth=2;ctx.strokeStyle='#fff8d0';ctx.stroke()
+   }
+  }
+ }
+ still.src=movie.poster
+}
+detailPreview()
 function paint(t){
  overlay.clearRect(0,0,1280,720)
  if(after)for(const n of edits()){
   if(n.kind==='frame'&&tick(t)===tick(n.time))halo(155-9*t,189,42)
-  if(n.kind==='range'&&t>=n.start&&t<n.end){
-   overlay.save()
-   overlay.globalAlpha=Math.min(1,(t-n.start)/1.6,(n.end-t)/1.6)
-   halo(364+129*t,434,61)
-   overlay.restore()
-  }
+  if(n.kind==='range'&&t>=n.start&&t<n.end)pinkPetals(overlay,t)
   if(n.kind==='all')balloon(overlay,n.which,t,true)
  }
  targets.forEach((el,i)=>{
@@ -90,7 +128,12 @@ function paint(t){
 }
 if(movie.requestVideoFrameCallback){
  function drawFrame(_,m){
-   paint(m.mediaTime)
+   // A delayed callback for the preceding frame can arrive after a paused seek.
+   if(movie.paused||movie.seeking)paint(movie.currentTime)
+   else{
+    paint(m.mediaTime)
+    if(excerpt&&m.mediaTime>=6.6)endExcerpt()
+   }
    movie.requestVideoFrameCallback(drawFrame)
  }
  movie.requestVideoFrameCallback(drawFrame)
@@ -136,6 +179,7 @@ function playUI(){
  sync()
 }
 function jump(t){
+ excerpt=false
  movie.pause()
  pendingTime=t
  if(movie.readyState)movie.currentTime=t
@@ -175,7 +219,14 @@ movie.addEventListener('loadedmetadata',()=>{
  if(playPending){playPending=false;$('status').textContent='';toggle()}
 },{once:true})
 sample.then(url=>{movie.src=url})
-movie.addEventListener('timeupdate',sync)
+function endExcerpt(){
+ excerpt=false
+ jump(5)
+}
+movie.addEventListener('timeupdate',()=>{
+ if(excerpt&&movie.currentTime>=6.6)endExcerpt()
+ sync()
+})
 movie.addEventListener('seeked',()=>{
  sync()
  // Keep the 5 s poster visible until the first seek produces a decoded frame.
@@ -183,7 +234,7 @@ movie.addEventListener('seeked',()=>{
 })
 movie.addEventListener('playing',()=>frame.classList.add('ready'))
 movie.addEventListener('play',playUI)
-movie.addEventListener('pause',playUI)
+movie.addEventListener('pause',()=>{if(movie.paused)excerpt=false;playUI()})
 movie.addEventListener('error',()=>{$('status').textContent='示例片无法读取，请检查本地视频文件。'})
 seek.oninput=()=>jump(+seek.value)
 movie.onclick=$('play').onclick=toggle
@@ -194,8 +245,8 @@ function render(){
  const draw=frame.classList.contains('drawing')
  $('status').textContent=''
  const sample=notes.length===3&&notes.every((n,i)=>matches(n)&&n.which===template[i].which)
- $('prompt').querySelector('h2').textContent=draft?(selected<0?'添加意见':'编辑第 '+(selected+1)+' 条意见'):after?'修改后':sample?'同一镜头的三条修改意见':notes.length?'共 '+notes.length+' 条修改意见':'在画面上圈出要改的地方'
- $('prompt').querySelector('p').textContent=draw?'按住画面并拖动，圈出要调整的位置。':draft?'标注画面 '+stamp(draft.time)+'，可重新圈选。':after?'播放查看车灯变化，暂停后可对比原版。':notes.length?'点意见查看标注，或在画面上继续圈选。':'拖动进度条，点「圈选」添加第一条意见。'
+ $('prompt').querySelector('h2').textContent=draft?(selected<0?'添加意见':'编辑第 '+(selected+1)+' 条意见'):after?'修改后':sample?'一帧、一段、整片':notes.length?'共 '+notes.length+' 条修改意见':'在画面上圈出要改的地方'
+ $('prompt').querySelector('p').textContent=draw?'按住画面并拖动，圈出要调整的位置。':draft?'标注画面 '+stamp(draft.time)+'，可重新圈选。':after?'点「返回原版」查看同一帧，或播放视频查看变化。':sample?'点「对比改稿」，看哪朵白花变成了粉色。':notes.length?'点意见查看标注，或在画面上继续圈选。':'拖动进度条，点「圈选」添加第一条意见。'
  $('editor').hidden=!draft
  $('act').textContent=draft?(selected<0?'添加意见':'保存修改'):'预览修改清单'
  $('act').hidden=!draft&&!notes.length
@@ -205,6 +256,7 @@ function render(){
  $('compareDemo').hidden=!!draft||!edits().length
  $('compareDemo').textContent=after?'返回原版':'对比改稿'
  $('reset').hidden=!!draft||sample&&!after
+ $('playFlower').hidden=!!draft||!edits().some(n=>n.kind==='range')
  for(const el of targets)el.hidden=!!draft||after
  $('items').hidden=!!draft
  $('items').replaceChildren()
@@ -274,7 +326,18 @@ for(const id of ['from','to'])$(id).oninput=()=>{
 $('cancel').onclick=finish
 $('remove').onclick=()=>{notes.splice(selected,1);finish()}
 $('reset').onclick=()=>{notes=defaults();jump(5);finish()}
-$('compareDemo').onclick=()=>{after=!after;setDrawing(false);jump(edits()[0].time);render()}
+$('compareDemo').onclick=()=>{
+ const current=after&&movie.readyState?movie.currentTime:edits()[0].time
+ after=!after;setDrawing(false);jump(current);render();revealFrame()
+}
+$('playFlower').onclick=async()=>{
+ if(draft||!edits().some(n=>n.kind==='range'))return
+ setDrawing(false);after=true;render();revealFrame()
+ if(!movie.readyState){$('status').textContent='样片加载中，请稍后重试。';return}
+ jump(4)
+ excerpt=true
+ try{await movie.play()}catch{excerpt=false;$('status').textContent='请点播放按钮查看改稿。'}
+}
 $('act').onclick=()=>{
  if(!draft){packet();return}
  const text=$('note').value.trim()

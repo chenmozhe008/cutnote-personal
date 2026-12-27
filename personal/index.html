@@ -39,23 +39,17 @@
 <button id="checkUpdate" hidden>检查更新</button>
 <button id="installApp" hidden>安装到桌面</button>
 <a href="../#guide" target="_blank" rel="noreferrer">连接 Agent 助手</a>
-</section><section>
-<div class="row"><h2 id="shelfTitle">最近审片</h2><div class="spacer"></div><small>当前浏览器</small></div>
+</section>
+<section id="projectShelf" hidden>
+<h2 id="shelfTitle">最近审片</h2>
 <input id="shelfSearch" type="search" autocomplete="off" placeholder="搜索全部项目" aria-label="搜索全部项目">
 <div id="history"></div>
-<details id="older" hidden><summary>以前的示例与备份副本</summary><div id="olderList"></div></details>
-<p class="storageHint">重新打开项目时，请选择对应的原视频。</p>
-</section>
-<section id="quickSteps" hidden aria-label="审片步骤">
-<div><b>01　标注画面</b><p>暂停视频，点「标注」圈出位置，写下修改要求。</p></div>
-<div><b>02　选取片段</b><p>设好起点和终点，让配乐、节奏等意见对应到具体时间。</p></div>
-<div><b>03　核对改稿</b><p>直接播放新版看整体效果，也可以回到某条意见，对比修改前后的画面。</p></div>
 </section>
 <section id="sampleRow" hidden>
 <button id="demo"><img alt="" src="../poster.jpg"><span><strong>打开示例片《归帆》</strong><small>10 秒 · 5 条意见，体验标注、回放与版本对比</small></span></button>
 <button id="hideSample" aria-label="关闭示例入口" title="关闭示例入口">×</button>
 </section>
-<footer class="credits"><span>制作者　@沉默者之二</span><span>CutNote 个人版 · 2.1.0-dev.1</span></footer>
+<footer class="credits"><span>制作者　@沉默者之二</span><span>CutNote 个人版 · 2.1.0</span></footer>
 </main>
 <main id="desk" hidden>
 <div id="studio">
@@ -101,11 +95,13 @@
 </div>
 </aside>
 </main>
-<dialog id="installGuide"><form method="dialog"><button>关闭</button></form>
-<h2>安装 CutNote</h2><p id="installHint"></p>
-<button class="main" id="nativeInstall" hidden>安装个人版</button>
-<p>请使用常用的浏览器和同一用户配置。在线启动时自动检查更新，返回片库后再应用新版。也可以在片库点「检查更新」。</p>
-<small>浏览器和站点之间的片库相互独立。更换入口前，请先在原片库导出备份并保留视频。</small></dialog>
+<dialog id="installGuide" aria-labelledby="installTitle">
+<form method="dialog"><button aria-label="关闭安装窗口">关闭</button></form>
+<h2 id="installTitle">安装 CutNote 个人版</h2>
+<p id="installHint" role="status"></p>
+<ol id="installSteps" hidden></ol>
+<button class="main" type="button" id="nativeInstall">安装个人版</button>
+</dialog>
 <dialog id="photo"><form method="dialog"><button>关闭</button></form><p id="caption"></p><img id="large" alt="放大的批注截图"></dialog>
 <dialog id="editor"><form method="dialog"><button>取消</button></form><h2>编辑意见</h2><textarea id="change" rows="4" maxlength="2000" aria-label="修改意见正文"></textarea><button id="update" class="main">保存修改</button></dialog>
 <dialog id="inkDialog"><form method="dialog"><label for="inkText">画面文字</label>
@@ -121,7 +117,8 @@
 <p>可以直接播放新版，看看整体效果。想核对某一处时，在原项目里点「添加新版」，再点那条意见旁的「对比」。如果剪辑节奏变了，可以手动找到对应画面。</p>
 <h3>换电脑或浏览器时，怎样带走批注？</h3>
 <p>平时从片库打开项目即可。换设备前，在「分享与导出」里点「备份项目（JSON）」。在新设备的片库打开「使用说明」，选择之前保存的备份文件，即可新建一份带有批注、截图和草稿的项目副本。原视频需单独保留。</p>
-<button id="import">选择已有的备份文件</button></dialog>
+<button id="import">选择已有的备份文件</button>
+<details id="older" hidden><summary>查看旧示例与备份副本</summary><div id="olderList"></div></details></dialog>
 <dialog id="share"><form method="dialog"><button>关闭</button></form><h2>分享与导出</h2>
 <p id="scope"></p>
 <h3>交给 AI 修改</h3>

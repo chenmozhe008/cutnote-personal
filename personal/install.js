@@ -3,26 +3,72 @@
  if(!/^https?:$/.test(location.protocol)||location.pathname.includes('/cn-local/')||document.querySelector('script[data-session]'))return;
  const el=id=>document.getElementById(id);
  const dialog=el('installGuide'),hint=el('installHint'),button=el('installApp'),native=el('nativeInstall');
- let prompt,installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- function paint(){
-   button.hidden=!!installed;native.hidden=!prompt||!!installed;
-   hint.textContent=installed?'已从独立窗口打开。':prompt?'点下方按钮，在浏览器中确认安装。':
-    /iPhone|iPad/.test(navigator.userAgent)?'在 Safari 打开本页，点「分享」→「添加到主屏幕」。':
-    '在 Edge 或 Chrome 中点击地址栏的安装图标，也可以从浏览器菜单选择安装此网站。若已安装，请从系统应用列表打开。';
+ const steps=el('installSteps'),ua=navigator.userAgent;
+ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const mobile=ios||/Android/.test(ua);
+ const edge=/Edg\//.test(ua);
+ const safari=/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua);
+ const instructions=ios?['用 Safari 打开个人版，点「分享」。','选择「添加到主屏幕」，再点「添加」。']:
+   mobile?['用 Chrome 打开个人版，点右上角的 ⋮。','选择「添加到主屏幕」或「安装应用」，再按提示确认。']:
+   edge?['点 Edge 右上角的「…」，打开「应用」。','选择「将此站点安装为应用」，确认安装。']:
+   safari?['在 Mac 上用 Safari 打开个人版。','从「文件」菜单选择「添加到程序坞」，点「添加」。']:
+   ['在 Chrome 右上角点 ⋮，打开「投放、保存和分享」。','选择「将网页安装为应用」，确认安装。'];
+ let prompt=null,busy=false;
+ let installed=!!(matchMedia('(display-mode: standalone)').matches||navigator.standalone);
+ let canRequest=typeof navigator.install==='function'&&window.isSecureContext;
+ const available=()=>!installed&&(prompt||canRequest);
+ steps.replaceChildren(...instructions.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+ function paint(message){
+   button.hidden=installed;
+   button.textContent=available()?'安装到桌面':'安装指南';
+   native.disabled=busy;
+   steps.hidden=!!available()||installed;
+   native.textContent=busy?'等待浏览器确认…':available()?'安装个人版':installed?'继续使用':'返回片库';
+   hint.textContent=message||(installed?'已安装 CutNote 个人版。':
+     available()?'点下方按钮，在浏览器中确认安装。安装后可从'+(mobile?'主屏幕':'应用列表')+'打开 CutNote 个人版。':
+     '请从浏览器菜单安装。若已安装，请从'+(mobile?'主屏幕':'应用列表')+'打开 CutNote 个人版。');
  }
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;paint()});
- addEventListener('appinstalled',()=>{installed=true;prompt=null;paint();dialog.close()});
+ function openGuide(message){
+   paint(message);
+   if(!dialog.open)dialog.showModal();
+   if(available())native.focus();
+ }
+ function finish(){
+   installed=true;prompt=null;paint();dialog.close();
+   const state=el('readyState');
+   state.textContent='已安装 CutNote 个人版';state.tabIndex=-1;state.focus();
+ }
+ addEventListener('beforeinstallprompt',e=>{
+   e.preventDefault();prompt=e;paint();
+ });
+ addEventListener('appinstalled',finish);
  async function install(){
-   if(prompt){
-     const next=prompt;prompt=null;
-     try{await next.prompt();if((await next.userChoice).outcome==='accepted'){dialog.close();return}}catch{}
-   }
-   paint();if(!dialog.open)dialog.showModal();
+   if(busy)return;
+   if(!available()){openGuide();return}
+   const request=prompt;prompt=null;busy=true;paint();
+   let message;
+   try{
+     if(request){
+       await request.prompt();
+       if((await request.userChoice).outcome==='accepted')finish();
+     }else{
+       await navigator.install();
+       finish();
+     }
+   }catch(error){
+     if(!request&&error.name!=='AbortError')canRequest=false;
+     message=error.name==='AbortError'?'安装未完成。':undefined;
+   }finally{busy=false;paint()}
+   if(!installed)openGuide(available()?(message||'已取消安装。')+' 可以再次点击下方按钮。':'请在普通浏览窗口中按以下步骤安装。若已安装，请从应用列表打开。');
  }
- el('installControls').hidden=false;button.onclick=native.onclick=install;paint();
+ el('installControls').hidden=false;
+ button.onclick=install;
+ native.onclick=()=>{if(available())install();else dialog.close()};
+ paint();
  const url=new URL(location.href);
  if(url.searchParams.has('install')){
-   dialog.showModal();url.searchParams.delete('install');history.replaceState(null,'',url);
+   url.searchParams.delete('install');history.replaceState(null,'',url);
+   openGuide();
  }
  if(!('serviceWorker' in navigator)){el('readyState').textContent='当前浏览器不支持自动更新，请刷新网页。';return}
  const state=el('readyState');let wasControlled=!!navigator.serviceWorker.controller;

@@ -176,7 +176,6 @@ function compare(){
 wipe.oninput=compare
 wipeControl.onclick=()=>{wipe.value=+wipe.value<50?93:0;compare()}
 Ink.paint(one('.compareView canvas'),marks[1].shapes)
-Ink.paint(one('.strip canvas'),marks[2].shapes)
 compare()
 // Pausable, seekable 15-second illustration. No user data or Agent connection.
 function initTour(){
@@ -257,3 +256,16 @@ function view(client){
 }
 if($('internal'))$('internal').onclick=()=>view(false)
 if($('external'))$('external').onclick=()=>view(true)
+
+$('copyMail').onclick=async()=>{
+ const button=$('copyMail'),address=decodeURIComponent(document.querySelector('#contact a[href^="mailto:"]').pathname)
+ try{
+  await navigator.clipboard.writeText(address)
+  button.textContent='已复制邮箱'
+ }catch{
+  const email=$('email'),sel=window.getSelection(),range=document.createRange()
+  email.textContent=address;email.hidden=false
+  range.selectNodeContents(email);sel.removeAllRanges();sel.addRange(range)
+  button.textContent='已选中邮箱，请手动复制'
+ }
+}

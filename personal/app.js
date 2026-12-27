@@ -151,18 +151,16 @@ function fillShelf(){
     icon.setAttribute('aria-hidden','true');
 icon.innerHTML='<svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="3"/><path fill="currentColor" d="M10 7l5 3-5 3Z"/></svg>';
     b.append(icon,element('span',r.title,'spacer'),element('small',r.version+' 版 · '+r.count+' 条意见 ›'));
-    b.onclick=()=>openRecord(r.id);
+    b.onclick=()=>{if(r.old)$('guide').close();openRecord(r.id)};
     return b;
   };
   shelf.render(items,query,card,rows.length-removed,removed);
   search.hidden=!rows.length;
-  document.querySelector('.storageHint').hidden=!rows.length;
-  if(!items.length&&!shelf.trash())list.append(element('p',query?'没有匹配的项目。':'打开视频后，项目会保存在此浏览器中。'));
+  if(!items.length&&query)list.append(element('p','没有匹配的项目。'));
   $('olderList').replaceChildren(...[...summaries.values()].filter(r=>r.old&&r.visible).map(card));
   $('older').hidden=!$('olderList').childElementCount;
-  $('shelfTitle').closest('section').hidden=!rows.length&&$('older').hidden;
+  $('projectShelf').hidden=!rows.length;
   $('sampleRow').hidden=hideExample;
-  $('quickSteps').hidden=hideExample||!!rows.length;
 
 }
 
@@ -278,13 +276,16 @@ function setSampleHidden(value){
   hideExample=value;
   try{localStorage.setItem(samplePref,value?'1':'0')}catch{}
   $('sampleRow').hidden=value;
-  if(value)$('quickSteps').hidden=true;
 }
 $('hideSample').onclick=()=>{setSampleHidden(true);notify('已关闭示例入口。')};
 $('demo').onclick=openExample;
 $('version').onchange=()=>show(project,Number($('version').value));
 $('home').onclick=$('back').onclick=library;
-$('help').onclick=()=>{video.pause();$('guide').showModal()};
+$('help').onclick=()=>{
+  video.pause();
+  $('older').hidden=!!project||!$('olderList').childElementCount;
+  $('guide').showModal();
+};
 document.ondragover=e=>e.preventDefault();
 document.ondrop=e=>{
   e.preventDefault();

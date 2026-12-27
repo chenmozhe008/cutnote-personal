@@ -135,7 +135,6 @@ dialog{padding:18px}
 #history button:hover,#olderList button:hover{color:var(--ink)}
 #older{margin-block:12px;color:var(--ink)}
 #older summary{cursor:pointer;font-size:14px}
-.storageHint{margin:13px 0 30px;font-size:13px}
 #installControls{border-bottom:0;margin:0}
 #installControls button{background:#eeede9;color:#292824;font-weight:500}
 #installControls b{font-size:14px}
@@ -225,7 +224,6 @@ article.selected{background:#fff3e6}
 }
 @media(max-width:365px){.tools .spacer{display:none}.tools{justify-content:space-between}.tools button{padding-inline:5px}}
 
-#library #older[hidden],#library .storageHint[hidden]{display:none}
 #library .welcome small{font-size:13px;display:block;margin-top:7px}
 #library #installControls{border:0;margin:0 0 20px;gap:6px}
 #installControls button,#installControls a{background:transparent;font-size:14px;color:inherit}
@@ -248,10 +246,6 @@ article.selected{background:#fff3e6}
 .reel i{position:absolute;left:7%;right:7%;bottom:9%;height:3px;border-radius:4px;background:linear-gradient(to right,#ff9239 42%,#ffffff99 42%)}
 .reel i:before{content:"";position:absolute;left:42%;top:50%;width:10px;height:10px;border-radius:50%;background:white;transform:translate(-50%,-50%)}
 #library #installControls{margin-bottom:12px;padding:12px 0 20px}
-#quickSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,60px);margin:10px 0 24px}
-#quickSteps b{font-size:16px}
-#quickSteps p{color:#686560;font-size:14px;line-height:1.65;margin:8px 0 0}
-@media(max-width:760px){#quickSteps{display:none}}
 #library #sampleRow{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 18px;gap:6px;margin:6px 0 32px}
 #library #hideSample{width:36px;flex:none;font:400 24px/1 system-ui;border-radius:50%;color:#716c66}
 #hideSample:hover{background:#f5f3ee}
@@ -271,3 +265,10 @@ article.selected{background:#fff3e6}
  .credits{justify-content:center;font-size:12px;gap:2px 12px}
 
 }
+
+#installGuide{max-width:min(470px,92vw)}
+#installGuide h2{font-size:20px;line-height:1.4;padding:5px 0}
+#installGuide ol{padding-left:1.45em;color:#484542;line-height:1.7;margin:14px 0}
+#installGuide li+li{margin-top:6px}
+#installGuide #nativeInstall{display:block;width:100%;margin-top:22px;min-height:44px}
+#projectShelf{margin-bottom:28px}

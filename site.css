@@ -155,7 +155,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 .onboard .setup ol{grid-column:2;grid-row:1 / span 4;margin:0}
 .onboard .setup li:first-child{margin-top:0}
 .onboard .setup small{grid-column:1/-1;color:var(--dim)}
-.compareBay{margin:32px 0 64px}
+.compareBay{margin:32px 0 0}
 .compareView{position:relative;aspect-ratio:2.35/1;border-radius:21px;overflow:hidden;--cut:93%;isolation:isolate;background:#17323b}
 .compareView>img,.compareView canvas,.compareView .wipe img{position:absolute;bottom:0;width:100%;left:0;display:block}
 .compareView canvas,.compareView>img{clip-path:inset(0 calc(100% - var(--cut)) 0 0);z-index:1}
@@ -166,14 +166,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 .compareBay figcaption,.run,.windowTitle,.miniTrack,.writeNote{display:flex;align-items:center;gap:12px}
 .compareBay figcaption{justify-content:space-between;font-size:15px;font-weight:450;color:var(--dim);margin-top:14px}
 .compareBay button{white-space:nowrap;color:var(--accent);font-weight:600;padding:6px 0}
-.frameIntro h3{font-size:clamp(24px,2.6vw,34px)}
-.frameIntro p{color:var(--dim);margin:8px 0 24px}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:58px}
-.strip figure{position:relative}.strip img,.strip canvas{width:100%;border-radius:14px;display:block}
-.strip canvas{position:absolute;left:0;top:0}
-.strip figcaption{font-size:14px;margin-top:9px;font-weight:520;font-variant-numeric:tabular-nums;color:var(--dim)}
-.strip figure:nth-child(2) figcaption{color:var(--accent)}
-.strip figure:nth-child(2) img{outline:2px solid #ff9949;outline-offset:2px}
 .sequence{background:linear-gradient(125deg,#f5dfc6,#feeccd 40%,#d3e3e6 105%);border:1px solid #31241612;overflow:hidden;box-shadow:var(--shadow);border-radius:24px;margin-top:32px}
 .scene{position:relative;aspect-ratio:2/1;container-type:inline-size}
 .chatPane,.reviewWindow{position:absolute;border-radius:1.6cqw;box-shadow:0 12px 40px #43240f1c;background:white;font-size:clamp(14px,1.52cqw,18px);line-height:1.55}
@@ -205,10 +197,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 .run input{flex:1;min-width:0;accent-color:#af460d}.run span{font-variant-numeric:tabular-nums}
 @media(max-width:760px){
  .scope{text-align:left;font-size:13px}.onboard .setup{display:block;margin-top:0}
- .compareBay{margin:22px 0 42px}.compareView{aspect-ratio:16/9;border-radius:12px}
- .compareBay figcaption,.strip figcaption{font-size:12px}.strip{gap:7px;margin-bottom:32px}
- .strip figure{overflow:hidden}.strip img{border-radius:8px;aspect-ratio:1.1;object-fit:cover;object-position:90% center}
- .strip canvas{width:161.62%;max-width:none;left:-55.46%}.strip figure:nth-child(2) img{outline-offset:-2px}
+ .compareBay{margin:22px 0 0}.compareView{aspect-ratio:16/9;border-radius:12px}
+ .compareBay figcaption{font-size:12px}
  .scene{aspect-ratio:.88}.sequence{border-radius:16px}
  .chatPane{inset:6% 5%;width:auto;height:auto;transform:none;padding:5cqw;font-size:4cqw}
  .chatPane,.reviewWindow{border-radius:15px}.chatPane strong{font-size:4.6cqw}
@@ -232,7 +222,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 .briefPair div{position:relative}
 .briefPair img,.briefPair canvas{display:block;width:100%;border-radius:16px}
 .briefPair canvas{position:absolute;inset:0}
-@media(max-width:700px){.briefPair{grid-template-columns:1fr;gap:32px;margin:24px 0 44px}.strip figure img{aspect-ratio:16/9;object-fit:contain}.strip figure canvas{width:100%;left:0}}
+@media(max-width:700px){.briefPair{grid-template-columns:1fr;gap:32px;margin:24px 0 44px}}
 
 @media(max-width:660px){#playRange,#playFull{font-size:12px;padding:6px 10px;top:8px}#playFull{right:8px}#playRange{left:8px}}
 
@@ -255,3 +245,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #0d77c7}
 @media(max-width:660px){
  .stage #playRange,.stage #playFull{top:auto;bottom:5px;min-height:0;line-height:1.35;padding:5px 9px}
 }
+#flow{padding-bottom:clamp(34px,4.5vw,60px)}
+#guide>.block{padding-top:clamp(40px,5vw,68px)}
+#guide h2{text-wrap:balance}

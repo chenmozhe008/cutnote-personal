@@ -5,7 +5,7 @@
 <title>CutNote · 视频审片与修改协作</title>
 <link rel="preload" as="image" href="shots/cover-520.jpg" media="(max-width: 820px)" fetchpriority="high">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="personal/ink.js?v=14" defer></script><script src="personal/example.js?v=14" defer></script><script src="demo.js?v=17" defer></script>
-<link rel="stylesheet" href="site.css?v=19"><script src="site.js?v=9" defer></script></head>
+<link rel="stylesheet" href="site.css?v=20"><script src="site.js?v=10" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg?v=3" alt="">CutNote</a>
 <nav aria-label="官网导航"><a href="#top">软件介绍</a><a href="#guide">个人版</a><a href="#team">企业版</a><a href="#versions">安装</a></nav>
@@ -34,10 +34,16 @@
 <article><h3>整片</h3><p>用一帧作参考，说明全片的色调或风格。</p></article>
 </div>
 </section>
-<section class="wrap block" id="flow">
-<span class="eyebrow">画面批注</span>
-<h2>跟 AI 说半天，<br>不如直接圈一下。</h2>
-<p class="intro">两面红旗，去掉哪一面？飞鸟加在哪座山上方？在同一帧里标清位置，再圈出要调暖的波光。</p>
+<section id="guide" aria-labelledby="personalTitle">
+<div class="wrap block" id="flow">
+<span class="eyebrow">个人版 · 免费开源</span>
+<h2 id="personalTitle">跟 AI 说半天，<br>不如直接圈一下。</h2>
+<div class="setup">
+<p class="intro">自己审片，直接打开个人版。想让 AI 接着改，把指令和视频位置发给电脑上的 Agent（Codex、Antigravity、WorkBuddy 等）。</p>
+<div class="actionline"><button class="cta" id="copySetup">复制 Agent 指令</button><a href="personal/">打开个人版</a></div>
+<textarea id="setupText" hidden readonly aria-label="复制给本机 Agent 的指令"></textarea><p id="copyResult" role="status"></p>
+<p class="handoffNote">指令里已包含助手包地址，无需手动下载。请在 Agent 打开的窗口里标注，网页片库里的意见不会自动同步给它。</p>
+</div>
 <figure class="compareBay">
 <div class="compareView">
 <img src="shots/water.jpg" alt="原片，标出主桅红旗、左侧山脊和水面波光" loading="lazy" fetchpriority="low">
@@ -46,16 +52,13 @@
 <span class="wipeDivider" aria-hidden="true"></span>
 <input type="range" aria-label="拖动分界线对比原片和改稿" min="0" max="100" value="93">
 </div><figcaption><span>拖动分界线，对比红旗、飞鸟和水面波光。</span><button type="button" class="link" id="wipeToggle">查看改稿</button></figcaption></figure>
-</section>
-<section id="guide" class="guide" aria-labelledby="personalTitle"><div class="wrap block">
-<span class="eyebrow">个人版 · 免费开源</span>
-<h2 id="personalTitle">让 Agent 继续修改视频。</h2>
-<div class="setup">
-<p class="intro">首次使用，把连接指令发给电脑上的 Agent（Codex、Antigravity、WorkBuddy 等），告诉它要审哪个视频。</p>
-<div class="actionline"><button class="cta" id="copySetup">复制连接指令</button></div>
-<textarea id="setupText" hidden readonly aria-label="复制给本机 Agent 的指令"></textarea><p id="copyResult" role="status"></p>
-<p class="handoffNote">指令里已包含助手包地址，无需手动下载。请在 Agent 打开的窗口里标注，记录与网页片库分开保存。</p>
 </div>
+<div class="guide" id="agent"><div class="wrap block">
+<h2>让 Agent 按标注改视频。</h2>
+<ol class="agentSteps">
+<li><b>说「开始审片」</b><p>Agent 会打开指定视频。暂停后点「标注」，圈出位置，写好要求，点「添加意见」。</p></li>
+<li><b>说「审完了」</b><p>看到「已同步」，回到同一段对话说「审完了」。Agent 读到时间、截图和意见后，就能按要求修改。</p></li>
+</ol>
 <div class="sequence" role="group" aria-label="Agent 打开审片台、接收两处修改意见并继续制作的循环演示">
 <div class="scene">
 <div class="chatPane"><strong><i></i> Agent</strong>
@@ -71,10 +74,6 @@
 </div>
 <div class="run"><button id="toggleMotion" type="button">暂停演示</button><input type="range" id="tourTime" min="0" max="15000" value="0" aria-label="演示进度"><span>00:15</span></div>
 </div>
-<ol class="agentSteps">
-<li><b>「开始审片」</b><p>让 Agent 打开视频，在画面上圈出位置，写下修改要求。</p></li>
-<li><b>「审完了」</b><p>看到「已同步」后，回到原对话说这句话。Agent 就能读取标注，按你的要求继续修改。</p></li>
-</ol>
 <section class="feature" id="versionReview">
 <div><h3>版本管理与改稿对比</h3><p>收到改稿后，可以直接播放，也可以在原项目里添加新版，点原来的意见对比画面。试着听听同一段配乐，第二版调低了 8 分贝。</p></div>
 <div class="paper revisionExample">
@@ -85,12 +84,12 @@
 </div>
 <small id="takeHint" role="status">点选版本，试听同一段配乐。</small>
 </div></section>
-</div></section>
+</div></div></section>
 <section id="team" class="wrap block" aria-labelledby="enterpriseTitle">
-<span class="eyebrow">企业版 · 限邀内测</span>
+<span class="eyebrow" id="trial">企业版 · 申请内测</span>
 <h2 id="enterpriseTitle">团队一起审片，负责人确认改稿。</h2>
-<p class="intro">从共享项目到客户审片，每条意见都能对应到具体的版本、时间和画面。</p>
-<div class="teamActions"><a href="#trial" class="cta">申请企业内测</a><a href="https://cutnote-enterprise.pages.dev/" target="_blank" rel="noopener noreferrer">已有邀请，进入企业版 ↗</a></div>
+<p class="intro">团队成员在同一版上提意见，负责人汇总后交给剪辑师。首次试用请填写申请表。审核通过后，用申请时的浏览器打开企业版即可进入。</p>
+<div class="teamActions"><a href="https://cutnote-enterprise.pages.dev/#apply" class="cta" id="requestTrial">申请企业内测</a><a href="https://cutnote-enterprise.pages.dev/" target="_blank" rel="noopener noreferrer">进入企业版 ↗</a></div>
 <section class="feature" id="library">
 <div><h3><span>01</span>团队共享片库</h3><p>把项目快照放进团队共享文件夹。同事按片名找到项目，就能带着版本和批注接手审片。</p>
 <small>打开快照会创建本机副本，后续修改需另行分享。</small></div>
@@ -135,18 +134,24 @@
 <small>切换视角仅演示可见范围，不会发送邀请。</small></div>
 <a class="zoom mobile" href="shots/phone.jpg?v=8"><img src="shots/phone.jpg?v=8" alt="在手机上查看帆船画面和修改意见" loading="lazy" fetchpriority="low"></a>
 </section>
-<div id="trial">
-<div><span class="eyebrow">企业内测</span><h3>和团队一起试用 CutNote</h3><p>个人版无需邀请。申请企业内测，请来信介绍团队人数、审片方式和试用需求。审核通过后，我们会单独发送邀请。</p></div>
-<a class="cta" id="requestTrial" href="#contact">查看联系方式</a>
-</div></section>
-<section id="versions" class="wash"><div class="wrap block"><span class="eyebrow">安装</span><h2>打开就能用，无需安装。</h2>
-<p class="intro">常用的话，可以添加到桌面，下次点击图标直接打开。</p>
+</section>
+<section id="versions" class="wash" aria-labelledby="installTitle"><div class="wrap block">
+<span class="eyebrow">安装</span><h2 id="installTitle">选择你用的版本</h2>
+<p class="intro">两个版本都能在浏览器里使用。常用哪个，就把它添加到桌面。</p>
+<div class="editionGrid">
+<article><h3>个人版</h3>
+<p>打开本机视频就能审片，无需注册。</p>
 <div class="installActions"><a class="cta" href="personal/">打开个人版</a><a class="installLink" href="personal/?install=1">添加到桌面</a></div>
-</div></section>
+</article>
+<article><h3>企业版</h3>
+<p id="teamInstall">进入团队片库后，选择「创建桌面快捷方式」。</p>
+<div class="installActions"><a class="cta" href="https://cutnote-enterprise.pages.dev/">进入企业版</a><a href="https://cutnote-enterprise.pages.dev/#apply">申请企业内测</a></div>
+</article>
+</div></div></section>
 <section class="wrap" id="contact"><div><h2>联系我们</h2>
-<p>企业试用、商务合作与产品定制，欢迎来信。</p>
+<p>商务合作与产品定制，欢迎来信。</p>
 <span id="email" hidden></span>
 </div>
-<div class="contact-actions"><a class="cta" href="mailto:327529709@qq.com?subject=CutNote%20%E4%BC%81%E4%B8%9A%E8%AF%95%E7%94%A8%E4%B8%8E%E5%90%88%E4%BD%9C">发送邮件</a>
+<div class="contact-actions"><a class="cta" href="mailto:327529709@qq.com?subject=CutNote%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C">发送邮件</a>
 <button class="link" id="copyMail" aria-live="polite">复制邮箱</button></div></section>
 <div class="wrap feedback"><b>问题反馈</b><span>请在 GitHub Issues 反馈，留言公开可见。</span><a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%B8%AA%E4%BA%BA%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88&amp;body=%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%0A%0A%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A%E9%A2%84%E6%9C%9F%E4%B8%8E%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%0A%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E5%B8%A6%E7%A7%81%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%B5%84%E6%96%99%E3%80%82">提交反馈</a></div></main><footer class="wrap row"><a href="https://github.com/chenmozhe008/cutnote-personal">GitHub · cutnote-personal</a><a href="#top">返回顶部</a></footer></body></html>

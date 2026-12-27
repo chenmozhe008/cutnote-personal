@@ -1,6 +1,6 @@
-/app/sw.js
+/personal/sw.js
   Cache-Control: no-cache
-/app/
+/personal/
   Cache-Control: no-cache
 /downloads/*
   Content-Disposition: attachment

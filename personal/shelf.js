@@ -52,7 +52,7 @@ function shelfControls(list, key, redraw, blocked) {
     const handles=[]
     if(!editing){
       if(mode!=='recent')button(bar,'返回最近',()=>goto('recent'))
-      if(mode==='recent'&&!filter)button(bar,'浏览全部 ('+total+')',()=>goto('all'))
+      if(total>0&&mode==='recent'&&!filter)button(bar,'浏览全部 ('+total+')',()=>goto('all'))
       if(!trash()&&removed)button(bar,'最近删除 ('+removed+')',()=>goto('trash'))
       if(shown.length)button(bar,trash()?'选择恢复':'选择删除',()=>{editing=true;redraw()})
     }

@@ -5,14 +5,14 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 root=Path(__file__).resolve().parent
 with ZipFile(root/'downloads/CutNote-Agent.zip','w') as out:
-    for path in ['start.mjs','AGENT-GUIDE.md','LICENSE','logo.svg','app/index.html','app/ink.js','app/app.js','app/style.css','app/local-session.js']:
+    for path in ['start.mjs','AGENT-GUIDE.md','LICENSE','logo.svg','personal/index.html','personal/ink.js','personal/app.js','personal/style.css','personal/local-session.js']:
         out.writestr(ZipInfo('CutNote-Agent/'+path),(root/path).read_bytes(),compress_type=ZIP_DEFLATED)
 
 with ZipFile(root/'downloads/CutNote-Offline.zip','w') as out:
-    for path in ['LICENSE','poster.jpg','revision.mp4','app/example.js','app/shelf.js','logo.svg','app/index.html','app/ink.js','app/app.js','app/style.css','app/install.js','app/exchange.js','app/demo.js','app/manifest.webmanifest','app/icon192.png','app/icon512.png']:
+    for path in ['LICENSE','poster.jpg','revision.mp4','personal/example.js','personal/shelf.js','logo.svg','personal/index.html','personal/ink.js','personal/app.js','personal/style.css','personal/install.js','personal/exchange.js','personal/demo.js','personal/manifest.webmanifest','personal/icon192.png','personal/icon512.png']:
         out.writestr(ZipInfo('CutNote/'+path),(root/path).read_bytes(),compress_type=ZIP_DEFLATED)
 
     # file:// video needs a same-document source for canvas capture.
     clip=base64.b64encode((root/'film.mp4').read_bytes())
     stills=['data:image/jpeg;base64,'+base64.b64encode((root/'shots'/(name+'.jpg')).read_bytes()).decode('ascii') for name in ('bird','water','flash','flight','wide')]
-    out.writestr(ZipInfo('CutNote/app/bay.js'),b'window.bayStills='+json.dumps(stills).encode()+b';window.bayClip="data:video/mp4;base64,'+clip+b'";',compress_type=ZIP_DEFLATED)
+    out.writestr(ZipInfo('CutNote/personal/bay.js'),b'window.bayStills='+json.dumps(stills).encode()+b';window.bayClip="data:video/mp4;base64,'+clip+b'";',compress_type=ZIP_DEFLATED)

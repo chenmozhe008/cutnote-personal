@@ -6,6 +6,18 @@ const vid=all('.stage video'),versions=all('.versions button'),overlay=one('.sta
 const play=one('#play'),pos=one('#pos'),clock=one('#clock'),meta=one('.bayHint')
 const stamp=t=>'00:'+t.toFixed(2).padStart(5,'0')
 const marks=window.cutnoteExample
+// Keep a drag that started in the headline within the copy, without blocking normal text selection.
+const lead=one('.lead'),headline=one('.first h1')
+let selecting=false
+document.addEventListener('pointerdown',e=>{selecting=lead.contains(e.target)||headline.contains(e.target)})
+function limitSelection(){
+ const s=getSelection()
+ if(!selecting||!s.rangeCount||s.isCollapsed||!one('.demo').contains(s.focusNode))return
+ if(lead.contains(s.anchorNode)||headline.contains(s.anchorNode))s.extend(lead,lead.childNodes.length)
+}
+document.addEventListener('selectionchange',limitSelection)
+document.addEventListener('pointerup',()=>{limitSelection();selecting=false})
+document.addEventListener('pointercancel',()=>{selecting=false})
 const notes=marks.map(({at,start,end,text},i)=>{
  const b=document.createElement('button'),scope=document.createElement('span')
  b.className='note'
@@ -20,43 +32,81 @@ const notes=marks.map(({at,start,end,text},i)=>{
  one('.cues').append(cue)
  return b
 })
-let rangeFrame=0,index=0,selected=0,target=marks[0].at,drawn=-1
-function annotate(id){
+let rangeFrame=0,runId=0,index=0,selected=0,target=marks[0].at,drawn=-1
+// The sunlit patch stays fixed while the boat moves. The music note needs no visual marker.
+const range=()=>marks[selected]?.start>0?marks[selected]:null
+const frame=t=>Math.floor(t*25+.0001)
+const sound=one('#audioToggle')
+function audible(on){
+ vid.forEach(v=>{v.muted=!on})
+ sound.setAttribute('aria-pressed',String(on))
+ sound.textContent=on?'静音':'开启声音'
+}
+sound.onclick=()=>audible(active().muted)
+// Follow the moving mast while the lake and ridge remain in the same zones.
+function trace(m,t,paused){
+ if(m!==marks[1])return []
+ const dx=(t-m.at)*.317/3.32*540/960
+ const list=m.shapes.map((s,i)=>{
+   if(i===3)return [s[0]+dx,...s.slice(1)]
+   if(i===4){const points=s.points.slice();points[2]+=dx;return {...s,points}}
+   return s
+ })
+ return paused?list:[list[0],list[3],list[6]]
+}
+function annotate(t,v){
+ const m=range(),n=frame(t),inside=m&&t>=m.start&&t<m.end
+ const fixed=marks[selected]
+ const keyframe=v.paused&&fixed&&(frame(fixed.at)===n||fixed===marks[1]&&n===frame(fixed.start))
+ const id=index||v.seeking?'off':keyframe?'mark'+selected:inside?'track'+n+v.paused:'off'
  if(id===drawn)return
  drawn=id
- Ink.paint(overlay,id<0?[]:marks[id].shapes)
+ Ink.paint(overlay,id==='off'?[]:keyframe?fixed===marks[1]?trace(fixed,t,true):fixed.shapes:trace(m,t,v.paused))
 }
 const active=()=>vid[index]
 function update(){
  const v=active(),t=v.readyState?v.currentTime:target
  clock.textContent='00:'+t.toFixed(2).padStart(5,'0');pos.value=t
- play.setAttribute('aria-label',v.paused?'播放':'暂停')
+ play.setAttribute('aria-label',v.paused?(range()?'播放片段':'播放'):'暂停')
  play.querySelector('path').setAttribute('d',v.paused?'M4 2L18 10 4 18Z':'M3 2H8V18H3ZM12 2H17V18H12Z')
  notes.forEach((b,i)=>b.setAttribute('aria-pressed',selected===i))
  versions.forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
  all('.cues i').forEach((cue,i)=>cue.classList.toggle('current',selected===i))
- const review=marks[selected]
- one('#playRange').hidden=!(review?.start>0&&v.paused&&v.readyState>=2&&!v.seeking)
- const match=marks.findIndex(m=>Math.abs(t-m.at)<.019)
- annotate(index===0&&v.paused&&(!v.readyState||!v.seeking)?match:-1)
+ one('#playRange').hidden=one('#playFull').hidden=!range()
+ one('#playRange').textContent=!v.paused?'暂停片段':selected===3?(index?'试听改稿':'试听原片'):'播放片段'
+ annotate(t,v)
 }
+function stopClock(){++runId;cancelAnimationFrame(rangeFrame)}
 function jump(i,t){
- cancelAnimationFrame(rangeFrame);active().pause();target=t;index=i
+ stopClock();active().pause();target=t;index=i
  vid.forEach((v,j)=>{v.style.visibility=i===j?'visible':'hidden'})
  const v=active();if(v.readyState)v.currentTime=t;else loadClip(v)
  update()
 }
 notes.forEach((b,i)=>b.onclick=()=>{
  selected=i
- jump(0,marks[i].at)
- meta.textContent='点「改稿」查看同一帧的修改效果。'
+ jump(0,range()?.start??marks[i].at)
+ if(i===3){
+   meta.textContent='点「试听原片」听近景配乐，再点「改稿」试听降低 8 分贝的效果。'
+   loadClip(vid[1]);return
+ }
+ meta.textContent=range()?'点画面播放所选片段，到终点自动暂停。':'点「改稿」查看同一帧的修改效果。'
 })
 versions.forEach((b,i)=>b.onclick=()=>{
+ if(selected===3){
+   jump(i,marks[3].start);audible(true);playback()
+   meta.textContent=i?'改稿 · 近景配乐降低 8 分贝。点「原片」重听。':'原片 · 点「改稿」对比同一段配乐。'
+   return
+ }
  if(index===i)return
  jump(i,active().readyState?active().currentTime:target)
  meta.textContent=i?'正在看改稿。点「原片」回看同一帧。':'正在看原片。点「改稿」对照。'
 })
-pos.oninput=()=>{selected=marks.findIndex(m=>Math.abs(m.at-pos.value)<.019);jump(index,+pos.value)}
+pos.oninput=()=>{
+ const t=+pos.value,r=range()
+ if(!r||t<r.start||t>=r.end)selected=marks.findIndex(m=>frame(m.at)===frame(t))
+ jump(index,t)
+}
 vid.forEach(v=>{
  v.onloadedmetadata=()=>{if(v===active())v.currentTime=target}
  for(const e of ['pause','play','seeked','timeupdate','loadeddata'])v.addEventListener(e,update)
@@ -83,26 +133,35 @@ async function loadClip(v){
  await v.pending;v.pending=null
 }
 loadClip(active())
-one('#playRange').onclick=async e=>{
- e.stopPropagation()
- const m=marks[selected],v=active()
- if(!(m?.start>0)||!v.paused)return
- cancelAnimationFrame(rangeFrame)
- v.currentTime=m.start
- const stop=()=>{
-   if(v!==active()||v.paused||m!==marks[selected])return
-   if(v.currentTime>=m.end-.012){v.pause();v.currentTime=m.end-.02;return}
-   rangeFrame=requestAnimationFrame(stop)
- }
- try{await v.play();stop()}catch{if(v===active()&&m===marks[selected])meta.textContent='请再点一次播放片段。'}
-}
-play.onclick=one('.stage').onclick=async()=>{
- cancelAnimationFrame(rangeFrame)
+async function playback(whole=false,fromButton=false){
  const v=active()
- if(!v.paused){v.pause();return}
- selected=-1;update()
- try{if(!v.src||v.error)await loadClip(v);if(active()===v)await v.play()}catch{meta.textContent='请重新点播放。'}
+ stopClock()
+ if(!whole&&!v.paused){v.pause();return}
+ if(selected===3&&!whole&&fromButton)audible(true)
+ if(whole){selected=-1;v.pause();meta.textContent='正在播放整片，选择意见可定位到相应画面。'}
+ const m=range(),run=runId
+ try{
+   if(!v.src||v.error)await loadClip(v)
+   if(run!==runId)return
+   if(whole)v.currentTime=0
+   else if(m&&(v.currentTime<m.start||frame(v.currentTime)>=frame(m.end)-1))v.currentTime=m.start
+   else if(!m&&marks[selected]?.start!==0)selected=-1
+   await v.play()
+   function tick(){
+     if(run!==runId||v!==active()||v.paused)return
+     if(m&&v.currentTime>=m.end-.04){
+       v.pause();v.currentTime=m.end-.04;update();return
+     }
+     update()
+     rangeFrame=requestAnimationFrame(tick)
+   }
+   tick()
+ }catch(e){if(run===runId)meta.textContent='请重新点播放。'}
 }
+one('#playRange').onclick=e=>{e.stopPropagation();playback(false,true)}
+one('#playFull').onclick=e=>{e.stopPropagation();playback(true)}
+play.onclick=one('.stage').onclick=()=>playback(false,selected===3)
+
 update()
 initTour()
 
@@ -125,7 +184,7 @@ function initTour(){
  const scrub=q('#tourTime'),toggle=q('#toggleMotion'),canvas=q('canvas')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let running=!reduce.matches,ms=running?0:7700,visible=false,frame,last=0
- const marks1=marks[0].shapes, box=marks1[0],bird=marks1[3]
+ const [sun,oneLabel,sail,twoLabel]=marks[0].shapes
  const clamp=x=>Math.max(0,Math.min(1,x))
  const ease=x=>x*x*(3-2*x)
  function render(t){
@@ -145,14 +204,14 @@ function initTour(){
    q('.chatThumb').style.opacity=1-(enter-leave)
    q('.windowTitle small').style.opacity=t>=9.3?1:0
    const a=ramp(3.4,1.05),b=ramp(6.65,.94)
-   Ink.paint(canvas,[box,bird],a+b)
+   Ink.paint(canvas,[sun,oneLabel,sail,twoLabel],a+(a===1?1:0)+b+(b===1?1:0))
    const first=t<6.2
-   const x=first?294+a*122:487+49*Math.sin(b*2*Math.PI)
-   const y=first?175+a*196:222-34*Math.cos(b*2*Math.PI)
+   const x=first?197+a*58:294+b*122
+   const y=first?173+a*47:175+b*196
    const nib=q('.nib')
    nib.style.opacity=first?ramp(3.15,.2)*(1-ramp(4.5,.2)):ramp(6.35,.2)*(1-ramp(7.6,.2))
    nib.style.left=x/9.6+'%';nib.style.top=y/5.4+'%'
-   const text=first?'这张帆改成米白色，保留纹理。':'擦掉红帆上的黑色鸟影。'
+   const text=first?'去掉 1 号框里的两只鸟。':'把 2 号框里的帆改成米色。'
    const part=ramp(first?4.6:7.72,first?1.05:1.25)
    q('.writeNote span').textContent=part?text.slice(0,Math.ceil(text.length*part)):'写下修改意见…'
    q('.writeNote b').textContent=t>=9.3||first&&t>=5.82?'已添加':'添加意见'
@@ -178,7 +237,7 @@ function initTour(){
 })();
 const $=id=>document.getElementById(id)
 if(location.protocol==='file:'){
- for(const a of document.querySelectorAll('a[href^="app/"]'))a.href=a.href.replace(/app\/(?=\?|$)/,'app/index.html')
+ for(const a of document.querySelectorAll('a[href^="personal/"]'))a.href=a.href.replace(/personal\/(?=\?|$)/,'personal/index.html')
 }
 const teamView=[$('context').querySelector('h3').textContent,$('context').querySelector('p').textContent,
  [...$('quotes').children].map(el=>[el.firstElementChild.textContent,el.lastChild.textContent]),
@@ -186,7 +245,7 @@ const teamView=[$('context').querySelector('h3').textContent,$('context').queryS
 function view(client){
  $('internal').setAttribute('aria-pressed',String(!client))
  $('external').setAttribute('aria-pressed',String(client))
- const data=client?['客户只看本次分享的版本','客户只看到自己的意见和相关回复。团队内部讨论以及其他客户的意见均不可见。',[['客户','这版把飞鸟去掉以后，画面会不会太空？'],['回复','远处两只会保留，只移除挡住主帆的那一只。']],'本次邀请','第 1 版 · 可批注 · 有效期 3 天。内部讨论及其他客户意见不可见。']:teamView
+ const data=client?['客户只看本次分享的版本','客户只看到自己的意见和相关回复。团队内部讨论以及其他客户的意见均不可见。',[['客户','能听一下近景配乐调低后的效果吗？'],['回复','已经调低了 8 分贝，请从近景开始试听。']],'本次邀请','第 1 版 · 可批注 · 有效期 3 天。内部讨论及其他客户意见不可见。']:teamView
  $('context').querySelector('h3').textContent=data[0]
  $('context').querySelector('p').textContent=data[1]
  $('quotes').replaceChildren(...data[2].map(([author,text])=>{
@@ -198,16 +257,3 @@ function view(client){
 }
 if($('internal'))$('internal').onclick=()=>view(false)
 if($('external'))$('external').onclick=()=>view(true)
-
-if($('copyMail'))$('copyMail').onclick=async()=>{
- const button=$('copyMail'),address=document.querySelector('#contact a[href^="mailto:"]').getAttribute('href').slice(7).split('?')[0]
- try{
-  await navigator.clipboard.writeText(address)
-  button.textContent='已复制邮箱'
- }catch{
-  const sel=window.getSelection(),range=document.createRange()
-  $('email').textContent=address;$('email').hidden=false
-  range.selectNodeContents($('email'));sel.removeAllRanges();sel.addRange(range)
-  button.textContent='地址已选中，请手动复制'
- }
-}

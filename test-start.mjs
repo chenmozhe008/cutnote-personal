@@ -23,6 +23,11 @@ test('本机专用会话仅提供获准影片，分离草稿与回执，拒绝�
     const origin='http://127.0.0.1:'+port,base=origin+'/cn-local/'+secret+'/';
     const post=(key,data,site=origin)=>fetch(base+key,{method:'POST',headers:{origin:site,'content-type':'application/json'},body:JSON.stringify(data)});
     assert.equal((await fetch(origin+'/')).status,403);
+    for(const name of ['index.html','app.js','ink.js','style.css','local-session.js']){
+      const response=await fetch(base+'personal/'+name);
+      assert.equal(response.status,200,name);
+      if(name==='index.html')assert.match(await response.text(),/data-session/);
+    }
     assert.equal((await fetch(base+'start.mjs')).status,404);
     assert.equal((await fetch(base+'video-0',{headers:{range:'bytes=0-2'}})).status,206);
     assert.equal((await post('feedback',{})).status,403);

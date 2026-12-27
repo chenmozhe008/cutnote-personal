@@ -24,31 +24,38 @@
 <button id="home" title="返回片库"><img src="../logo.svg" alt="" width="32">CutNote <small>个人版</small></button>
 <div class="spacer"></div>
 <button id="help">使用说明</button>
-<button id="import" title="选择个人版 JSON 备份，新建副本，原项目不变">导入项目备份</button>
 <button id="deliver" class="main" hidden>分享与导出</button>
 </header>
 <main id="library">
 <section class="welcome">
-<div class="intro"><h1>视频哪里要改，<br>直接标在画面上。</h1>
-<p>拖入视频，自己审片，或把修改意见交给 Agent。<br>批注保存在当前浏览器，原片留在本机。</p></div>
+<div class="intro"><h1>开始审片</h1>
+<p>标出要改的地方，自己修改，或交给 Agent。<br>收到新版后，可以直接看，也可以和原片对比。</p>
 <button id="open" class="main"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>选择本机视频</button>
+<small>支持拖入视频，原片留在本机。</small></div>
+<div class="reel" aria-hidden="true"><img src="../poster.jpg" alt=""><i></i></div>
 </section>
 <section id="installControls" hidden>
-<div><b>CutNote 个人版 · 2.0.3</b><small id="readyState" role="status">在线使用</small></div>
+<div><small id="readyState" role="status">在线使用</small></div>
 <button id="checkUpdate" hidden>检查更新</button>
 <button id="installApp" hidden>安装到桌面</button>
 <a href="../#guide" target="_blank" rel="noreferrer">连接 Agent 助手</a>
 </section><section>
-<div class="row"><h2 id="shelfTitle">最近的项目</h2><div class="spacer"></div><small>当前浏览器</small></div>
+<div class="row"><h2 id="shelfTitle">最近审片</h2><div class="spacer"></div><small>当前浏览器</small></div>
 <input id="shelfSearch" type="search" autocomplete="off" placeholder="搜索全部项目" aria-label="搜索全部项目">
 <div id="history"></div>
 <details id="older" hidden><summary>以前的示例与备份副本</summary><div id="olderList"></div></details>
-<p class="storageHint">重新打开本机项目时，请再次选择原片。导入个人版 JSON 备份会新建副本。</p>
+<p class="storageHint">重新打开项目时，请选择对应的原视频。</p>
+</section>
+<section id="quickSteps" hidden aria-label="审片步骤">
+<div><b>01　标注画面</b><p>暂停视频，点「标注」圈出位置，写下修改要求。</p></div>
+<div><b>02　选取片段</b><p>设好起点和终点，让配乐、节奏等意见对应到具体时间。</p></div>
+<div><b>03　核对改稿</b><p>直接播放新版看整体效果，也可以回到某条意见，对比修改前后的画面。</p></div>
 </section>
 <section id="sampleRow" hidden>
-<button id="demo"><img alt="" src="../poster.jpg"><span><strong>打开示例片《归帆》</strong><small>10 秒 · 5 条意见，可标注、回放和对比改稿</small></span></button>
-<button id="hideSample" title="隐藏示例，可从使用说明重新打开">隐藏示例</button>
+<button id="demo"><img alt="" src="../poster.jpg"><span><strong>打开示例片《归帆》</strong><small>10 秒 · 5 条意见，体验标注、回放与版本对比</small></span></button>
+<button id="hideSample" aria-label="关闭示例入口" title="关闭示例入口">×</button>
 </section>
+<footer class="credits"><span>制作者　@沉默者之二</span><span>CutNote 个人版 · 2.1.0-dev.1</span></footer>
 </main>
 <main id="desk" hidden>
 <div id="studio">
@@ -102,7 +109,7 @@
 <dialog id="photo"><form method="dialog"><button>关闭</button></form><p id="caption"></p><img id="large" alt="放大的批注截图"></dialog>
 <dialog id="editor"><form method="dialog"><button>取消</button></form><h2>编辑意见</h2><textarea id="change" rows="4" maxlength="2000" aria-label="修改意见正文"></textarea><button id="update" class="main">保存修改</button></dialog>
 <dialog id="inkDialog"><form method="dialog"><label for="inkText">画面文字</label>
-<input id="inkText" maxlength="40" required autocomplete="off" placeholder="例如，移除这只鸟">
+<input id="inkText" maxlength="40" required autocomplete="off" placeholder="例如，把这张帆改成米色">
 <div class="row"><button class="main" type="submit" value="add">添加文字</button><button value="cancel" formnovalidate>取消</button></div></form></dialog>
 <dialog id="guide"><form method="dialog"><button>关闭</button></form><h2>个人版使用说明</h2>
 <h3>记录修改意见</h3>
@@ -111,9 +118,10 @@
 <p>在「分享与导出」中下载图文包，交给能读取文件的 AI 助手或剪辑师。请自行提供可编辑素材，并告诉对方要保留哪些内容。</p>
 <p>使用本机 Agent 时，选择「分享与导出 → 交给本机 Agent」。首次选择专用空文件夹，把路径与指令发给能读写本机文件的 Agent。保持项目打开，在意见区查看回执和改稿。手动复制文字或下载图文包不产生回执。</p>
 <h3>核对改稿</h3>
-<p>打开原项目，点「添加新版」。点旧意见的「对比」查看原截图与新版相同时刻的画面。若剪辑改变了时间位置，请手动定位后核对。确认修改后勾选「已通过」。</p>
-<h3>本机保存</h3>
-<p>意见、截图与草稿保存在当前浏览器。原片不会写入备份。建议定期下载 JSON 备份。点片库的「导入项目备份」可从 JSON 文件新建副本，保留原项目。</p><button id="showSample" hidden>在片库显示《归帆》示例</button></dialog>
+<p>可以直接播放新版，看看整体效果。想核对某一处时，在原项目里点「添加新版」，再点那条意见旁的「对比」。如果剪辑节奏变了，可以手动找到对应画面。</p>
+<h3>换电脑或浏览器时，怎样带走批注？</h3>
+<p>平时从片库打开项目即可。换设备前，在「分享与导出」里点「备份项目（JSON）」。在新设备的片库打开「使用说明」，选择之前保存的备份文件，即可新建一份带有批注、截图和草稿的项目副本。原视频需单独保留。</p>
+<button id="import">选择已有的备份文件</button></dialog>
 <dialog id="share"><form method="dialog"><button>关闭</button></form><h2>分享与导出</h2>
 <p id="scope"></p>
 <h3>交给 AI 修改</h3>

@@ -224,3 +224,50 @@ article.selected{background:#fff3e6}
  .tools{gap:4px}
 }
 @media(max-width:365px){.tools .spacer{display:none}.tools{justify-content:space-between}.tools button{padding-inline:5px}}
+
+#library #older[hidden],#library .storageHint[hidden]{display:none}
+#library .welcome small{font-size:13px;display:block;margin-top:7px}
+#library #installControls{border:0;margin:0 0 20px;gap:6px}
+#installControls button,#installControls a{background:transparent;font-size:14px;color:inherit}
+#installControls button:hover,#installControls a:hover{color:#a9430a;background:#ff913814}
+#installControls div b{font-size:13px;font-weight:550}
+#library .welcome{padding:clamp(22px,3vw,36px);border-radius:22px}
+#library .welcome h1{font-size:clamp(28px,3vw,34px)}
+
+/* Library: keep the primary action, example and recovery tools separate. */
+#library{min-height:calc(100svh - 68px);display:flex;flex-direction:column;padding-bottom:0;width:100%}
+#library .welcome{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;padding:clamp(32px,4vw,58px);background:linear-gradient(110deg,#fffdf9,#ffecd5);min-height:300px}
+#library .welcome h1{font-size:clamp(32px,3.1vw,42px);margin:0}
+#library .intro p{max-width:29em;line-height:1.65;margin:12px 0 22px;text-wrap:pretty}
+#library #open{padding:11px 21px}
+#library .welcome small{margin-top:12px;color:#726960}
+.reel{position:relative;isolation:isolate;width:94%;max-width:355px;justify-self:center;aspect-ratio:16/9;filter:drop-shadow(0 14px 15px #70370820)}
+.reel img,.reel:before,.reel:after{position:absolute;width:100%;height:100%;inset:0;border:1.5px solid white;border-radius:17px;object-fit:cover}
+.reel:before,.reel:after{content:"";background:#ffb672;transform:rotate(-7deg);z-index:-2}
+.reel:after{background:#ffdcaf;transform:rotate(5deg);z-index:-1}
+.reel i{position:absolute;left:7%;right:7%;bottom:9%;height:3px;border-radius:4px;background:linear-gradient(to right,#ff9239 42%,#ffffff99 42%)}
+.reel i:before{content:"";position:absolute;left:42%;top:50%;width:10px;height:10px;border-radius:50%;background:white;transform:translate(-50%,-50%)}
+#library #installControls{margin-bottom:12px;padding:12px 0 20px}
+#quickSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,60px);margin:10px 0 24px}
+#quickSteps b{font-size:16px}
+#quickSteps p{color:#686560;font-size:14px;line-height:1.65;margin:8px 0 0}
+@media(max-width:760px){#quickSteps{display:none}}
+#library #sampleRow{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 18px;gap:6px;margin:6px 0 32px}
+#library #hideSample{width:36px;flex:none;font:400 24px/1 system-ui;border-radius:50%;color:#716c66}
+#hideSample:hover{background:#f5f3ee}
+.credits{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding:18px 0;border-top:1px solid var(--line);color:#696663;font-size:13px}
+#guide #import{margin-top:10px;color:var(--ink)}
+@media(max-width:760px){
+ #library .welcome{grid-template-columns:1fr;gap:0;min-height:0;padding:24px}
+ .reel{display:block;width:80%;max-width:235px;margin:2px auto 22px;grid-row:1;filter:drop-shadow(0 7px 10px #70370815)}
+ .reel img,.reel:before,.reel:after{border-radius:12px}
+ #library .welcome .intro{text-align:center}
+ #library .welcome .intro p{margin:12px auto 18px;text-wrap:balance}
+ #library .welcome .intro small{font-size:12px}
+ #library .intro p{margin:10px 0 17px}
+ #library #open{width:100%}
+ #library #sampleRow{padding:12px}
+ #library #installControls{gap:1px}
+ .credits{justify-content:center;font-size:12px;gap:2px 12px}
+
+}

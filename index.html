@@ -3,63 +3,57 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CutNote 视频审片与修改协作。在画面上标注，汇总修改意见，对照新旧版本。">
 <title>CutNote · 视频审片与修改协作</title>
-<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="app/ink.js?v=11" defer></script><script src="app/example.js?v=11" defer></script><script src="demo.js?v=11" defer></script>
-<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=11"><script src="site.js?v=4" defer></script></head>
+<meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg?v=3"><link rel="stylesheet" href="style.css"><script src="personal/ink.js?v=14" defer></script><script src="personal/example.js?v=14" defer></script><script src="demo.js?v=14" defer></script>
+<link rel="stylesheet" href="multi.css?v=3"><link rel="stylesheet" href="site.css?v=14"><script src="site.js?v=4" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg?v=3" alt="">CutNote</a>
 <nav><a href="#flow">画面批注</a><a href="#guide">连接 Agent 助手</a><a href="#team">团队与客户</a><a href="#editing">剪辑标记</a><a href="#versions">安装</a></nav>
-<a class="cta" href="app/">打开个人版</a></div></header>
+<a class="cta" href="personal/">打开个人版</a></div></header>
 <main id="top">
 <section class="wrap first">
 <h1>AI 时代，改视频，<br>就用 CutNote。</h1>
-<p class="lead">哪一秒、哪一处、怎么改，直接标在视频上。自己复查，或交给 Agent 继续修改。</p>
+<p class="lead">在画面上圈出要改的地方，无论是 AI 还是制作人员，都能更准确地理解你的想法。</p>
 <div class="demo">
 <div class="screen">
-<div class="stage"><button type="button" id="playRange" hidden>播放片段</button><video muted playsinline preload="auto" poster="shots/bird.jpg" aria-label="归帆原片" data-src="film.mp4?v=6"></video><video muted playsinline preload="metadata" poster="shots/bird-after.jpg" style="visibility:hidden" aria-label="归帆改稿" data-src="revision.mp4?v=6"></video><canvas width="1920" height="1080" aria-hidden="true"></canvas></div>
+<div class="stage"><button type="button" id="playRange" hidden>播放片段</button><button type="button" id="playFull" hidden>播放整片</button><video muted playsinline preload="auto" poster="shots/bird.jpg" aria-label="归帆原片" data-src="film.mp4?v=8"></video><video muted playsinline preload="metadata" poster="shots/bird-after.jpg?v=8" style="visibility:hidden" aria-label="归帆改稿" data-src="revision.mp4?v=8"></video><canvas width="1920" height="1080" aria-hidden="true"></canvas></div>
 <div class="transport">
 <button id="play" aria-label="播放"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2L18 10 4 18Z"/></svg></button>
 <time id="clock">00:05.20</time><div class="scrub"><input id="pos" aria-label="视频进度" type="range" min="0" max="10" step="0.04" value="5.2"><div class="cues" aria-hidden="true"></div></div><time id="length">00:10</time>
-<div class="versions"><button aria-pressed="true">原片</button><button aria-pressed="false">改稿</button></div>
+<button type="button" id="audioToggle" aria-pressed="false">开启声音</button><div class="versions"><button aria-pressed="true">原片</button><button aria-pressed="false">改稿</button></div>
 </div></div>
 <aside><div class="bayTitle"><b>修改意见</b><small>共 5 条</small></div>
 <div class="bayHint" aria-live="polite">选择意见查看标注，切换「改稿」对比同一画面。</div>
 </aside></div>
-<div class="foot"><span>《归帆》 · 个人版标注示例，改稿为预制视频。</span><a href="app/?install=1">安装到桌面</a><a href="app/?demo=1">打开示例项目</a></div>
+<div class="foot"><span>《归帆》 · 个人版标注示例，改稿为预制视频。</span><a href="personal/?install=1">安装到桌面</a><a href="personal/?demo=1">打开示例项目</a></div>
+<div class="scopeGuide" aria-label="批注范围">
+<article><h3>单帧</h3><p>暂停在这一帧，用方框、箭头和文字标出不同的修改位置。</p></article>
+<article><h3>片段</h3><p>设好起点和终点，说明哪一段要调整画面、音乐或节奏。</p></article>
+<article><h3>整片</h3><p>选一帧作参考，说明整部片子的色调或风格要求。</p></article>
+</div>
 </section>
 <section class="wrap block" id="flow">
 <span class="eyebrow">画面批注</span>
 <h2>跟 AI 说半天，<br>不如直接圈一下。</h2>
-<p class="intro">同一帧里有好几只鸟。只想擦掉挡在红帆前的那一只，把它圈出来就清楚了。</p>
-<div class="sailDetail">
-<figure><div><img src="shots/bird.jpg" loading="lazy" alt="原片局部，黑色的飞鸟挡在红帆前"></div><figcaption>原片 · 红帆上的黑色鸟影</figcaption></figure>
-<figure><div><img src="shots/bird-after.jpg" loading="lazy" alt="改稿局部，已经擦掉鸟影，帆布横线保持连贯"></div><figcaption>改稿 · 擦掉鸟影，保留帆布纹理</figcaption></figure>
-</div>
-<div class="frameIntro"><h3>帆改了色，水里的倒影也要跟着变。</h3><p>用画笔描出要改的倒影，旁边的金色波光保持原样。</p></div>
+<p class="intro">两面红旗，去掉哪一面？飞鸟加在哪座山上方？在同一帧里标清位置，再圈出要调暖的波光。</p>
 <figure class="compareBay">
 <div class="compareView">
-<img src="shots/water.jpg" alt="原片，红帆倒影和夕阳波光相邻" loading="lazy">
-<div class="wipe"><img src="shots/water-after.jpg" alt="改稿，倒影变浅，金色波光保留" loading="lazy"></div>
+<img src="shots/water.jpg" alt="原片，标出主桅红旗、左侧山脊和水面波光" loading="lazy">
+<div class="wipe"><img src="shots/water-after.jpg?v=8" alt="改稿，主桅红旗已去掉，左侧山脊上方多了三只飞鸟，波光更暖" loading="lazy"></div>
 <canvas width="1920" height="1080" aria-hidden="true"></canvas>
 <span class="wipeDivider" aria-hidden="true"></span>
-<input type="range" aria-label="拖动对比倒影修改前后" min="0" max="100" value="93">
-</div><figcaption><span>拖动分界线，对照船帆下方的倒影。</span><button type="button" class="link" id="wipeToggle">查看改稿</button></figcaption></figure>
-<div class="frameIntro"><h3>只出现一帧，也能指给对方看。</h3><p>山脊上闪了一下。前后两帧都正常，只修中间这一帧。</p></div>
+<input type="range" aria-label="拖动分界线对比原片和改稿" min="0" max="100" value="93">
+</div><figcaption><span>拖动分界线，对比红旗、飞鸟和水面波光。</span><button type="button" class="link" id="wipeToggle">查看改稿</button></figcaption></figure>
+<div class="frameIntro"><h3>定位只出现一帧的亮斑</h3><p>前后两帧都正常。暂停在中间这一帧，标出山脊上的亮斑。</p></div>
 <div class="strip">
 <figure><img src="shots/before-flash.jpg" loading="lazy" alt="闪光前一帧"><figcaption>00:01.48</figcaption></figure>
-<figure><img src="shots/flash.jpg" loading="lazy" alt="标出山脊的亮点"><canvas width="960" height="540" aria-hidden="true"></canvas><figcaption>00:01.52　去掉闪点</figcaption></figure>
+<figure><img src="shots/flash.jpg" loading="lazy" alt="标出山脊的亮点"><canvas width="960" height="540" aria-hidden="true"></canvas><figcaption>00:01.52　去掉这一帧的亮斑</figcaption></figure>
 <figure><img src="shots/after-flash.jpg" loading="lazy" alt="闪光后一帧"><figcaption>00:01.56</figcaption></figure>
 </div>
-<h3 class="workflow">换了镜头，船尾的帆也要保持同一种颜色。</h3>
-<figure class="deskshot"><a class="zoom" href="shots/desktop.jpg?v=11"><img src="shots/desktop.jpg?v=11" alt="个人版实际审片台，选择整片意见查看第三个镜头的船尾帆" loading="lazy"></a>
-<figcaption>个人版审片台　<span>第三个镜头里，船从画面左侧移到了右侧。这条配色要求适用于全片。</span></figcaption></figure>
-<div class="thirds"><article><strong>单帧</strong><h3>暂停，标出具体位置</h3><p>用圈或方框选中要改的细节，用箭头指明方向，也可以直接在画面上写字。</p></article>
-<article><strong>片段</strong><h3>指定修改的起止时间</h3><p>先设起点，再设终点。比如飞鸟经过帆船的这一段，只擦掉红帆上的黑色鸟影。</p></article>
-<article><strong>整片</strong><h3>一次说明全片要求</h3><p>选「整片」，用其中一帧作参考。添加新版后，点原意见旁的「对比」检查修改结果。</p></article></div>
 </section>
 <section id="guide" class="guide"><div class="wrap block">
 <span class="eyebrow">连接 Agent 助手</span>
-<h2>对 Agent 说「开始审片」。</h2>
-<p class="intro">在制作视频的对话里打开 CutNote。标完回一句「审完了」，Agent 就能按你的意见继续改。</p>
+<h2>用 Agent 审片</h2>
+<p class="intro">首次使用时，先连接 Agent 助手。视频做好后，对 Agent（Codex、Antigravity、WorkBuddy 等）说「开始审片」，它就会打开 CutNote。标好意见后说「审完了」，Agent 就能按标注继续修改。</p>
 <div class="sequence" role="group" aria-label="Agent 打开审片台、接收两处修改意见并继续制作的循环演示">
 <div class="scene">
 <div class="chatPane"><strong><i></i> Agent</strong>
@@ -90,17 +84,17 @@
 <div class="duo"><div>
 <span class="eyebrow">团队与客户　·　企业版限邀内测</span>
 <h2>一个链接，<br>轻松收集客户反馈。</h2>
-<p class="intro">客户打开专属链接，就能在手机或电脑上标注画面、填写意见。无需安装软件，也看不到团队内部讨论。</p>
+<p class="intro">项目负责人确认审阅人和影片范围后，客户通过专属链接就能在手机或电脑上标注画面、填写意见。无需安装软件，也看不到团队内部讨论。</p>
 <div class="pairnotes"><b>发给客户前</b><p>设置有效期和可见范围，预览客户能看到的内容。</p><b>收齐意见后</b><p>保留每个人的原话。负责人确认改什么、保留什么，再把一份清单交给制作人员。</p></div>
 <a href="#contact">咨询企业版</a></div>
 <a class="zoom mobile" href="shots/phone.jpg?v=8"><img src="shots/phone.jpg?v=8" alt="在手机上查看帆船画面和修改意见" loading="lazy"></a></div>
-<div class="discussion"><h3>汇总各方意见，由负责人确认修改方案。</h3>
+<div class="discussion"><h3>汇总各方意见，由负责人确认最终修改方案。</h3>
 <div class="switch" role="group" aria-label="协作视角示例"><button aria-pressed="true" id="internal">团队审片</button><button aria-pressed="false" id="external">客户视角</button></div>
 <div class="collab">
-<div id="context"><h3>有分歧时，先看原话，再定取舍。</h3><p>每条意见保留提出人和对应画面。负责人核对不同意见后，制作人员只需按确认过的清单修改。</p></div>
-<div class="paper"><div class="row"><b>归帆　·　第 1 版</b><time>00:05.20</time></div>
-<div id="quotes"><div><b>导演</b>飞鸟掠过主帆时有点抢眼。</div><div><b>制片</b>别把鸟全删了，远处那两只让画面更有生气。</div></div>
-<div id="decision"><b>负责人确认</b><span>擦掉红帆上的黑色鸟影，保留天空中画线的两只飞鸟。</span></div>
+<div id="context"><h3>从多方反馈到一份修改清单</h3><p>团队成员和客户分别提交意见。负责人对照画面逐条审核，合并重复反馈，确认后交给制作人员执行。</p></div>
+<div class="paper"><div class="row"><b>归帆　·　第 1 版</b><time>00:03.32 – 00:06.64</time></div>
+<div id="quotes"><div><b>导演</b>切到近景时，音乐突然响了。</div><div><b>制片</b>最后一个远景的音量刚好。</div></div>
+<div id="decision"><b>负责人确认</b><span>近景配乐降低 8 分贝，切回远景时恢复原音量。</span></div>
 </div></div><small>切换视角可预览双方看到的内容，不会发送邀请。</small>
 </div></section>
 <section class="wash" id="editing"><div class="wrap block"><span class="eyebrow">剪辑软件对接　·　企业版限邀内测</span>
@@ -110,13 +104,13 @@
 <figure><a class="zoom" href="shots/otio.jpg"><img loading="lazy" src="shots/otio.jpg" alt="CutNote 中选择 DaVinci Resolve 新建时间线，导出 OTIO 标记"></a><figcaption>DaVinci Resolve</figcaption><p>导入 OTIO 新建时间线，按首帧时码对齐原片。</p><a download href="downloads/sample.otio">下载 OTIO 标记示例</a></figure>
 <figure><a class="zoom" href="shots/fcp.jpg"><img loading="lazy" src="shots/fcp.jpg" alt="CutNote 中选择 Final Cut Pro，导出 XML 标记"></a><figcaption>Final Cut Pro</figcaption><p>导入 FCPXML，在对应时间点查看每一条修改要求。</p><a download href="downloads/sample.fcpxml">下载 FCPXML 标记示例</a></figure>
 </div>
-<div class="timeline"><span>25 fps　·　5 条标记</span><a href="film.mp4?v=6" download="归帆.mp4">下载配套样片</a></div>
+<div class="timeline"><span>25 fps　·　5 条标记</span><a href="film.mp4?v=8" download="归帆.mp4">下载配套样片</a></div>
 <div class="track" aria-label="10 秒示例时间线，五个标记"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="samplemarks"><span><b>单帧 · 00:05.20</b> 船尾帆改色，擦掉鸟影</span><span><b>片段 · 00:01.32–00:03.32</b> 调整倒影</span><span><b>单帧 · 00:01.52</b> 去除闪光</span><span><b>片段 · 00:03.32–00:06.64</b> 擦掉飞过帆面的鸟影</span><span><b>整片 · 10 秒</b> 船尾帆改色</span></div>
+<div class="samplemarks"><span><b>单帧 · 00:05.20</b> 按编号和箭头去掉飞鸟、调整颜色</span><span><b>片段 · 00:01.32–00:03.32</b> 去红旗、加飞鸟、调暖波光</span><span><b>单帧 · 00:01.52</b> 去掉这一帧的亮斑</span><span><b>片段 · 00:03.32–00:06.64</b> 配乐降低 8 分贝</span><span><b>整片 · 10 秒</b> 湖水调成靛蓝色</span></div>
 <small>示例文件仅含标记。片段和整片的标记放在起点，范围写在标记说明中。时间线从 01:00:00:00 开始。请在测试工程中导入。个人版可导出 CSV、EDL。</small></div></section>
 <section id="versions" class="wrap block"><span class="eyebrow">版本与安装</span><h2>个人版与企业版</h2>
 <div class="steps"><article><strong>免费开源</strong><h3>个人版</h3><p>独立审片，标出要改的细节。可以自己修改，也可以把意见交给自己的 Agent。打开网页即可使用，无需注册。</p>
-<a class="cta" href="app/">打开个人版</a>　<a href="app/?install=1">安装到桌面</a></article>
+<a class="cta" href="personal/">打开个人版</a>　<a href="personal/?install=1">安装到桌面</a></article>
 <article><strong>限邀内测 · CutNote Enterprise</strong><h3>企业版</h3><p>可以独立审片、连接 Agent，也能共享片库，邀请同事和客户审片，由负责人审批发片、验收改稿并定稿。已有企业版，无需再装个人版。</p>
 <a href="#contact">咨询企业版</a></article></div>
 <div class="local"><b>安装与更新</b>
@@ -124,9 +118,7 @@
 <p>个人版与企业版的片库相互独立。查看已有项目，请使用原来的入口和浏览器。更换电脑前，请先导出项目备份并保留原片。</p></div>
 </section>
 <section class="wrap" id="contact"><div><span class="eyebrow">联系我们</span><h2>企业版试用与合作</h2>
-<p>欢迎来信说明团队规模、日常审片方式和希望解决的问题。</p>
-<span id="email" hidden></span>
-<small>请勿附带客户资料、未公开影片或审片链接。</small></div>
-<div class="contact-actions"><a class="cta" href="mailto:327529709@qq.com?subject=CutNote%20Enterprise%20%E8%AF%95%E7%94%A8%E4%B8%8E%E4%BC%81%E4%B8%9A%E5%90%88%E4%BD%9C">发送邮件</a>
-<button class="link" id="copyMail" aria-live="polite">复制邮箱</button></div></section>
+<p>想让团队和客户一起审片？请在 GitHub 简述团队规模、审片方式和希望解决的问题。</p>
+<small>留言公开可见，请勿填写联系方式或附带客户资料、影片及审片链接。</small></div>
+<div class="contact-actions"><a class="cta" href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%BC%81%E4%B8%9A%E7%89%88%E8%AF%95%E7%94%A8%E5%92%A8%E8%AF%A2&amp;body=%E5%9B%A2%E9%98%9F%E8%A7%84%E6%A8%A1%EF%BC%88%E5%A4%A7%E8%87%B4%E4%BA%BA%E6%95%B0%EF%BC%89%0A%0A%E6%97%A5%E5%B8%B8%E5%AE%A1%E7%89%87%E6%96%B9%E5%BC%8F%0A%0A%E5%B8%8C%E6%9C%9B%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98%0A%0A%E6%AD%A4%E5%A4%84%E5%85%AC%E5%BC%80%E5%8F%AF%E8%A7%81%EF%BC%8C%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E6%89%8B%E6%9C%BA%E5%8F%B7%E3%80%81%E9%82%AE%E7%AE%B1%E3%80%81%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E6%88%96%E5%AE%A1%E7%89%87%E9%93%BE%E6%8E%A5%E3%80%82">在 GitHub 咨询</a></div></section>
 <div class="wrap feedback"><b>问题反馈</b><span>请在 GitHub Issues 反馈，留言公开可见。</span><a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%B8%AA%E4%BA%BA%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88&amp;body=%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%0A%0A%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A%E9%A2%84%E6%9C%9F%E4%B8%8E%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%0A%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E5%B8%A6%E7%A7%81%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%B5%84%E6%96%99%E3%80%82">提交反馈</a></div></main><footer class="wrap row"><a href="https://github.com/chenmozhe008/cutnote-personal">GitHub · cutnote-personal</a><a href="#top">返回顶部</a></footer></body></html>

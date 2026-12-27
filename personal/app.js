@@ -71,7 +71,7 @@ function save(p=project) {
 }
 addEventListener('pagehide',()=>save());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-const sampleId='cutnote-bay-example-203';
+const sampleId='cutnote-bay-example-210-marks';
 function library() {
   save();
   project=null;
@@ -143,7 +143,7 @@ function fillShelf(){
   const bin=shelf.bin(),query=search.value.trim().normalize('NFKC').toLowerCase();
   const rows=[...summaries.values()].filter(r=>r.visible&&!r.old&&r.id!==sampleId).sort((a,b)=>b.updated-a.updated);
   const removed=rows.filter(r=>bin.has(r.id)).length;
-  $('shelfTitle').textContent=shelf.trash()?'项目管理':shelf.all()||query?'审片项目':'最近的项目';
+  $('shelfTitle').textContent=shelf.trash()?'项目管理':shelf.all()||query?'审片项目':'最近审片';
   const items=rows.filter(r=>bin.has(r.id)===shelf.trash()&&r.title.normalize('NFKC').toLowerCase().includes(query));
   const card=r=>{
     const b=element('button','');
@@ -156,16 +156,18 @@ icon.innerHTML='<svg width="24" height="20" viewBox="0 0 24 20" fill="none" stro
   };
   shelf.render(items,query,card,rows.length-removed,removed);
   search.hidden=!rows.length;
-  if(!items.length&&!shelf.trash())list.append(element('p',query?'没有匹配的项目。':'暂无审片项目。'));
+  document.querySelector('.storageHint').hidden=!rows.length;
+  if(!items.length&&!shelf.trash())list.append(element('p',query?'没有匹配的项目。':'打开视频后，项目会保存在此浏览器中。'));
   $('olderList').replaceChildren(...[...summaries.values()].filter(r=>r.old&&r.visible).map(card));
   $('older').hidden=!$('olderList').childElementCount;
   $('shelfTitle').closest('section').hidden=!rows.length&&$('older').hidden;
   $('sampleRow').hidden=hideExample;
-  $('showSample').hidden=!hideExample;
+  $('quickSteps').hidden=hideExample||!!rows.length;
+
 }
 
 function show(p,index,at) {
-  cancelAnimationFrame(segmentFrame);
+  selection=null;segmentRun++;cancelAnimationFrame(segmentFrame);
   if(project)save();
   project=p;
   current=p.versions[index];
@@ -275,13 +277,10 @@ try{hideExample=localStorage.getItem(samplePref)==='1'}catch{}
 function setSampleHidden(value){
   hideExample=value;
   try{localStorage.setItem(samplePref,value?'1':'0')}catch{}
-  $('sampleRow').hidden=value;$('showSample').hidden=!value;
+  $('sampleRow').hidden=value;
+  if(value)$('quickSteps').hidden=true;
 }
-$('hideSample').onclick=()=>{setSampleHidden(true);notify('已隐藏示例，可在「使用说明」中恢复。')};
-$('showSample').onclick=()=>{
-  setSampleHidden(false);$('guide').close();
-  if(!project)$('demo').focus();else notify('已恢复片库下方的示例入口。');
-};
+$('hideSample').onclick=()=>{setSampleHidden(true);notify('已关闭示例入口。')};
 $('demo').onclick=openExample;
 $('version').onchange=()=>show(project,Number($('version').value));
 $('home').onclick=$('back').onclick=library;
@@ -309,16 +308,17 @@ function mode(on){
   $('draw').setAttribute('aria-pressed',String(on));
 }
 function ready(){return video.readyState>=2&&!video.seeking}
-let segmentFrame=0
-function seek(t){cancelAnimationFrame(segmentFrame);video.pause();video.currentTime=t}
-async function playSection(player,n){
+let segmentFrame=0,segmentRun=0,selection=null
+function seek(t){selection=null;segmentRun++;cancelAnimationFrame(segmentFrame);video.pause();video.currentTime=t}
+async function playSection(player,n,resume=false){
+  const run=++segmentRun;
   cancelAnimationFrame(segmentFrame);
-  player.currentTime=n.start;
+  if(!resume)player.currentTime=n.start;
   const stop=()=>{
-    if(player.paused||player.ended)return;
-    if(player.currentTime>=n.end-.01){
+    if(run!==segmentRun||player.paused||player.ended)return;
+    if(player.currentTime>=n.end-(project?.id===sampleId ? .04 : .01)){
       player.pause();
-      player.currentTime=Math.max(n.start,n.end-.02);
+      player.currentTime=Math.max(n.start,n.end-(project?.id===sampleId ? .04 : .02));
       return;
     }
     segmentFrame=requestAnimationFrame(stop);
@@ -326,7 +326,14 @@ async function playSection(player,n){
   try{await player.play();stop()}catch(e){if(e.name!=='AbortError')notify('播放失败，请检查视频。')}
 }
 $('seek').oninput=()=>seek(Number($('seek').value));
-$('play').onclick=()=>video.paused?video.play().catch(()=>notify('无法播放，请核对视频格式。')):video.pause();
+$('play').onclick=()=>{
+  if(!video.paused){video.pause();return}
+  const n=selection;
+  if(n&&preview===n&&project.notes.includes(n)&&n.index===project.index){
+    return playSection(video,n,video.currentTime>=n.start&&video.currentTime<n.end-.025&&video.currentTime!==n.at);
+  }
+  video.play().catch(()=>notify('无法播放，请核对视频格式。'));
+};
 video.onclick=()=>$('play').click();
 video.onplay=()=>{mode(false);$('play').textContent='Ⅱ';$('play').ariaLabel='暂停'};
 video.onpause=()=>{$('play').textContent='▶';$('play').ariaLabel='播放'};
@@ -526,6 +533,7 @@ function renderNotes(){
         mode(false);seek(n.at);
       }else show(project,n.index,n.at);
       preview=n;
+      selection=n.start!==null&&!whole?n:null;
       if(article.isConnected){
         list.querySelector('.selected')?.classList.remove('selected');
         article.classList.add('selected');
@@ -639,7 +647,7 @@ async function compareNote(n,sample=false){
   $('compare').showModal();
   if(sample&&location.protocol!=='file:'){
     try{
-      sampleRevision??=fetch('../revision.mp4?v=6').then(async r=>{
+      sampleRevision??=fetch('../revision.mp4?v=8').then(async r=>{
         if(!r.ok)throw Error();
         return URL.createObjectURL(await r.blob());
       });
@@ -762,7 +770,7 @@ function restore(input){
   });
   return {id:uid(),versions,index:p.index,notes,imported:true};
 }
-$('import').onclick=()=>{$('backup').value='';$('backup').click()};
+$('import').onclick=()=>{$('guide').close();$('backup').value='';$('backup').click()};
 $('backup').onchange=async()=>{
   const file=$('backup').files[0];
   if(!file)return;
@@ -786,7 +794,7 @@ function sampleClip(v){
         document.head.append(script);
       });
     }
-    return loadingBay??=fetch('../film.mp4?v=6').then(async response=>{
+    return loadingBay??=fetch('../film.mp4?v=8').then(async response=>{
       if(!response.ok)throw Error();
       window.bayClip=URL.createObjectURL(await response.blob());
     }).catch(()=>{loadingBay=null});

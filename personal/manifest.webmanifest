@@ -1,6 +1,6 @@
 {
  "name":"CutNote 个人版",
- "short_name":"CutNote",
+ "short_name":"CutNote 个人版",
  "description":"在视频上圈出多处问题，交接给自己的 AI 助手，逐条对比改稿。",
  "lang":"zh-CN",
  "id":"./", "start_url":"./", "scope":"./",

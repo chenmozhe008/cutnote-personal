@@ -60,8 +60,8 @@ const publicInfo=v=>({name:basename(v.file),size:v.size});
 async function serve(folder,first){
   const secret=randomBytes(32).toString('hex'),prefix='/cn-local/'+secret+'/';
   const control=randomBytes(32).toString('hex');
-  const assets=new Map([['app/ink.js','text/javascript'],['app/app.js','text/javascript'],['app/style.css','text/css'],['logo.svg','image/svg+xml'],
-    ['app/index.html','text/html'],['app/local-session.js','text/javascript']]);
+  const assets=new Map([['personal/ink.js','text/javascript'],['personal/app.js','text/javascript'],['personal/style.css','text/css'],['logo.svg','image/svg+xml'],
+    ['personal/index.html','text/html'],['personal/local-session.js','text/javascript']]);
   let host,version=1,revision=0,all=[],read=null,next=null,busy=false;
   const versions=[first];
   const backup=(notes,videos)=>atomic(folder,'review.json',{
@@ -82,7 +82,7 @@ async function serve(folder,first){
       if(['GET','HEAD'].includes(req.method)){
         if(assets.has(key)){
           let text=await readFile(new URL(key,import.meta.url),'utf8');
-          if(key==='app/index.html'){
+          if(key==='personal/index.html'){
             text=text.replace(/<script\b[^>]*>\s*<\/script>/ig,'').replace(/<link[^>]*rel="(?:manifest|apple-touch-icon)"[^>]*>/ig,'')
               .replace('</head>','<script src="ink.js" defer></script><script src="app.js" defer></script><script data-session src="local-session.js" defer></script></head>');
           }
@@ -189,7 +189,7 @@ async function main([action,dir,...args]){
   check(Number.isInteger(port)&&port>0&&port<=65535&&[secret,control].every(s=>/^[a-f0-9]{64}$/.test(s)));
   const origin='http://127.0.0.1:'+port,base=origin+'/cn-local/'+secret+'/';
   if(['start','open'].includes(action)){
-    const opened=args[0]!=='--no-open'&&await launch(base+'app/index.html');
+    const opened=args[0]!=='--no-open'&&await launch(base+'personal/index.html');
     return output({status:opened?'opened':'ready',folder:resolve(dir)});
   }
   check(action==='submit'?args.length===3:!args.length,help);

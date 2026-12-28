@@ -76,8 +76,14 @@ dialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
 #guide .legal{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
 #licenses{color:var(--blue);text-decoration:none}
 #licenses:hover{text-decoration:underline}
-#guide #installSteps{background:var(--soft);border-radius:12px;padding:14px;margin-top:16px;color:var(--ink)}
-#confirmInstall{width:100%;justify-content:center;background:#076ee6;border-radius:12px;color:white;margin-top:16px;padding:12px;font-size:15px}
+#guide #installSteps{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;color:var(--ink);font-size:14px;line-height:1.7}
+#guide #installSteps ol{margin:6px 0 0;padding-left:18px}
+#guide #installSteps li+li{margin-top:6px}
+#guide #installSteps .env-badge{display:inline-block;font-size:12px;font-weight:600;color:var(--blue);background:var(--tint);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+#confirmInstall{width:100%;justify-content:center;border-radius:12px;margin-top:14px;padding:12px;font-size:15px}
+#dismissInstallCard{width:100%;justify-content:center;margin-top:10px;padding:9px 12px;border-radius:12px;font-size:14px;background:transparent;border:1px solid var(--rule);color:var(--muted)}
+#dismissInstallCard:hover{background:var(--soft);color:var(--ink)}
+#tools:not(:has(> :not([hidden]))){display:none}
 @media(max-width:740px){#guide{padding-inline:18px}.row .label{min-width:0}.row small{line-height:1.5;text-wrap:balance}}
 @media(pointer:coarse),(max-width:740px){#hint{display:none}}
 @media(max-width:740px){main{padding:24px 20px}#drop{padding:32px;min-height:248px}.row{padding:12px;gap:10px}#tools{padding:10px}.row small{font-size:12px}#intro h2{font-size:31px}#intro p{font-size:14px}}
@@ -560,7 +566,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </section>
 <div id="tools" hidden>
 <button id="assistant" class="row" aria-haspopup="dialog"><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m10 7 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2M9 15l6-6"/></svg></span><span class="label">连接 Agent<small>Codex、Antigravity、WorkBuddy 等</small></span></button>
-<button id="install" class="row" aria-haspopup="dialog" hidden><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M7 21h10m-5-4v4m0-14v6m-3-3h6"/></svg></span><span class="label"><span id="installTitle">创建桌面快捷方式</span><small>用桌面图标打开 CutNote 网页</small></span></button>
+<button id="install" class="row" aria-haspopup="dialog" hidden><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M7 21h10m-5-4v4m0-14v6m-3-3h6"/></svg></span><span class="label"><span id="installTitle">安装到桌面</span><small>独立窗口运行，从程序坞或桌面一键打开</small></span></button>
 </div>
 </div>
 <section id="recentPanel" aria-labelledby="recentTitle">
@@ -640,9 +646,10 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <div class="legal"><span id="guideVersion"></span><a id="licenses" download="CutNote-开源许可.txt">下载开源许可</a></div>
 </div>
 <div id="installGuide" hidden>
-<p>下次点图标就能打开 CutNote。你也可以继续用原来的方式打开网页。</p>
-<p id="installSteps"></p>
-<button id="confirmInstall" hidden>继续添加</button>
+<p>像独立软件一样从桌面或程序坞一键启动，独立窗口运行、不占浏览器标签页。支持 macOS 与 Windows，随时可卸载。</p>
+<button id="confirmInstall" hidden>立即安装 CutNote</button>
+<div id="installSteps"></div>
+<button id="dismissInstallCard" type="button">暂不需要，收起首页卡片</button>
 </div>
 </dialog>
 </body></html>

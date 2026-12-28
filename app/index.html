@@ -331,24 +331,22 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #relink [data-open]{background:#076be2;color:white}
 #relink [data-open]:hover{background:#005bbb}
 #relink [data-open]:disabled{opacity:.65}
-#agentSetup{width:min(464px,92vw);max-height:90dvh;padding:22px 24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,var(--bg-island,#fff));color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
+#agentSetup{width:min(460px,92vw);max-height:90dvh;padding:20px 22px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,var(--bg-island,#fff));color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
 #agentSetup::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
-#agentSetup header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:21px;background:none;height:auto;padding:0}
-#agentSetup p{margin:8px 0 0;color:inherit;font-size:14px;line-height:1.6;opacity:.8}
-#agentSetup button{display:grid;place-items:center;font:500 15px/1.4 system-ui;padding:11px 14px;border-radius:12px;cursor:pointer;border:0;background:#80808018;color:inherit;width:100%;margin-top:12px}
+#agentSetup header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;background:none;height:auto;padding:0}
+#agentSetup p{margin:6px 0 0;color:inherit;font-size:14px;line-height:1.55;opacity:.82}
+#agentSetup button{display:grid;place-items:center;font:500 15px/1.4 system-ui;padding:11px 14px;border-radius:12px;cursor:pointer;border:0;background:#80808018;color:inherit;width:100%;margin-top:10px}
 #agentSetup button:disabled{cursor:wait;opacity:.65}
-#agentSetup #agentClose{border-radius:50%;font-size:21px;width:36px;height:36px;padding:0;margin:0}
-#agentSetup .step{margin:18px 0 0;border-top:1px solid #80808030;padding-top:16px}
-#agentSetup .step b{font-size:16px}
+#agentSetup #agentClose{border-radius:50%;font-size:21px;width:34px;height:34px;padding:0;margin:0}
+#agentSetup .step{margin:14px 0 0;border-top:1px solid #80808028;padding-top:12px}
+#agentSetup .step b{font-size:15px}
 #agentSetup .step p{margin-top:3px}
 #agentSetup .step .primary{background:#ff9138;color:#25180e;font-weight:600}
 #agentSetup .step .primary:hover{background:#ffa455}
-#agentSetup .agent-actions{display:flex;gap:10px;margin-top:12px}
-#agentSetup .agent-actions>*{flex:1;margin-top:0}
-#agentSetup a.secondary-btn{display:grid;place-items:center;font:500 15px/1.4 system-ui;padding:11px 14px;border-radius:12px;text-decoration:none;background:#80808018;color:inherit;text-align:center}
-#agentSetup a.secondary-btn:hover{background:#80808028}
-#agentSetup .toggle-home{margin-top:14px;background:transparent;border:1px solid #80808035;font-size:13px;padding:8px 12px;color:var(--muted)}
-#agentSetup .toggle-home:hover{background:#80808014;color:inherit}
+#agentSetup .toggle-home{margin-top:8px;background:#80808018;border:1px solid #80808030;font-size:14px;font-weight:500;padding:9px 12px;color:var(--ink,#202124)}
+#agentSetup .toggle-home:hover{background:#80808028}
+#agentSetup small a{color:var(--blue,#0066cf);text-decoration:none}
+#agentSetup small a:hover{text-decoration:underline}
 #joinClose{margin-top:12px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px}
 #joinClose:hover{background:var(--soft);color:var(--ink)}
 #teamUnlock{background:var(--tint);color:var(--blue);border-radius:12px;padding:8px 12px;font-weight:550}
@@ -395,8 +393,8 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </style>
 </head>
 <body>
-<section id="startup" aria-label="启动企业版">
-<strong>CutNote 企业版</strong>
+<section id="startup" aria-label="启动 CutNote">
+<strong>CutNote</strong>
 <p id="startupStatus" role="status">正在打开工作台…</p>
 <progress aria-label="加载进度" max="100"></progress>
 <a href="">重新加载</a>
@@ -431,7 +429,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </svg>
 </div>
 <div class="entryForm">
-<div class="brand"><img width="34" height="34" src="./icon192.png" alt="">CutNote 企业版</div>
+<div class="brand"><img width="34" height="34" src="./icon192.png" alt="">CutNote</div>
 <h1 id="joinTitle">进入审片工作台</h1>
 <p id="entryHelp">已通过审核？请用提交申请时的浏览器打开。收到团队邀请可在下方粘贴链接。</p>
 <div id="pasteInvite">
@@ -485,27 +483,24 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <div id="agentSteps">
 <div class="step">
 <b>1　连接电脑上的助手</b>
-<p>复制下方指令，直接粘贴发送给电脑上的 Agent（指令里已附带助手包下载地址，无需手动找文件夹）。如需手动下载解压，也可点右侧按钮。</p>
-<div class="agent-actions">
+<p>复制下方指令，直接粘贴发送给电脑上的 Agent（指令已自带助手包地址，无需手动下载或找文件夹）。</p>
 <button id="copySteps" class="primary">复制连接指令</button>
-<a id="downloadAgent" class="secondary-btn" href="./CutNote-Agent.zip" download="CutNote-Agent.zip">下载 Agent 助手</a>
-</div>
+<button id="toggleAgentCard" type="button" class="toggle-home">我已连接，收起首页卡片</button>
 <p id="agentNote" role="status"></p>
 <textarea id="manualCopy" aria-label="连接指令" hidden readonly rows="5"></textarea>
 </div>
 <div class="step">
 <b>2　确认工具可用</b>
-<p>在 Agent 对话中请它检查 CutNote 工具，确认能找到 cutnote_auto_handoff。网页无法直接判断助手是否在线。</p>
+<p>在 Agent 对话中请它检查 CutNote 工具，确认能找到 cutnote_auto_handoff。随时可从顶部「Agent 助手」再次打开本弹窗。</p>
 </div>
 <div class="step">
 <b>3　交接并验收</b>
 <p id="agentRoute">网页项目请在「分享与导出 → 交给 AI 修改 → 用 Agent 交接」查看操作步骤。</p>
 <p>助手打开的本机项目可直接说「我要审片」或「我审完了」。收到改稿后，点「验收新版」逐条核对。</p>
 </div>
-<small>需要 Node.js 20 或更高版本和本机工具权限。支持 Codex、Antigravity、Claude Code、WorkBuddy 等任意 MCP 客户端，随时可从顶部「Agent 助手」再次打开。</small>
-<button id="toggleAgentCard" type="button" class="toggle-home">我已连接，收起首页卡片</button>
+<small>需要 Node.js 20+ 与本机工具权限，支持 Codex、Antigravity、Claude Code、WorkBuddy 等。如需离线手动部署，可<a id="downloadAgent" href="./CutNote-Agent.zip" download="CutNote-Agent.zip">手动下载助手包</a>。</small>
 </div>
-<p id="mobileAgent" hidden>请在电脑端打开企业版点「连接 Agent」获取指令与助手包，手机可直接看片和写意见。</p>
+<p id="mobileAgent" hidden>请在电脑端打开 CutNote 点「连接 Agent」获取指令与助手包，手机可直接看片和写意见。</p>
 <small>只想把意见交给 Agent？点「分享与导出」→「交给 AI 修改」，复制意见或下载图文包即可，无需连接。</small>
 </dialog>
 </template>

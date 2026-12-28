@@ -5,7 +5,7 @@
  if(mobile){
    for(const link of document.querySelectorAll('.installLink'))link.textContent='添加到主屏幕';
    document.querySelector('#versions .intro').textContent='两个版本都能在浏览器里使用。常用哪个，就把它添加到主屏幕。';
-   document.querySelector('#teamInstall').textContent='打开 CutNote 后，选择「添加到主屏幕」，登录即可解锁团队协作。';
+   document.querySelector('#teamInstall').textContent='企业版目前内测申请中。审核通过后打开 CutNote 登录企业版，原地解锁在线审片与共享片库。';
    document.querySelector('.handoffNote').textContent='请在电脑上的 Agent 对话中粘贴连接指令；手机浏览器可直接打开 CutNote 看片与写意见。';
  }
  const file=new URL('app/CutNote-Agent.zip',location.href);

@@ -8,7 +8,7 @@
 <link rel="manifest" href="./app.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon192.png">
-<title>CutNote · 审片工作台</title>
+<title>CutNote · AI 时代的审片工具</title>
 <style id="launchStyle">
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -349,8 +349,9 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup .step p{margin-top:3px}
 #agentSetup .step .primary{background:#ff9138;color:#25180e;font-weight:600}
 #agentSetup .step .primary:hover{background:#ffa455}
-#agentSetup .toggle-home{margin-top:8px;background:#80808018;border:1px solid #80808030;font-size:14px;font-weight:500;padding:9px 12px;color:var(--ink,#202124)}
-#agentSetup .toggle-home:hover{background:#80808028}
+#agentSetup .agent-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #80808024;font-size:13px;color:var(--muted,#65666c)}
+#agentSetup .link-btn{display:inline;width:auto;margin:0;padding:4px 0;background:none;border:0;border-radius:0;font-size:13px;font-weight:500;color:var(--blue,#0066cf)}
+#agentSetup .link-btn:hover{text-decoration:underline;background:none}
 #agentSetup small a{color:var(--blue,#0066cf);text-decoration:none}
 #agentSetup small a:hover{text-decoration:underline}
 #joinClose{margin-top:12px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px}
@@ -372,7 +373,12 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup [role=status]:empty,#agentSetup [hidden]{display:none}
 #agentSetup textarea{width:100%;font:inherit;background:transparent;color:inherit;padding:8px;margin-top:8px;box-sizing:border-box}
 @media(max-width:480px){#agentSetup{padding:18px}}
-footer#about{flex-wrap:wrap;gap:6px 18px}#about>span:last-child{white-space:nowrap}#settingsNote{line-height:1.45}
+footer#about{margin:32px 2px 0;padding-top:18px;border-top:1px solid var(--rule);flex-wrap:wrap;gap:10px 18px;font-size:13px;color:var(--muted)}
+#about .about-meta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+#about .about-dot{opacity:.45}
+#restoreProject{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:34px;border-radius:9px;font-size:13px;font-weight:500;color:var(--muted);background:transparent;transition:background .15s,color .15s}
+#restoreProject:hover{background:var(--soft);color:var(--ink)}
+#settingsNote{line-height:1.45}
 #startup{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;padding:24px;justify-items:center}
 #startup strong{font-size:22px;letter-spacing:-.4px}
 #startup p{color:var(--muted);margin:10px 0 16px;font-size:15px}
@@ -491,7 +497,6 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <b>1　连接电脑上的助手</b>
 <p>复制下方指令，直接粘贴发送给电脑上的 Agent（指令已自带助手包地址，无需手动下载或找文件夹）。</p>
 <button id="copySteps" class="primary">复制连接指令</button>
-<button id="toggleAgentCard" type="button" class="toggle-home">我已连接，收起首页卡片</button>
 <p id="agentNote" role="status"></p>
 <textarea id="manualCopy" aria-label="连接指令" hidden readonly rows="5"></textarea>
 </div>
@@ -505,6 +510,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <p>助手打开的本机项目可直接说「我要审片」或「我审完了」。收到改稿后，点「验收新版」逐条核对。</p>
 </div>
 <small>需要 Node.js 20+ 与本机工具权限，支持 Codex、Antigravity、Claude Code、WorkBuddy 等。如需离线手动部署，可<a id="downloadAgent" href="./CutNote-Agent.zip" download="CutNote-Agent.zip">手动下载助手包</a>。</small>
+<div class="agent-foot"><span id="agentCardState"></span><button id="toggleAgentCard" type="button" class="link-btn"></button></div>
 </div>
 <p id="mobileAgent" hidden>请在电脑端打开 CutNote 点「连接 Agent」获取指令与助手包，手机可直接看片和写意见。</p>
 <small>只想把意见交给 Agent？点「分享与导出」→「交给 AI 修改」，复制意见或下载图文包即可，无需连接。</small>
@@ -611,7 +617,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <div><button type="button" id="groupCancel">取消</button><button type="submit" id="groupSave">保存</button></div>
 </form>
 </dialog>
-<footer id="about" hidden><span>制作者　@沉默者之二</span><span style="display:flex;align-items:center;gap:14px"><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留" style="color:var(--blue);min-height:40px;font-size:14px">导入项目备份</button><button id="feedbackFooter" aria-haspopup="dialog" style="color:var(--blue);min-height:40px;font-size:14px">意见反馈</button></span><span><span id="edition"></span> · 企业版内测</span></footer>
+<footer id="about" hidden><span class="about-meta"><span id="edition"></span><span id="editionMode"> · 团队版</span><span class="about-dot">·</span><span>@沉默者之二</span></span><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导入项目备份</button></footer>
 </main>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
 <header><strong id="feedbackTitle">内测意见反馈</strong><button id="feedbackClose" aria-label="关闭">×</button></header>

@@ -471,13 +471,13 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <label>联系邮箱<input required type="email" name="email" autocomplete="email" maxlength="120" placeholder="请填写联系邮箱"></label>
 <label>申请说明（选填）<input name="reason" maxlength="160" placeholder="例如，负责项目剪辑"></label>
 <p>申请信息和设备码仅供管理员审核及联系。无需另发邮件。</p>
-<button type="submit">提交企业版申请</button>
+<button type="submit">提交企业内测申请</button>
 </form>
 <button type="button" id="checkMembership" hidden>查看审核结果</button>
 <button id="switchLogin" hidden type="button">退出并更换邮箱</button>
 <p id="inviteError" role="alert"></p>
 <p id="routeChoice" hidden><a href="#apply">申请企业版内测</a></p>
-<button id="joinClose" type="button" hidden>暂不登录，使用免费版</button>
+<button id="joinClose" type="button" hidden>暂不申请，继续用个人版</button>
 <p class="aside"><strong>受邀审片的客户</strong><br>请直接打开项目负责人发来的审片链接，无需加入团队。</p>
 </div>
 </div>
@@ -538,7 +538,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <button id="refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span>检查更新</span></button>
 <button id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.3Q12 12.4 12 14m0 3v.2"/></svg>使用帮助</button>
 <button id="feedbackOpen" aria-haspopup="dialog">意见反馈</button>
-<button id="teamUnlock" hidden>企业版登录</button>
+<button id="teamUnlock" hidden>申请企业内测</button>
 </nav>
 </header>
 <p role="status" id="settingsNote"></p>
@@ -621,7 +621,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <div><button type="button" id="groupCancel">取消</button><button type="submit" id="groupSave">保存</button></div>
 </form>
 </dialog>
-<footer id="about" hidden><span class="about-meta"><span id="edition"></span><span id="editionMode"> · 企业版</span><span class="about-dot">·</span><span>@沉默者之二</span></span><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导入项目备份</button></footer>
+<footer id="about" hidden><span class="about-meta"><span id="edition"></span><span id="editionMode"> · 企业内测版</span><span class="about-dot">·</span><span>@沉默者之二</span></span><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导入项目备份</button></footer>
 </main>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
 <header><strong id="feedbackTitle">内测意见反馈</strong><button id="feedbackClose" aria-label="关闭">×</button></header>

@@ -354,8 +354,8 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup .link-btn:hover{text-decoration:underline;background:none}
 #agentSetup small a{color:var(--blue,#0066cf);text-decoration:none}
 #agentSetup small a:hover{text-decoration:underline}
-#joinClose{margin-top:12px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px}
-#joinClose:hover{background:var(--soft);color:var(--ink)}
+#join #joinClose{margin-top:10px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:500}
+#join #joinClose:hover{background:var(--soft);color:var(--ink)}
 #teamUnlock{background:var(--tint);color:var(--blue);border-radius:12px;padding:8px 12px;font-weight:550}
 #feedbackDialog{width:min(440px,92vw);max-height:90dvh;padding:22px 24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,#fff);color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #feedbackDialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
@@ -414,12 +414,14 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <section id="join" hidden aria-labelledby="joinTitle">
 <div class="entryCard">
 <div class="art" aria-hidden="true">
-<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 -70 400 660" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
  <defs>
  <linearGradient id="eve" x2="0" y2="1"><stop stop-color="#ef8252"/><stop offset=".45" stop-color="#ffd598"/><stop offset=".7" stop-color="#fff0ce"/></linearGradient>
  <linearGradient id="sea" x2=".12" y2="1"><stop stop-color="#ec9665"/><stop offset=".34" stop-color="#b75e4d"/><stop offset="1" stop-color="#40273a"/></linearGradient>
  </defs>
+ <path fill="#ef8252" d="M0 -140h400v150H0z"/>
  <path fill="url(#eve)" d="M0 0h400v520H0z"/>
+ <path fill="#40273a" d="M0 510h400v160H0z"/>
  <circle cx="282" cy="206" r="49" fill="#fff4cf"/>
  <path fill="#fff0c3" opacity=".49" d="M0 127l67 2 39 4 73 2-179 4zm400 50l-97 9 97-2zM175 89l75-6 80 1z"/>
  <path fill="#efa36b" d="M0 233l67-11 93 36 57-6 32 5 47-18 104-12v98H0z"/>

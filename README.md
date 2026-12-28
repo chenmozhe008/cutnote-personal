@@ -1,12 +1,12 @@
-# CutNote 个人版
+# CutNote
 
 **AI 时代，改视频，就用 CutNote。**
 
 哪一秒、哪一处、怎么改？在画面上圈出要改的地方，写下修改意见。CutNote 把时间、截图和标注放在一起，让 AI 和剪辑师都能看懂你的想法。
 
-**[打开个人版](https://cutnote-studio.pages.dev/personal/)**　·　[试用《归帆》示例](https://cutnote-studio.pages.dev/personal/?demo=1)　·　[安装到桌面](https://cutnote-studio.pages.dev/personal/?install=1)　·　[访问官网](https://cutnote-studio.pages.dev/)
+**[打开 CutNote 工作台](https://cutnote-studio.pages.dev/app/)**　·　[访问官网](https://cutnote-studio.pages.dev/)　·　[下载 Agent 助手](https://cutnote-studio.pages.dev/app/CutNote-Agent.zip)　·　[意见反馈](https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh)
 
-免费开源 · 无需注册 · 原片留在本机
+免费开源核心 · 即开即用无需注册 · 原片留在本机（应用内登录可解锁团队协作）
 
 ![《归帆》5.20 秒处，两个编号框标出飞鸟和船帆，箭头分别指向要移除和改色的飞鸟](./shots/review-notes.jpg)
 

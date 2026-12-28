@@ -10,7 +10,7 @@
  }
  const file=new URL('app/CutNote-Agent.zip',location.href);
  const source=location.protocol==='file:'?'https://cutnote-studio.pages.dev/app/CutNote-Agent.zip':file.href;
- text.value='请帮我连接 CutNote Agent 助手。先检查当前客户端是否已连接 CutNote MCP，若已有旧连接或我已提供助手目录路径，先核对复用、不重复添加。若尚未安装，请从 '+source+' 下载并在获准的本机固定非同步目录解压（不要全盘搜索历史目录），检查 Node.js 20 或更高版本以及包内 README.txt。先向我说明 MCP 配置文件位置，经我确认后再运行「node connect.mjs」写入配置，并验证 cutnote_auto_handoff、cutnote_transfer 等工具可用。不要上传本机影片或敏感文件。以后我说「我要审片」时打开当前项目成片，说「我审完了」时读取本版意见和标注，先整理修改清单。本机项目或网页专用的 CutNote-Agent- 文件夹用 cutnote_auto_handoff 等待，只有 ready 才按授权处理，waiting 仅在当前任务内续等，disabled 就停止。网页单轮交接文件用 cutnote_transfer 读取，交回读取回执和修改结果。助手本机工程用 cutnote_review_plan 核对后 ack，再用 cutnote_submit_revision 提交改稿。不得代替审片人验收。';
+ text.value='请帮我连接 CutNote Agent 助手。先检查当前客户端是否已连接 CutNote MCP，若已有旧连接或我已提供助手目录路径，先核对复用、不重复添加。若尚未安装，请从 '+source+' 下载并在获准的本机固定非同步目录解压（不要全盘搜索历史目录），检查 Node.js 20 或更高版本以及包内 README.txt。先向我说明 MCP 配置文件位置，经我确认后再运行「node connect.mjs」写入配置，并验证 cutnote_auto_handoff、cutnote_transfer 等工具可用。不要上传本机影片或敏感文件。以后我说「我要审片」时打开当前项目成片，说「我审完了」时读取本版意见和标注，先整理修改清单。本机项目或网页专用的 CutNote-Agent- 文件夹用 cutnote_auto_handoff 等待，只有 ready 才按授权处理，waiting 仅在当前任务内续等，disabled 就停止。网页单轮交接文件用 cutnote_transfer 读取，交回读取回执和修改结果。助手本机工程用 cutnote_review_plan 核对后 ack，再用 cutnote_submit_revision 提交改稿。不得代替审片人验收。配置并验证通过后，请直接发给我一段 3 步极简上手说明：① 把视频位置发给你并说「我要审片」，你会自动打开审片台；② 我在画面上圈注写完意见后回来说「我审完了」，你会自动读取标注并先整理修改清单；③ 以后每次你按意见改完视频并提交新版后，都要主动发消息通知我「第 X 版改稿已准备好，请继续审片验收」，并简述本轮修改了哪几处。';
  copy.onclick=async()=>{
    const result=document.getElementById('copyResult');
    try{await navigator.clipboard.writeText(text.value);result.textContent='已复制。粘贴到电脑上的 Agent 对话里按提示确认连接，之后说“我要审片”或“我审完了”即可。'}

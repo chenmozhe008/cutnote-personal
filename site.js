@@ -10,7 +10,26 @@
  }
  const file=new URL('app/CutNote-Agent.zip',location.href);
  const source=location.protocol==='file:'?'https://cutnote-studio.pages.dev/app/CutNote-Agent.zip':file.href;
- text.value='请帮我连接 CutNote Agent 助手。先检查当前客户端是否已连接 CutNote MCP，若已有旧连接或我已提供助手目录路径，先核对复用、不重复添加。若尚未安装，请从 '+source+' 下载并在获准的本机固定非同步目录解压（不要全盘搜索历史目录），检查 Node.js 20 或更高版本以及包内 README.txt。先向我说明 MCP 配置文件位置，经我确认后再运行「node connect.mjs」写入配置，并验证 cutnote_auto_handoff、cutnote_transfer 等工具可用。不要上传本机影片或敏感文件。以后我说「我要审片」时打开当前项目成片，说「我审完了」时读取本版意见和标注，先整理修改清单。本机项目或网页专用的 CutNote-Agent- 文件夹用 cutnote_auto_handoff 等待，只有 ready 才按授权处理，waiting 仅在当前任务内续等，disabled 就停止。网页单轮交接文件用 cutnote_transfer 读取，交回读取回执和修改结果。助手本机工程用 cutnote_review_plan 核对后 ack，再用 cutnote_submit_revision 提交改稿。不得代替审片人验收。配置并验证通过后，请直接发给我一段 3 步极简上手说明：① 把视频位置发给你并说「我要审片」，你会自动打开审片台；② 我在画面上圈注写完意见后回来说「我审完了」，你会自动读取标注并先整理修改清单；③ 以后每次你按意见改完视频并提交新版后，都要主动发消息通知我「第 X 版改稿已准备好，请继续审片验收」，并简述本轮修改了哪几处。';
+ text.value=[
+   '请帮我连接 CutNote Agent 助手，以后用来配合我审视频、改视频。',
+   '',
+   '【一、安装与连接】',
+   '1. 先检查当前客户端是否已连接 CutNote MCP；若已有旧连接或我已提供助手目录路径，优先核对复用，不重复添加。',
+   '2. 若尚未安装，请从 '+source+' 下载并在获准的本机固定非同步目录解压（不要全盘搜索历史目录），检查 Node.js 20+ 与包内 README.txt。',
+   '3. 先向我说明 MCP 配置文件位置，经我确认后再运行「node connect.mjs」写入配置，并验证 cutnote_auto_handoff、cutnote_transfer 等工具可用。不要上传本机影片或敏感文件。',
+   '',
+   '【二、日常 AI 做片与审片协作】',
+   '1. 做完视频后询问审片：以后你帮我用 AI 生成、剪辑或导出新视频后，不要擅自弹窗，先发消息告知我视频已做好，并顺手问一句「需要用 CutNote 打开审片吗？」；等我确认或我说「我要审片」时再打开审片台。',
+   '2. 读取意见与改稿：我在画面上标完意见并说「我审完了」时，读取本版全部意见和画面标注，先整理清晰的修改清单；改完新版本并提交后，主动发消息通知我「第 X 版改稿已准备好，是否继续审片验收？」，并简述本轮改了哪几处。不得代替审片人验收。',
+   '',
+   '【三、工具调用规范】',
+   '- 本机项目或网页专用的 CutNote-Agent- 文件夹：用 cutnote_auto_handoff 等待，仅在 ready 时按授权处理，waiting 仅在当前任务内续等，disabled 立即停止。',
+   '- 网页单轮交接文件：用 cutnote_transfer 读取，并交回读取回执和修改结果。',
+   '- 助手本机工程：用 cutnote_review_plan 核对后 ack，再用 cutnote_submit_revision 提交改稿。',
+   '',
+   '【四、配置完成后的回复】',
+   '配置并验证通过后，请用 3 句话简洁告诉我接下来怎么用：① 你做完视频后会告知我并询问是否打开 CutNote 审片，或我直接说「我要审片」；② 我在画面上圈注写完意见后说「我审完了」，你先出修改清单再改稿；③ 每次改完提交新版后你会发消息提醒我继续验收。'
+ ].join('\n');
  copy.onclick=async()=>{
    const result=document.getElementById('copyResult');
    try{await navigator.clipboard.writeText(text.value);result.textContent='已复制。粘贴到电脑上的 Agent 对话里按提示确认连接，之后说“我要审片”或“我审完了”即可。'}

@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="site.css?v=20"><script src="site.js?v=10" defer></script></head>
 <body>
 <header><div class="wrap bar"><a href="#top" class="brand"><img src="logo.svg?v=3" alt="">CutNote</a>
-<nav aria-label="官网导航"><a href="#top">软件介绍</a><a href="#guide">个人版</a><a href="#team">企业版</a><a href="#versions">安装</a></nav>
-<a class="cta" href="personal/">打开个人版</a></div></header>
+<nav aria-label="官网导航"><a href="#top">软件介绍</a><a href="#guide">本地审片</a><a href="#team">团队协作</a><a href="#versions">开始使用</a></nav>
+<a class="cta" href="app/">打开 CutNote</a></div></header>
 <main id="top">
 <section class="wrap first">
 <h1>AI 时代，改视频，<br>就用 CutNote。</h1>
@@ -36,11 +36,11 @@
 </section>
 <section id="guide" aria-labelledby="personalTitle">
 <div class="wrap block" id="flow">
-<span class="eyebrow">个人版 · 免费开源</span>
+<span class="eyebrow">免费本地审片 · 开源核心</span>
 <h2 id="personalTitle">跟 AI 说半天，<br>不如直接圈一下。</h2>
 <div class="setup">
-<p class="intro">自己审片，直接打开个人版。想让 AI 接着改，把指令和视频位置发给电脑上的 Agent（Codex、Antigravity、WorkBuddy 等）。</p>
-<div class="actionline"><button class="cta" id="copySetup">复制 Agent 指令</button><a href="personal/">打开个人版</a></div>
+<p class="intro">日常审片，直接打开 CutNote 免费使用，无需注册。想让 AI 接着改，把指令发给电脑上的 Agent（Codex、Antigravity、WorkBuddy 等）。</p>
+<div class="actionline"><button class="cta" id="copySetup">复制 Agent 指令</button><a href="app/">打开 CutNote</a></div>
 <textarea id="setupText" hidden readonly aria-label="复制给本机 Agent 的指令"></textarea><p id="copyResult" role="status"></p>
 <p class="handoffNote">指令里已包含助手包地址，无需手动下载。请在 Agent 打开的窗口里标注，网页片库里的意见不会自动同步给它。</p>
 </div>
@@ -136,22 +136,20 @@
 </section>
 </section>
 <section id="versions" class="wash" aria-labelledby="installTitle"><div class="wrap block">
-<span class="eyebrow">安装</span><h2 id="installTitle">选择你用的版本</h2>
-<p class="intro">两个版本都能在浏览器里使用。常用哪个，就把它添加到桌面。</p>
+<span class="eyebrow">开始使用</span><h2 id="installTitle">一个 CutNote，即开即用</h2>
+<p class="intro">打开即可免费本地审片，无需登录。需要客户在线审片与团队同步时，在应用内直接登录解锁，原有本地项目无缝保留。</p>
 <div class="editionGrid">
-<article><h3>个人版</h3>
-<p>打开本机视频就能审片，无需注册。</p>
-<div class="installActions"><a class="cta" href="personal/">打开个人版</a><a class="installLink" href="personal/?install=1">添加到桌面</a></div>
+<article><h3>免费本地版</h3>
+<p>打开本机视频就能审片、标注、对比、导出剪辑标记与连接 Agent，零注册、不上传视频。</p>
+<div class="installActions"><a class="cta" href="app/">打开 CutNote</a><a href="app/CutNote-Agent.zip" download>下载 Agent 助手</a></div>
 </article>
-<article><h3>企业版</h3>
-<p id="teamInstall">进入团队片库后，选择「创建桌面快捷方式」。</p>
-<div class="installActions"><a class="cta" href="https://cutnote-enterprise.pages.dev/">进入企业版</a><a href="https://cutnote-enterprise.pages.dev/#apply">申请企业内测</a></div>
+<article><h3>团队协作解锁</h3>
+<p id="teamInstall">同一应用内登录团队账号，原地解锁客户在线审片链接、共享片库与成员管理。</p>
+<div class="installActions"><a class="cta" href="app/#apply">申请企业内测</a><a href="app/">登录团队账号</a></div>
 </article>
 </div></div></section>
 <section class="wrap" id="contact"><div><h2>联系我们</h2>
-<p>商务合作与产品定制，欢迎来信。</p>
-<span id="email" hidden></span>
+<p>商务合作、团队定制与私有部署，欢迎填写联系表单（免登录）。</p>
 </div>
-<div class="contact-actions"><a class="cta" href="mailto:327529709@qq.com?subject=CutNote%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C">发送邮件</a>
-<button class="link" id="copyMail" aria-live="polite">复制邮箱</button></div></section>
-<div class="wrap feedback"><b>问题反馈</b><span>请在 GitHub Issues 反馈，留言公开可见。</span><a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%B8%AA%E4%BA%BA%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88&amp;body=%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%0A%0A%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A%E9%A2%84%E6%9C%9F%E4%B8%8E%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%0A%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E5%B8%A6%E7%A7%81%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%B5%84%E6%96%99%E3%80%82">提交反馈</a></div></main><footer class="wrap row"><a href="https://github.com/chenmozhe008/cutnote-personal">GitHub · cutnote-personal</a><a href="#top">返回顶部</a></footer></body></html>
+<div class="contact-actions"><a class="cta" href="https://chenmozhe.feishu.cn/share/base/shrcnhuZeUmkZw0HyYLRWImLw9c" target="_blank" rel="noopener noreferrer">填写合作表单</a></div></section>
+<div class="wrap feedback"><b>意见反馈</b><span>内测打磨中，欢迎随时提出报错或优化建议，让 CutNote 更好用。</span><a href="https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh" target="_blank" rel="noopener noreferrer">在线反馈表（免登录）</a><a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=CutNote%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88&amp;body=%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%0A%0A%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A%E9%A2%84%E6%9C%9F%E4%B8%8E%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%0A%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E5%B8%A6%E7%A7%81%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%B5%84%E6%96%99%E3%80%82" target="_blank" rel="noopener noreferrer">GitHub Issues</a></div></main><footer class="wrap row"><a href="https://github.com/chenmozhe008/cutnote-personal">GitHub · cutnote-personal</a><a href="#top">返回顶部</a></footer></body></html>

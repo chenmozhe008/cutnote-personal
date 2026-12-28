@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon192.png">
+<title>CutNote · 视频审片与修改协作</title>
+<style id="launchStyle">
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--paper:#f5f5f7;--panel:#fff;--ink:#1d1d1f;--muted:#65666c;--rule:#10183015;--blue:#0066cf;--tint:#eaf3ff;--soft:#80808910;--wash:#e5f0ff;--shade:0 1px 3px #142c5307,0 12px 42px #142c5306}
+:root[data-theme=dark]{color-scheme:dark;--paper:#161617;--panel:#232325;--ink:#fafafa;--muted:#b0b0b7;--rule:#ffffff1a;--blue:#68b1ff;--tint:#213a55;--soft:#ffffff0d;--wash:#203757}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:900px;padding:clamp(24px,6vh,74px) 32px 36px;margin:auto}
+header,.mark,nav,nav button,#open,.row,.recent,.round,.heading,footer{display:flex;align-items:center}
+header,.heading,footer{justify-content:space-between}
+.mark{font-weight:660;font-size:24px;letter-spacing:-.9px;gap:10px;margin:0}
+.mark img{border-radius:10px}
+#edition{color:var(--muted);font-size:13px;font-weight:450;letter-spacing:0;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+svg{display:block;flex:none}
+nav{gap:10px}
+nav button{gap:7px;font-size:14px;font-weight:500;padding:10px;border-radius:12px;min-height:44px}
+nav svg{color:var(--muted)}
+nav button[data-update],nav button[data-update] svg{color:var(--blue)}
+.round:hover,.recent:hover,.row:hover,nav button:hover{background-color:var(--soft)}
+#settingsNote{text-align:right;font-size:14px;color:var(--muted);margin:6px 8px -8px}
+#settingsNote:empty,#hint:empty,#msg:empty,#recent:empty{display:none}
+#panel,#recent{background:var(--panel);border-radius:26px;box-shadow:var(--shade)}
+#panel{margin:30px 0 36px}
+#drop{position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:300px;padding:42px 48px;isolation:isolate;border-radius:26px 26px 0 0;background:radial-gradient(ellipse 58% 115% at 85% 55%,var(--wash),transparent)}
+#drop.over{outline:2px solid var(--blue);background:var(--tint)}
+#panel:has(#tools[hidden]) #drop{border-radius:26px}
+#intro h2{font-size:36px;font-weight:650;line-height:1.2;letter-spacing:-1px;margin:0 0 12px}
+#intro p{color:var(--muted);font-size:16px;margin:0 0 30px}
+#hero{position:absolute;right:4%;width:43%;z-index:-1;pointer-events:none;filter:drop-shadow(0 12px 13px #113f831b)}
+#actions{display:flex;align-items:center;gap:16px}
+#open{background:#076ee6;color:white;font-size:17px;font-weight:550;justify-content:center;border-radius:24px;padding:11px 23px;gap:9px;line-height:26px}
+#open:hover{background:#0060cc}
+#msg,#hint{color:var(--muted);font-size:14px;margin:0;overflow-wrap:anywhere}
+#msg{max-width:50%;margin-top:14px}
+#tools{border-top:1px solid var(--rule);display:flex;padding:14px}
+.row{flex:1;gap:14px;padding:12px 20px;text-align:left;border-radius:15px}
+.row .tile,.film{background:var(--tint);color:var(--blue);width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px}
+.row .label{flex:1;font-weight:550}
+.row small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+.row::after{content:'';width:7px;height:7px;transform:rotate(45deg);border:solid var(--muted);border-width:1.5px 1.5px 0 0;margin-right:4px}
+#recent{border-radius:20px;overflow:hidden}
+h2{font-size:21px;margin:0 0 14px 4px;letter-spacing:-.3px}
+.recent{width:100%;text-align:left;padding:16px 22px;gap:14px}
+.recent+.recent{border-top:1px solid var(--rule)}
+.recent[aria-busy=true]{background:var(--tint);color:var(--blue)}
+.recent[aria-busy=true]::after{content:'正在打开…';font-size:13px;color:var(--muted)}
+.recent-copy{display:grid;min-width:0;gap:3px;flex:1}
+.recent strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.recent-copy small{font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums}
+.recent-copy .pending-sync::before{content:'';display:inline-block;width:6px;height:6px;background:#e29116;border-radius:50%;vertical-align:2px;margin-right:6px}
+.recent small{color:var(--muted)}
+footer{gap:10px;margin:24px 4px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+
+dialog{border:0;box-shadow:0 18px 72px #0002;background:var(--panel);color:var(--ink);padding:24px;border-radius:23px;width:min(420px,92vw);max-height:90dvh}
+dialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
+.heading h2{margin:0}
+.round{justify-content:center;border-radius:50%;background:var(--soft);width:36px;height:36px}
+#guide{width:min(466px,92vw);padding:0 24px 22px;overscroll-behavior:contain}
+#guide .heading{position:sticky;top:0;padding:20px 0 12px;background:var(--panel);z-index:1}
+#guide p{font-size:14px;line-height:1.65;margin:4px 0 0;color:var(--muted)}
+#guide h3{font-size:16px;margin:14px 0 4px}
+#quickStart h3:first-child{margin-top:4px}
+#guide .legal{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
+#licenses{color:var(--blue);text-decoration:none}
+#licenses:hover{text-decoration:underline}
+#guide #installSteps{background:var(--soft);border-radius:12px;padding:14px;margin-top:16px;color:var(--ink)}
+#confirmInstall{width:100%;justify-content:center;background:#076ee6;border-radius:12px;color:white;margin-top:16px;padding:12px;font-size:15px}
+@media(max-width:740px){#guide{padding-inline:18px}.row .label{min-width:0}.row small{line-height:1.5;text-wrap:balance}}
+@media(pointer:coarse),(max-width:740px){#hint{display:none}}
+@media(max-width:740px){main{padding:24px 20px}#drop{padding:32px;min-height:248px}.row{padding:12px;gap:10px}#tools{padding:10px}.row small{font-size:12px}#intro h2{font-size:31px}#intro p{font-size:14px}}
+@media(max-width:600px){
+main{padding:16px 16px 30px}.mark{font-size:20px;gap:7px}.mark img{width:31px;height:31px;border-radius:9px}
+nav{gap:2px}nav button{font-size:13px;padding:8px;gap:5px}#refresh svg{display:none}
+#panel{margin:18px 0 26px}#drop{align-items:center;padding:18px 16px 27px;text-align:center;background:radial-gradient(ellipse 90% 75% at 50% 26%,var(--wash),transparent)}
+#hero{position:relative;right:auto;width:min(62%,222px);margin-bottom:6px}
+#intro h2{font-size:26px;margin-bottom:6px}#intro p{margin-bottom:18px}
+#open{font-size:16px;padding:10px 23px}#msg{max-width:100%}
+#tools{flex-direction:column;padding:6px 10px}.row{padding:12px 10px;gap:12px;font-size:15px}.row .tile,.film{width:38px;height:38px;border-radius:11px}
+.recent{padding:14px;gap:10px}.recent strong{font-size:15px}h2{font-size:19px;margin-bottom:10px}
+footer{font-size:12px}#settingsNote{margin-right:4px}
+}
+@media(max-width:400px){#tips svg{display:none}.mark{font-size:18px}nav button{padding:6px}}
+@media(max-width:350px){nav button{font-size:12px;padding:4px}.mark img{width:26px;height:26px}}
+.mark{white-space:nowrap}
+@media(max-width:450px){.mark{font-size:17px;gap:5px;letter-spacing:-.6px}.mark img{width:26px;height:26px}nav button{padding-inline:4px}#tips svg{display:none}}
+@media(max-width:355px){.mark{font-size:15px}.mark img{width:22px;height:22px}main{padding-inline:10px}}
+body:has(#recentPanel:not([hidden])) #drop{min-height:192px;padding-block:30px}
+body:has(#recentPanel:not([hidden])) #hero{max-height:82%}
+body:has(#recentPanel:not([hidden])) #intro h2{font-size:28px}
+body:has(#recentPanel:not([hidden])) #intro p{margin-bottom:18px}
+body:has(#recentPanel:not([hidden])) #panel{margin-bottom:24px}
+.library-tools{display:flex;gap:12px;align-items:center}
+.library-heading{display:flex;align-items:center;flex:1;gap:12px;white-space:nowrap}
+.library-heading h2{margin:0}
+#progressExport{font-size:14px;color:var(--blue);min-height:44px}
+#progressDialog{width:min(540px,94vw);padding:20px}
+#progressDialog[open]{display:flex;flex-direction:column;gap:14px}
+#progressDialog h2,#progressDialog p{margin:0}
+#progressDialog :is(p,small){font-size:14px;color:var(--muted);line-height:1.6}
+#progressRows{overflow:auto;border-block:1px solid var(--rule)}
+#progressRows label{display:flex;align-items:center;gap:12px;padding:13px 8px;cursor:pointer;overflow-wrap:anywhere}
+#progressRows label:has(:checked){background:var(--tint)}
+#progressRows label+label{border-top:1px solid var(--rule)}
+#progressRows input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
+#progressRows small{display:block;margin-top:3px}
+#progressDialog .actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+#progressDialog button{padding:0 14px;min-height:44px;font-size:15px;border-radius:12px}
+#progressSave{background:#076ee6;color:white}
+#progressSave:disabled{opacity:.45;cursor:default}
+.library-tools input,.library-tools select,#groupEditor :is(input,select){min-width:0;font:inherit;font-size:14px;color:inherit;border:1px solid var(--rule);border-radius:11px;background-color:var(--panel);padding:0 12px;min-height:40px}
+#librarySearch{width:200px}
+.library-tools :is(input,select):focus,#groupEditor :is(input,select):focus{outline:3px solid var(--wash);border-color:var(--blue)}
+.libraryScopeWrap{position:relative;display:inline-grid;min-width:0;max-width:180px}
+.libraryScopeWrap::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#libraryScope{appearance:none;-webkit-appearance:none;max-width:100%;width:100%;padding-inline:14px 40px;text-overflow:ellipsis}
+@media(max-width:600px){.libraryScopeWrap{width:100%;justify-self:end}.libraryScopeWrap::after{right:13px}#libraryScope{padding-inline:10px 32px}}
+#progressFilters{display:flex;align-items:center;gap:6px;margin:12px 0}
+#progressFilters button,.group-edit{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);font-weight:500;border-radius:10px}
+#progressFilters button{padding:7px 13px;min-height:36px}
+#progressFilters span{font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+#progressFilters button:hover,.group-edit:hover,#groupCancel:hover{background:var(--soft)}
+#progressFilters button[aria-pressed=true]{color:var(--blue);background:var(--tint)}
+.film-row{display:flex;align-items:center}
+.film-row+.film-row{border-top:1px solid var(--rule)}
+.film-row .recent{flex:1;min-width:0}
+.group-edit{max-width:31%;padding:10px 12px;margin-right:12px;min-height:44px;color:var(--blue)}
+.group-edit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#groupEditor h2{margin:0 0 14px}
+#groupProject{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-weight:550}
+#groupEditor p,#noProjects{color:var(--muted);font-size:14px}
+#groupEditor p{margin:6px 0 10px}
+#groupEditor p:empty{display:none}
+#groupEditor :is(select,input){width:100%;margin:6px 0;min-height:44px;background:var(--paper);font-size:16px}
+#groupForm div{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+#groupForm button{padding:10px 20px;border-radius:12px;font-size:15px;min-height:44px}
+#groupSave{color:white;background:#076ee6}
+#noProjects{text-align:center;background:var(--panel);padding:20px;border-radius:16px}
+#resetLibrary{color:var(--blue);padding:10px}
+@media (max-width:600px){
+ body:has(#recentPanel:not([hidden])) #hero{display:none}
+ body:has(#recentPanel:not([hidden])) #drop{min-height:0;padding:19px 12px}
+ body:has(#recentPanel:not([hidden])) #intro h2{display:none}
+ body:has(#recentPanel:not([hidden])) #intro p{margin-bottom:12px}
+ .library-tools{display:grid;grid-template-columns:1fr minmax(100px,42%);gap:8px}
+ #libraryScope{width:100%;justify-self:end}
+ #librarySearch{grid-row:2;grid-column:1/-1;width:100%;font-size:16px}
+ #progressFilters{margin:9px 0;gap:1px;justify-content:space-between;flex-wrap:wrap}
+ #progressFilters button{font-size:13px;gap:4px;padding-inline:9px;min-height:44px}
+ #progressFilters span{font-size:12px}
+ .group-edit{margin-right:5px;font-size:13px;gap:5px;padding-inline:8px}
+ .film-row .recent{padding-right:3px}
+ .film-row .film{display:none}
+ .library-tools select,.library-tools input{min-height:44px}
+}
+@media (max-width:370px){#progressFilters button{padding-inline:4px}}
+#snapshotShelf{width:min(580px,94vw);text-align:left}
+#sharedLibrary,#snapshotShelf button{color:var(--blue);min-height:42px}
+#snapshotShelf .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#snapshotShelf h2{margin:0 auto 0 0;font-size:20px}
+#snapshotShelf p,#snapshotShelf small{font-size:14px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+#snapshotShelf article{border-top:1px solid var(--rule);padding:12px 0;display:flex;align-items:center;gap:10px}
+#snapshotShelf article div{flex:1;min-width:0;overflow-wrap:anywhere}
+#snapshotShelf small{display:block}
+#snapshotShelf button:disabled{opacity:.5}
+#snapshotShelf input[type=search]{background:var(--soft);padding:10px 12px;font:inherit;border:0;border-radius:10px;width:100%;color:inherit}
+#workspaceOpen{color:var(--blue);min-height:40px}
+#workspace{width:min(750px,94vw);padding:clamp(14px,3vw,26px);text-align:left}
+#workspace :is(p,small){display:block;color:var(--muted);font-size:14px;line-height:1.55;margin:5px 0}
+#workspace h2{font-size:21px;margin:0}
+#workspace h3{margin:12px 0 6px;font-size:17px;overflow-wrap:anywhere}
+#workspace button,#workspace input,#workspace select{font:inherit;color:inherit;background:var(--paper);padding:9px 12px;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--rule)}
+#workspace button{font-size:14px}
+#workspace button.primary{background:#086be3;color:#fff}
+#workspace button:disabled{opacity:.55}
+#workspace .wsbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#workspace .wsbar h2{margin-right:auto}
+#workspace .wsrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 0;border:none;border-radius:0;border-top:1px solid var(--rule);background:transparent}
+#workspace .wsrow span{min-width:0;overflow-wrap:anywhere;flex:1}
+#workspace .wsrow strong{font-size:16px}
+#workspace .wsrow b{color:var(--blue);font-weight:500}
+#workspace .wsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));gap:12px}
+#workspace label{display:grid;gap:4px;min-width:0;font-size:14px}
+#workspace details{padding:12px 0;border-bottom:1px solid var(--rule)}
+#workspace summary{cursor:pointer;color:var(--blue)}
+#workspace [role=status]:not(:empty),#workspace .overview{padding:12px;background:var(--tint);color:var(--blue);border-radius:12px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:520px){header:has(#workspaceOpen){flex-wrap:wrap;gap:4px}#utilities:has(#workspaceOpen){flex-wrap:wrap}}
+/* LIBRARY */
+:root:not([data-theme=dark]) {
+  --paper:#faf9f6;--ink:#20201f;--muted:#62615e;--rule:#e6e3dd;
+  --blue:#a9430a;--tint:#fff0e1;--wash:#ffead0;--soft:#7668570e;
+}
+:root[data-theme=dark] {--blue:#ffb771;--tint:#462d1b;--wash:#412b21}
+#open,#confirmInstall,#progressSave,#groupSave,#workspace button.primary {
+  background:#ff9138;color:#25180e;font-weight:600
+}
+#open:hover,#confirmInstall:hover,#progressSave:hover,#groupSave:hover,#workspace button.primary:hover {background:#ffa451}
+#hero {filter:drop-shadow(0 12px 14px #6c351417)}
+#hero #sky stop:first-child {stop-color:#ffa352}
+#hero #sky stop:nth-child(2) {stop-color:#ffdb9f}
+#hero #ridge stop:first-child {stop-color:#ee946b}
+#hero #ridge stop:last-child {stop-color:#a95442}
+#hero #near stop:first-child {stop-color:#793d39}
+#hero #near stop:last-child {stop-color:#362637}
+#hero>rect:first-of-type {fill:#ffc674}
+#hero>rect:nth-of-type(2) {fill:#f79351}
+#hero path[fill="#87bdf6"] {fill:#ffb779}
+#hero path[fill="#205baf"] {fill:#a75b48}
+#hero circle[fill="#072e69"] {fill:#381f26}
+#recent .film {background:var(--soft);color:var(--muted)}
+@media(max-width:520px){
+  header{flex-wrap:wrap;gap:6px}
+  #utilities{flex-wrap:wrap;gap:4px}
+  #utilities button{min-height:40px;padding-inline:7px}
+}
+
+
+.shelfBar,.shelfSelect{display:flex;align-items:center;gap:10px}
+.shelfBar{flex-wrap:wrap;justify-content:flex-end;margin:10px 0;font-size:14px}
+.shelfBar strong{margin-right:auto}
+.shelfBar button{font:inherit;padding:8px 10px;min-height:38px;border:0;border-radius:10px;color:var(--ink);background:var(--soft,#efede8);cursor:pointer}
+.shelfBar button:hover{background:var(--tint,#fff0df)}
+.shelfBar button:disabled{opacity:.5;cursor:default}
+.shelfBar button.shelfDanger{color:#b3261e;background:#fff0ed}
+.shelfSelect{cursor:pointer;border-top:1px solid var(--rule,#edeae6)}
+.shelfSelect>input{width:20px;height:20px;flex:none;accent-color:#b4490c;margin:0 0 0 6px}
+.shelfSelect>:last-child{flex:1;min-width:0;pointer-events:none}
+.shelfSelect button:disabled{opacity:1}
+.shelfStatus:not(:empty){font-size:14px;padding:8px 0}
+@media(max-width:600px){.shelfBar{gap:6px}.shelfBar button{min-height:44px;padding:8px}}
+
+
+/* First visit only. Keep the review desk independent of this layout. */
+#join{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:32px 24px}
+#join .entryCard{width:min(900px,100%);display:grid;grid-template-columns:44fr 56fr;overflow:hidden;border-radius:28px;background:var(--panel);box-shadow:0 18px 65px #4a240b0d,0 0 0 1px var(--rule)}
+#join .art{position:relative;overflow:hidden;min-height:100%;background:#713e39}
+#join .art svg{position:absolute;height:100%;width:100%;inset:0}
+#join .entryForm{padding:clamp(32px,4.2vw,60px);min-width:0}
+#join .brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.45px;font-weight:650}
+#join h1{font-weight:650;line-height:1.23;letter-spacing:-1px;font-size:32px;margin:36px 0 12px}
+#join p{font-size:14px;color:var(--muted);line-height:1.7;margin:0;text-wrap:pretty}
+#join .paste{display:flex;align-items:center;gap:10px;min-height:50px;border:1px solid var(--rule);border-radius:12px;padding:0 14px;margin:24px 0 12px;color:var(--muted);background:var(--paper)}
+#join .paste:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+#join input{box-sizing:border-box;min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:10px 0}
+#join input::placeholder{color:var(--muted);font-size:15px}
+#join button{width:100%;padding:13px 16px;color:#2b1908;background:#ff963e;font-size:16px;font-weight:600;line-height:1.45;border-radius:12px}
+#join button:hover{background:#ffa64d}
+#join #routeChoice{margin:12px 0 0}
+#join #routeChoice a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:11px 12px;border-radius:12px;border:1px solid var(--blue);background:var(--panel);color:var(--blue);font-size:16px;font-weight:600;line-height:1.45;text-decoration:none;touch-action:manipulation}
+#join #routeChoice a:hover,#join #routeChoice a:active{background:var(--tint)}
+#join #login button{margin:0;min-height:50px}
+#join #login #verifyCode{margin-bottom:10px}
+#join #login input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#join #login input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;vertical-align:-3px;margin:0 5px 0 0}
+#join #login p{margin-bottom:14px}
+#join #login.needsApproval #sendCode{background:var(--soft);color:var(--ink)}
+#join #login.needsApproval ~ #routeChoice a{background:#ff963e;color:#2b1908;border-color:transparent}
+#join #login.needsApproval ~ #routeChoice a:hover{background:#ffa64d}
+#join .aside{border-top:1px solid var(--rule);margin:26px 0 0;padding-top:20px;font-size:13px}
+#join .aside strong{color:var(--ink);font-weight:600}
+#join #inviteError:not(:empty){color:var(--blue);margin:12px 0 0;line-height:1.55}
+#join #login.needsApproval ~ #inviteError{font-weight:550}
+@media(max-width:760px){
+ #join{padding:20px 16px}
+ #join .entryCard{max-width:460px;grid-template-columns:minmax(0,1fr);border-radius:22px}
+ #join .art{height:clamp(128px,23svh,195px);min-height:0}
+ #join .entryForm{padding:26px 24px}
+ #join .entryBirds{display:none}
+ #join .entryBoat{transform:translate(70px,99px) scale(.66)}
+ #join .brand{font-size:17px}
+ #join .brand img{width:29px;height:29px}
+ #join h1{margin:20px 0 8px;font-size:27px}
+ #join .paste{margin:18px 0 12px}
+ #join .aside{margin-top:20px;padding-top:16px}
+}
+@media(max-height:500px){#join .art{display:none}#join .entryCard{grid-template-columns:1fr;max-width:500px}}
+#join [hidden],#membersOpen[hidden]{display:none!important}
+#join #application label{display:block;font-size:14px;font-weight:550;margin:15px 0}
+#join #application input{display:block;width:100%;background:var(--paper);border:1px solid var(--rule);padding:10px 12px;border-radius:10px;font-weight:400;margin-top:6px}
+#join #application input:focus{outline:2px solid #da711f}
+#join #application button,#join #checkMembership{margin:18px 0 5px}
+#join:has(#application:not([hidden])) .aside{display:none}
+#join:has(#application:not([hidden])) .entryForm{padding:clamp(20px,3vw,36px)}
+#join:has(#application:not([hidden])) h1{margin-top:20px}
+#join #application label{margin-block:12px}
+#join #application input{min-height:44px;margin-top:4px}
+@media(max-width:740px){
+ #join:has(#application:not([hidden])){padding:12px}
+ #join:has(#application:not([hidden])) .art{display:none}
+ #join:has(#application:not([hidden])) .entryCard{grid-template-columns:1fr;max-width:460px}
+ #join:has(#application:not([hidden])) h1{margin:14px 0 6px}
+ #join #application label{margin-block:10px}
+ #join #application button{margin:12px 0 0}
+}
+#membersPanel{width:min(630px,94vw);max-height:85svh;overflow:auto;padding:24px;border:1px solid var(--rule);border-radius:22px;color:var(--ink);background:var(--panel);overflow-wrap:anywhere}
+#membersPanel .heading{display:flex;align-items:center;gap:10px}
+#membersPanel h2{margin:0 auto 0 0;font-size:22px}
+#membersPanel h3{margin:24px 0 8px;font-size:16px}
+#membersPanel article{border-top:1px solid var(--rule);padding:15px 0}
+#membersPanel p,#membersPanel small{overflow-wrap:anywhere;font-size:14px;color:var(--muted);line-height:1.55}
+#membersPanel button{background:var(--paper);padding:9px 12px;border-radius:9px;color:var(--blue);margin-right:6px}
+#membersPanel article button:first-of-type{background:#fff0df;color:#993904}
+#membersPanel::backdrop{background:#201b1740}
+</style>
+<style>
+body[data-opening-review]{background:var(--bg-island,#f5f5f7)}
+body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
+#relink{width:min(400px,92vw);max-height:90dvh;padding:24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,var(--bg-island,#fff));color:var(--ink);text-align:left;box-shadow:0 16px 70px #0002}
+#relink::backdrop{background:#11182750;backdrop-filter:blur(5px)}
+#relink h2{margin:0;font-size:20px;letter-spacing:0}
+#relink p{margin:8px 0 0;opacity:.8;font:14px/1.6 system-ui}
+#relink p:empty{display:none}
+#relink div{display:flex;gap:12px;align-items:center;background:#80808810;border:1px dashed #80808855;border-radius:12px;padding:14px;margin-top:16px;font:14px/1.5 system-ui;overflow-wrap:anywhere}
+#relink strong{font-weight:500;min-width:0}
+#relink.over div{background:#007aff14;border-color:#007aff}
+#relink svg{flex:none;color:#2485eb}
+#relink section{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+#relink button{font:500 15px/1.4 system-ui;min-height:42px;cursor:pointer;border:0;padding:9px 16px;border-radius:12px;background:#80808818;color:inherit}
+#relink [data-open]{background:#076be2;color:white}
+#relink [data-open]:hover{background:#005bbb}
+#relink [data-open]:disabled{opacity:.65}
+#agentSetup{width:min(464px,92vw);max-height:90dvh;padding:22px 24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,var(--bg-island,#fff));color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
+#agentSetup::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
+#agentSetup header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:21px;background:none;height:auto;padding:0}
+#agentSetup p{margin:8px 0 0;color:inherit;font-size:14px;line-height:1.6;opacity:.8}
+#agentSetup button{display:grid;place-items:center;font:500 15px/1.4 system-ui;padding:11px 14px;border-radius:12px;cursor:pointer;border:0;background:#80808018;color:inherit;width:100%;margin-top:12px}
+#agentSetup button:disabled{cursor:wait;opacity:.65}
+#agentSetup #agentClose{border-radius:50%;font-size:21px;width:36px;height:36px;padding:0;margin:0}
+#agentSetup .step{margin:18px 0 0;border-top:1px solid #80808030;padding-top:16px}
+#agentSetup .step b{font-size:16px}
+#agentSetup .step p{margin-top:3px}
+#agentSetup .step .primary{background:#ff9138;color:#25180e;font-weight:600}
+#agentSetup .step .primary:hover{background:#ffa455}
+#agentSetup .agent-actions{display:flex;gap:10px;margin-top:12px}
+#agentSetup .agent-actions>*{flex:1;margin-top:0}
+#agentSetup a.secondary-btn{display:grid;place-items:center;font:500 15px/1.4 system-ui;padding:11px 14px;border-radius:12px;text-decoration:none;background:#80808018;color:inherit;text-align:center}
+#agentSetup a.secondary-btn:hover{background:#80808028}
+#agentSetup .toggle-home{margin-top:14px;background:transparent;border:1px solid #80808035;font-size:13px;padding:8px 12px;color:var(--muted)}
+#agentSetup .toggle-home:hover{background:#80808014;color:inherit}
+#joinClose{margin-top:12px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px}
+#joinClose:hover{background:var(--soft);color:var(--ink)}
+#teamUnlock{background:var(--tint);color:var(--blue);border-radius:12px;padding:8px 12px;font-weight:550}
+#feedbackDialog{width:min(440px,92vw);max-height:90dvh;padding:22px 24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,#fff);color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#feedbackDialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
+#feedbackDialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;padding:0;background:none;height:auto}
+#feedbackDialog #feedbackClose{border-radius:50%;font-size:21px;width:36px;height:36px;padding:0;margin:0;background:#80808018;color:inherit;display:grid;place-items:center}
+#feedbackDialog p{margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+#feedbackDialog .feedback-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#feedbackDialog .feedback-actions a{display:grid;place-items:center;padding:11px 14px;border-radius:12px;text-decoration:none;font:500 15px/1.4 system-ui;text-align:center}
+#feedbackDialog .feedback-actions a.primary{background:#ff9138;color:#25180e;font-weight:600}
+#feedbackDialog .feedback-actions a.primary:hover{background:#ffa455}
+#feedbackDialog .feedback-actions a.secondary{background:#80808018;color:inherit}
+#feedbackDialog .feedback-actions a.secondary:hover{background:#80808028}
+#feedbackDialog small{display:block;margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted)}
+#agentSetup small{display:block;margin:12px 0 0;opacity:.75;line-height:1.6;font-size:13px}
+#agentSetup [role=status]:empty,#agentSetup [hidden]{display:none}
+#agentSetup textarea{width:100%;font:inherit;background:transparent;color:inherit;padding:8px;margin-top:8px;box-sizing:border-box}
+@media(max-width:480px){#agentSetup{padding:18px}}
+footer#about{flex-wrap:wrap;gap:6px 18px}#about>span:last-child{white-space:nowrap}#settingsNote{line-height:1.45}
+#startup{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;padding:24px;justify-items:center}
+#startup strong{font-size:22px;letter-spacing:-.4px}
+#startup p{color:var(--muted);margin:10px 0 16px;font-size:15px}
+#startup progress{width:190px;height:5px;accent-color:var(--blue);margin:0 0 18px}
+#startup a{font-size:15px;color:var(--blue);padding:10px 16px;animation:offerRetry 0s 6s backwards}
+@keyframes offerRetry{from{visibility:hidden}to{visibility:visible}}
+#startup[data-error] a{animation:none}
+body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
+</style>
+
+<script defer src="./boot.js"></script>
+<style>
+#login label:not([hidden]){display:block;margin:14px 0}
+#login input:not([type=checkbox]){display:block;width:100%;padding:12px;margin-top:6px;border:1px solid var(--rule);background:var(--paper);color:inherit;border-radius:10px;font:inherit}
+#login button,#switchLogin,.accountPanel button{min-height:44px;border-radius:10px;padding:10px 14px;margin:4px;background:#ff963e;color:#281800;font-weight:600}
+#login:has(#verifyCode:not([hidden])) #sendCode,#switchLogin,.accountPanel button:first-child{background:var(--paper);color:inherit}
+.accountPanel{width:min(520px,94vw);max-height:85dvh;padding:22px;border:1px solid var(--rule);border-radius:18px;color:inherit;background:var(--paper);overflow-wrap:anywhere}
+.accountPanel>button:first-child{float:right}
+.accountPanel::backdrop{background:#1117}
+.accountPanel article{padding:16px 0;border-top:1px solid var(--rule)}
+.accountPanel p,#login p{font-size:14px;line-height:1.6;color:var(--muted)}
+#utilities{flex-wrap:wrap}
+@media(max-width:650px){#join:has(#login:not([hidden])) .art{display:none}#join:has(#login:not([hidden])) .entryCard{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="startup" aria-label="启动企业版">
+<strong>CutNote 企业版</strong>
+<p id="startupStatus" role="status">正在打开工作台…</p>
+<progress aria-label="加载进度" max="100"></progress>
+<a href="">重新加载</a>
+</section>
+<section id="join" hidden aria-labelledby="joinTitle">
+<div class="entryCard">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="eve" x2="0" y2="1"><stop stop-color="#ef8252"/><stop offset=".45" stop-color="#ffd598"/><stop offset=".7" stop-color="#fff0ce"/></linearGradient>
+ <linearGradient id="sea" x2=".12" y2="1"><stop stop-color="#ec9665"/><stop offset=".34" stop-color="#b75e4d"/><stop offset="1" stop-color="#40273a"/></linearGradient>
+ </defs>
+ <path fill="url(#eve)" d="M0 0h400v520H0z"/>
+ <circle cx="282" cy="206" r="49" fill="#fff4cf"/>
+ <path fill="#fff0c3" opacity=".49" d="M0 127l67 2 39 4 73 2-179 4zm400 50l-97 9 97-2zM175 89l75-6 80 1z"/>
+ <path fill="#efa36b" d="M0 233l67-11 93 36 57-6 32 5 47-18 104-12v98H0z"/>
+ <path fill="#ce7351" d="M0 210l57 35 77 3 81 27 47-6 69-22 69-17v77H0z"/>
+ <path fill="#994d46" d="M0 230l38 8 61 30 76 11 46 13 94-22 85-22v65H0z"/>
+ <path fill="url(#sea)" d="M0 292h400v228H0z"/>
+ <path stroke="#ffda91" stroke-width="2" opacity=".8" d="M266 294h37m-29 5h17m-28 6h32m-19 6h12m-29 9h29m-11 8h26m-25 8h11m-25 10h18m6 7h19m-31 9h16m-23 11h16m-8 15h15"/>
+ <path fill="#66323b" d="M0 250l46 15 23 9 47 3 44 14 42 10 5 5H0z"/>
+ <path fill="#fff1cd" d="M98 277l6-60h12l6 63z"/>
+ <path fill="#bc4631" d="M102 236h16l2 15h-20z"/>
+ <path stroke="#522e36" stroke-width="3" fill="#ffce70" d="M104 217v-14h12v14zM99 218h22m-21-16 10-7 10 7zM110 195v-7"/>
+ <path fill="#492837" d="M0 264l52 10 19-9 44 4 48 21 10 10 55 17H0z"/>
+ <path class="entryBirds" stroke="#6a3b3c" stroke-width="2.2" stroke-linecap="round" fill="none" d="M184 175q7-2 12 4 4-7 11-8m3-16q4 0 7 3 2-5 7-6"/>
+ <path stroke="#ffd59e" stroke-width="1.5" opacity=".52" d="M0 328h112m12 0h22m-80 10h29m109-7h26m108-21h42m-28 30h49M33 369h162m-89 8h44m118 24h59m-84 13h39m-46-66h15"/>
+ <g class="entryBoat"><path fill="#fff8de" d="M208 320v58h-35zm4 14v44h18z"/>
+ <path fill="#49283a" d="M169 382h68l-12 8h-46z"/></g><path fill="#49283a" d="M0 418l60-13 62 19 59 10 89 44 130 5v37H0z"/>
+ <path stroke="white" opacity=".94" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M128 178C68 165 45 222 75 270s93 10 84-47q-4-33-39-43M183 213l71-20m-21-6 21 6-14 15"/>
+ <path fill="white" opacity=".4" d="M34 476h332v3H34z"/><path fill="white" d="M34 476h137v3H34z"/><circle cx="171" cy="477" r="5" fill="white"/>
+</svg>
+</div>
+<div class="entryForm">
+<div class="brand"><img width="34" height="34" src="./icon192.png" alt="">CutNote 企业版</div>
+<h1 id="joinTitle">进入审片工作台</h1>
+<p id="entryHelp">已通过审核？请用提交申请时的浏览器打开。收到团队邀请可在下方粘贴链接。</p>
+<div id="pasteInvite">
+<label class="paste">
+<svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+<input id="inviteUrl" type="text" placeholder="粘贴团队邀请链接" aria-label="团队邀请链接" aria-describedby="inviteError" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+</label>
+<button id="enterLibrary" type="button">继续</button>
+<p><a href="/#apply" id="goApply">没有邀请？申请企业内测</a></p>
+</div>
+<form hidden id="login" method="post">
+<label>邮箱<input id="loginEmail" type="email" maxlength="120" required autocomplete="email" placeholder="请输入申请时的邮箱"></label>
+<label id="codeRow" hidden>验证码<input id="loginCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 位数字"></label>
+<label><input type="checkbox" id="remember" checked> 在此设备保持登录，最长 30 天</label>
+<p>连续 7 天未使用需重新验证。公用电脑请取消勾选，用完后退出登录。</p>
+<button id="verifyCode" type="submit" hidden>验证并继续</button>
+<button id="sendCode" type="button" aria-describedby="inviteError">获取验证码</button>
+</form>
+<form hidden id="application" autocomplete="off" method="post">
+<label>姓名<input required name="name" maxlength="24" placeholder="供管理员核对身份"></label>
+<label>公司或团队<input required name="org" maxlength="50" placeholder="所在公司或项目组"></label>
+<label>手机号<input required type="tel" inputmode="numeric" name="phone" autocomplete="tel-national" maxlength="11" pattern="1[3-9][0-9]{9}" title="请填写 11 位手机号" placeholder="请填写 11 位手机号"></label>
+<label>联系邮箱<input required type="email" name="email" autocomplete="email" maxlength="120" placeholder="请填写联系邮箱"></label>
+<label>申请说明（选填）<input name="reason" maxlength="160" placeholder="例如，负责项目剪辑"></label>
+<p>申请信息和设备码仅供管理员审核及联系。无需另发邮件。</p>
+<button type="submit">提交申请</button>
+</form>
+<button type="button" id="checkMembership" hidden>查看审核结果</button>
+<button id="switchLogin" hidden type="button">退出并更换邮箱</button>
+<p id="inviteError" role="alert"></p>
+<p id="routeChoice" hidden><a href="#apply">申请加入团队</a></p>
+<button id="joinClose" type="button" hidden>返回免费使用</button>
+<p class="aside"><strong>受邀审片的客户</strong><br>请直接打开项目负责人发来的审片链接，无需加入团队。</p>
+</div>
+</div>
+</section>
+
+<template id="sourceTemplate">
+<dialog id="relink" aria-labelledby="sourceTitle" aria-describedby="sourceHint">
+<h2 id="sourceTitle">重新连接原片</h2>
+<p id="sourceHint">拖入或选择原片，已有意见和标注会保留。</p>
+<div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke-linejoin="round"/></svg><strong></strong></div>
+<p role="status"></p>
+<section><button data-cancel></button><button data-open autofocus>选择原片</button></section>
+</dialog>
+</template>
+<template id="agentTemplate">
+<dialog id="agentSetup" aria-labelledby="agentTitle">
+<header><strong id="agentTitle">连接 Agent</strong><button id="agentClose" aria-label="关闭">×</button></header>
+<p>让 Agent（如 Codex、Antigravity、WorkBuddy 等）打开本机影片，读取项目意见和标注。</p>
+<div id="agentSteps">
+<div class="step">
+<b>1　连接电脑上的助手</b>
+<p>复制下方指令，直接粘贴发送给电脑上的 Agent（指令里已附带助手包下载地址，无需手动找文件夹）。如需手动下载解压，也可点右侧按钮。</p>
+<div class="agent-actions">
+<button id="copySteps" class="primary">复制连接指令</button>
+<a id="downloadAgent" class="secondary-btn" href="./CutNote-Agent.zip" download="CutNote-Agent.zip">下载 Agent 助手</a>
+</div>
+<p id="agentNote" role="status"></p>
+<textarea id="manualCopy" aria-label="连接指令" hidden readonly rows="5"></textarea>
+</div>
+<div class="step">
+<b>2　确认工具可用</b>
+<p>在 Agent 对话中请它检查 CutNote 工具，确认能找到 cutnote_auto_handoff。网页无法直接判断助手是否在线。</p>
+</div>
+<div class="step">
+<b>3　交接并验收</b>
+<p id="agentRoute">网页项目请在「分享与导出 → 交给 AI 修改 → 用 Agent 交接」查看操作步骤。</p>
+<p>助手打开的本机项目可直接说「我要审片」或「我审完了」。收到改稿后，点「验收新版」逐条核对。</p>
+</div>
+<small>需要 Node.js 20 或更高版本和本机工具权限。支持 Codex、Antigravity、Claude Code、WorkBuddy 等任意 MCP 客户端，随时可从顶部「Agent 助手」再次打开。</small>
+<button id="toggleAgentCard" type="button" class="toggle-home">我已连接，收起首页卡片</button>
+</div>
+<p id="mobileAgent" hidden>请在电脑端打开企业版点「连接 Agent」获取指令与助手包，手机可直接看片和写意见。</p>
+<small>只想把意见交给 Agent？点「分享与导出」→「交给 AI 修改」，复制意见或下载图文包即可，无需连接。</small>
+</dialog>
+</template>
+<dialog id="devicePanel" class="accountPanel"><button id="deviceClose">关闭</button><h2>登录设备</h2><p id="deviceStatus" role="status"></p><div id="deviceList"></div><button id="logoutAll">退出所有设备</button></dialog>
+<dialog id="cloudPanel" class="accountPanel"><button id="cloudClose">关闭</button><h2>团队项目</h2><p id="cloudStatus" role="status"></p><div id="cloudList"></div></dialog>
+<dialog id="membersPanel" aria-labelledby="membersTitle">
+<div class="heading"><h2 id="membersTitle">成员与权限</h2><button id="membersRefresh">刷新</button><button id="membersClose" aria-label="关闭">关闭</button></div>
+<p id="directoryStatus" role="status"></p><div id="directoryRows"></div></dialog>
+<main hidden>
+<header>
+<h1 class="mark"><img width="36" height="36" alt="" src="./icon192.png">CutNote</h1>
+<nav id="utilities" hidden aria-label="工作台">
+<button id="devicesOpen" hidden>登录设备</button>
+<button id="cloudOpen" hidden>团队项目</button>
+<button id="membersOpen" hidden>成员与权限</button>
+<button id="teamUnlock" hidden>团队版</button>
+<button id="sharedLibrary" aria-haspopup="dialog">共享片库</button>
+<button id="workspaceOpen" aria-haspopup="dialog">工作区</button>
+<button id="assistantNav" aria-haspopup="dialog">Agent 助手</button>
+<button id="refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span>检查更新</span></button>
+<button id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.3Q12 12.4 12 14m0 3v.2"/></svg>使用帮助</button>
+<button id="feedbackOpen" aria-haspopup="dialog">意见反馈</button>
+</nav>
+</header>
+<p role="status" id="settingsNote"></p>
+<div id="panel">
+<section id="drop" aria-label="打开视频">
+<svg id="hero" hidden viewBox="0 0 360 236" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1=".35" y1="0" x2=".6" y2="1"><stop stop-color="#5297f3"/><stop offset=".56" stop-color="#bbeaff"/><stop offset=".81" stop-color="#ffebcd"/></linearGradient>
+<linearGradient id="ridge" x2=".4" y2="1"><stop stop-color="#67b6fa"/><stop offset="1" stop-color="#2849a6"/></linearGradient>
+<linearGradient id="near" x2=".2" y2="1"><stop stop-color="#1864bc"/><stop offset="1" stop-color="#0c2454"/></linearGradient>
+<clipPath id="frame"><rect x="48" y="42" width="264" height="152" rx="18"/></clipPath>
+</defs>
+<rect x="53" y="40" width="255" height="149" rx="18" fill="#6bafff" fill-opacity=".32" stroke="#fff" transform="rotate(-11 180 118)"/>
+<rect x="53" y="40" width="255" height="149" rx="18" fill="#5b91ef" fill-opacity=".46" stroke="#fff" transform="rotate(10 180 118)"/>
+<g clip-path="url(#frame)">
+<path fill="url(#sky)" d="M48 42h264v152H48z"/>
+<circle cx="237" cy="92" r="19" fill="#fff" opacity=".92"/>
+<path d="M48 114 93 82 115 97 123 94 156 113 203 96 214 99 249 118 312 81V194H48Z" fill="#87bdf6"/>
+<path d="M48 104 73 102 89 109 111 104 150 123 186 110 226 126 257 111 292 102 312 89V194H48Z" fill="url(#ridge)"/>
+<path d="M48 104 Q89 106 133 137L154 144 194 147 223 137 257 128 280 112 312 104V194H48Z" fill="#205baf"/>
+<path d="M48 130 110 139 153 153 210 155 261 136 312 116V194H48Z" fill="url(#near)"/>
+<circle cx="180" cy="116" r="25" fill="#072e69" opacity=".28" stroke="white"/>
+<path d="M174 106q0-2 2-1l15 9.5q2 1.5 0 3L176 127q-2 1-2-1Z" fill="white"/>
+<path d="M68 175h224" stroke="white" stroke-opacity=".36" stroke-width="3" stroke-linecap="round"/>
+<path d="M68 175h80" stroke="white" stroke-width="3" stroke-linecap="round"/>
+<circle cx="148" cy="175" r="4.5" fill="white"/>
+</g>
+<rect x="48" y="42" width="264" height="152" rx="18" stroke="white" stroke-opacity=".75"/>
+</svg>
+<div id="intro" hidden><h2>开始审片</h2><p>本机审片，创建在线链接时才上传影片。</p></div>
+<input id="pick" type="file" accept=".mp4,.mov,.m4v,.webm" hidden>
+<div id="actions"><button id="open" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2H3zm0 2h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>打开视频</button>
+<p id="hint" hidden>或将视频拖到这里</p></div>
+<p id="msg" role="status">正在打开片库…</p>
+</section>
+<div id="tools" hidden>
+<button id="assistant" class="row" aria-haspopup="dialog"><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m10 7 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2M9 15l6-6"/></svg></span><span class="label">连接 Agent<small>Codex、Antigravity、WorkBuddy 等</small></span></button>
+<button id="install" class="row" aria-haspopup="dialog" hidden><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M7 21h10m-5-4v4m0-14v6m-3-3h6"/></svg></span><span class="label"><span id="installTitle">创建桌面快捷方式</span><small>用桌面图标打开 CutNote 网页</small></span></button>
+</div>
+</div>
+<section id="recentPanel" aria-labelledby="recentTitle">
+<div class="library-tools" hidden>
+<div class="library-heading"><h2 id="recentTitle">最近审片</h2><button id="progressExport" aria-haspopup="dialog" hidden>导出进度</button></div>
+<input type="search" id="librarySearch" aria-label="搜索片名或分组" placeholder="搜索片名或分组" autocomplete="off">
+<span class="libraryScopeWrap"><select id="libraryScope" aria-label="按分组筛选"></select></span>
+</div>
+<div id="progressFilters" role="group" aria-label="按进度筛选，数字为项目数" hidden>
+<button data-progress="all">全部 <span></span></button>
+<button data-progress="open">待处理 <span></span></button>
+<button data-progress="verify">待验收 <span></span></button>
+<button data-progress="pending">未同步 <span></span></button>
+</div>
+<div id="recent"></div>
+<div id="noProjects" role="status" hidden>没有匹配的项目。<button id="resetLibrary">清除筛选</button></div>
+</section>
+<template id="filmRow">
+<div class="film-row">
+<button class="recent">
+<span class="film"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke-linejoin="round"/></svg></span>
+<span class="recent-copy"><strong></strong><small class="progress"></small><small class="sync"></small></span>
+</button>
+<button class="group-edit" aria-haspopup="dialog"><span></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+</div>
+</template>
+<dialog id="progressDialog" aria-labelledby="progressHeading" aria-describedby="progressNote">
+<h2 id="progressHeading">导出审片进度</h2>
+<p id="progressNote">勾选要给同事看的项目。下方即导出内容，不含影片、意见、署名或分组。</p>
+<div id="progressRows"></div>
+<small>内部使用 · 导出时的进度，最新意见请回项目核对</small>
+<div class="actions"><button id="progressCancel">取消</button><button id="progressSave" disabled>导出网页</button></div>
+</dialog>
+<dialog id="groupEditor" aria-labelledby="groupHeading" aria-describedby="groupNote">
+<form id="groupForm">
+<h2 id="groupHeading">项目分组</h2>
+<strong id="groupProject"></strong>
+<p id="groupNote">分组只保存在当前浏览器，不会分享影片或更改权限。</p>
+<select id="groupChoice" aria-label="选择分组"></select>
+<input id="groupName" placeholder="团队分组名称" aria-label="团队分组名称" maxlength="24" autocomplete="off" hidden>
+<p id="groupError" role="alert"></p>
+<div><button type="button" id="groupCancel">取消</button><button type="submit" id="groupSave">保存</button></div>
+</form>
+</dialog>
+<footer id="about" hidden><span>制作者　@沉默者之二</span><span style="display:flex;align-items:center;gap:14px"><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留" style="color:var(--blue);min-height:40px;font-size:14px">导入项目备份</button><button id="feedbackFooter" aria-haspopup="dialog" style="color:var(--blue);min-height:40px;font-size:14px">意见反馈</button></span><span><span id="edition"></span> · 企业版内测</span></footer>
+</main>
+<dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
+<header><strong id="feedbackTitle">内测意见反馈</strong><button id="feedbackClose" aria-label="关闭">×</button></header>
+<p>CutNote 正在内测打磨中。使用中遇到报错、卡顿，或觉得哪里不够顺手，都欢迎随时告诉我——你的每一条建议都会直接用来把工具做得更好用。</p>
+<div class="feedback-actions">
+<a class="primary" href="https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh" target="_blank" rel="noopener noreferrer">在线提交反馈（免登录）</a>
+<a class="secondary" href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=CutNote%20%E4%BC%81%E4%B8%9A%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+</div>
+<small>也可直接在飞书联系邀请人。请勿在反馈中附带未公开的客户影片或敏感资料。</small>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="heading"><h2 id="guideTitle">使用帮助</h2><button class="round" id="dismiss" aria-label="关闭"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="m5 5 10 10M5 15 15 5"/></svg></button></div>
+<div id="quickStart">
+<h3>如何开始审片？</h3>
+<p>点「打开视频」，暂停后「写意见」或「标注」。点「添加意见」保存时间码。选片段可设入点和出点（I / O），整体建议选「整片」。</p>
+<h3>如何审下一版？</h3>
+<p>点片名旁的版本号，选「添加改稿」，再选择改好的视频。系统自动编号，旧版和意见保留。新版需重新分享。</p>
+<h3>怎么把意见发出去？</h3>
+<p>点「分享与导出」。选「交给 AI 修改」可以复制意见或下载图文包。选「邀请他人审片」给客户或同事发个人链接。选「导出修改意见」保存 Word 或网页，选「导出剪辑标记」带回剪辑软件。</p>
+<h3>什么时候需要连接 Agent？</h3>
+<p>想让 Agent 读取本机影片、交回改稿时再连接。点「分享与导出 → 交给 AI 修改 → 用 Agent 交接」。可以选择交接文件夹，也可以把交接文件和原片一起交给 Agent。收到改稿后，点片名旁的版本号添加改稿，再点「验收新版」逐条对照。</p>
+<p>在「连接 Agent」中复制连接指令并直接发给电脑上的 Agent（指令已自带助手包下载地址），或手动下载解压「Agent 助手」后连接。已连接的项目直接说「我要审片」或「我审完了」。</p>
+<h3>快捷方式有什么用？</h3>
+<p>点图标直接打开 CutNote。也可以一直用原来的启动文件。创建快捷方式不会连接 Agent，也不会同步片库。</p>
+<h3>记录保存在哪里？</h3>
+<p>在原浏览器的「最近审片」继续。换电脑或清理网站数据前，先点审片页的「…」→「项目备份与意见」下载备份。回到片库点「导入项目备份」，选择 .cutnote 文件。会新建独立副本，原项目不变。未包含影片时，按提示重新选择原片。</p>
+<h3>如何管理团队项目？</h3>
+<p>点「最近审片」右侧的分组名，可新建团队分组。按片名或分组搜索，用「待处理」「待验收」「未同步」筛选项目。这里显示上次保存的进度，打开项目可更新。分组仅在本机生效，不会自动邀请同事。</p>
+<h3>如何离线汇总同事的意见？</h3>
+<p>使用同一原片和版号。在「项目备份与意见」导出同版意见，把 ZIP 交给同事，直接拖进对应审片页。默认不带截图。导入前可预览，重复自动跳过，冲突时可另存一条。</p>
+<p>联网打开时自动获取新版。审片过程中不会自动刷新，返回片库时启用更新。也可在片库点「检查更新」。助手启动时检查更新，验证通过后启用新版。</p>
+<div class="legal"><span id="guideVersion"></span><a id="licenses" download="CutNote-开源许可.txt">下载开源许可</a></div>
+</div>
+<div id="installGuide" hidden>
+<p>下次点图标就能打开 CutNote。你也可以继续用原来的方式打开网页。</p>
+<p id="installSteps"></p>
+<button id="confirmInstall" hidden>继续添加</button>
+</div>
+</dialog>
+</body></html>

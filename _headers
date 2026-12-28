@@ -1,3 +1,15 @@
+/app/sw.js
+  Cache-Control: no-cache
+/app/
+  Cache-Control: no-cache
+/app/icon192.png
+  Cache-Control: public, max-age=86400
+/app/icon512.png
+  Cache-Control: public, max-age=86400
+/app/app.webmanifest
+  Cache-Control: public, max-age=3600
+/app/CutNote-Agent.zip
+  Cache-Control: public, max-age=3600
 /personal/sw.js
   Cache-Control: no-cache
 /personal/

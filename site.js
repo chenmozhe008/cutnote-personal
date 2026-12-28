@@ -24,6 +24,11 @@
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!light.showModal)return;
    e.preventDefault();pic.src=link.href;pic.alt=link.querySelector('img').alt;light.showModal();
  };
+ for(const link of document.querySelectorAll('a[href="#top"]'))link.onclick=e=>{
+   e.preventDefault();
+   window.scrollTo({top:0,behavior:'smooth'});
+   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ };
 })();
 
 ;(()=>{

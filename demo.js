@@ -8,10 +8,20 @@ const stamp=t=>'00:'+t.toFixed(2).padStart(5,'0')
 const marks=window.cutnoteExample
 const stage=one('.stage'),preview=one('#preview'),cover=one('#preview img')
 const compact=matchMedia('(max-width: 820px)').matches||navigator.connection?.saveData
-let loadingTimer
+let loadingTimer,loadingGuard
+function clearLoading(){
+ clearTimeout(loadingTimer);clearTimeout(loadingGuard)
+ stage.removeAttribute('data-loading')
+}
 function loading(v){
- clearTimeout(loadingTimer)
- loadingTimer=setTimeout(()=>{if(v===active()&&(v.readyState<2||v.seeking))stage.toggleAttribute('data-loading',true)},260)
+ clearTimeout(loadingTimer);clearTimeout(loadingGuard)
+ loadingTimer=setTimeout(()=>{
+   if(v===active()&&(v.readyState<2||v.seeking)&&(!v.paused||preview.hidden||v.seeking)){
+     stage.toggleAttribute('data-loading',true)
+     // Mobile WebViews (iOS Safari / WeChat) may defer decoding while paused; never trap the loading pill.
+     if(v.paused)loadingGuard=setTimeout(()=>{if(v===active()&&v.paused)stage.removeAttribute('data-loading')},2200)
+   }
+ },260)
 }
 // Keep a drag that started in the headline within the copy, without blocking normal text selection.
 const lead=one('.lead'),headline=one('.first h1')
@@ -74,8 +84,7 @@ const active=()=>vid[index]
 function update(){
  const v=active(),ready=v.readyState>=2&&!v.seeking,t=ready?v.currentTime:target
  if(ready){
-   clearTimeout(loadingTimer)
-   stage.removeAttribute('data-loading')
+   clearLoading()
    preview.hidden=true
    vid.forEach(el=>el.style.visibility=el===v?'visible':'hidden')
  }
@@ -129,7 +138,7 @@ vid.forEach(v=>{
  for(const e of ['pause','play','seeked','timeupdate','loadeddata'])v.addEventListener(e,update)
  v.onerror=()=>{
    if(v!==active())return
-   clearTimeout(loadingTimer);stage.removeAttribute('data-loading')
+   clearLoading()
    meta.textContent='视频未能加载，请检查网络后点播放重试。'
  }
 })
@@ -177,7 +186,7 @@ async function playback(whole=false,fromButton=false){
      rangeFrame=requestAnimationFrame(tick)
    }
    tick()
- }catch(e){if(run===runId)meta.textContent='请重新点播放。'}
+ }catch(e){clearLoading();if(run===runId)meta.textContent='请重新点播放。'}
 }
 one('#playRange').onclick=e=>{e.stopPropagation();playback(false,true)}
 one('#playFull').onclick=e=>{e.stopPropagation();playback(true)}

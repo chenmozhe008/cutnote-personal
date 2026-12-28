@@ -286,6 +286,12 @@ $('help').onclick=()=>{
   video.pause();
   $('guide').showModal();
 };
+const openFeedback=()=>{
+  video.pause();
+  $('feedbackDialog').showModal();
+};
+if($('feedbackBtn'))$('feedbackBtn').onclick=openFeedback;
+if($('feedbackFooter'))$('feedbackFooter').onclick=openFeedback;
 document.ondragover=e=>e.preventDefault();
 document.ondrop=e=>{
   e.preventDefault();

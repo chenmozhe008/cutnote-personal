@@ -24,6 +24,7 @@
 <button id="home" title="返回片库"><img src="../logo.svg" alt="" width="32">CutNote <small>个人版</small></button>
 <div class="spacer"></div>
 <button id="help">使用说明</button>
+<button id="feedbackBtn">意见反馈</button>
 <button id="deliver" class="main" hidden>分享与导出</button>
 </header>
 <main id="library">
@@ -49,7 +50,7 @@
 <button id="demo"><img alt="" src="../poster.jpg"><span><strong>打开示例片《归帆》</strong><small>10 秒 · 5 条意见，体验标注、回放与版本对比</small></span></button>
 <button id="hideSample" aria-label="关闭示例入口" title="关闭示例入口">×</button>
 </section>
-<footer class="credits"><span>制作者　@沉默者之二</span><a id="trialLink" href="../index.html#trial" target="_blank" rel="noopener noreferrer">团队协作 · 申请企业内测</a><span>CutNote 个人版 · 2.1.0</span></footer>
+<footer class="credits"><span>制作者　@沉默者之二</span><a id="trialLink" href="../index.html#trial" target="_blank" rel="noopener noreferrer">团队协作 · 申请企业内测</a><button id="feedbackFooter" type="button" class="link-btn">意见反馈</button><span>CutNote 个人版 · 2.1.0</span></footer>
 </main>
 <main id="desk" hidden>
 <div id="studio">
@@ -154,5 +155,13 @@
 <div class="row compareTools"><button id="playRevision" aria-label="播放改稿">▶</button><input type="range" id="seekRevision" aria-label="改稿进度" min="0" max="1" step="0.001" value="0"><button id="alignRevision">回到原时间</button></div></figure></div>
 <p>按原时间定位。若镜头位置有变化，请拖动进度条核对。</p>
 <button id="replayRevision" hidden>播放改稿片段</button> <button class="main" id="accept">确认通过</button></dialog>
+<dialog id="feedbackDialog" aria-labelledby="feedbackTitle"><form method="dialog"><button>关闭</button></form><h2 id="feedbackTitle">意见反馈</h2>
+<p>CutNote 正在持续打磨中。使用中遇到报错、卡顿，或觉得哪里不够顺手，都欢迎随时反馈——你的每一条建议都会帮助它变得更好用。</p>
+<div class="feedback-actions">
+<a class="main" href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=%E4%B8%AA%E4%BA%BA%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88" target="_blank" rel="noopener noreferrer">GitHub Issues（推荐）</a>
+<a class="secondary" href="https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh" target="_blank" rel="noopener noreferrer">在线反馈表（免登录）</a>
+</div>
+<small>没有 GitHub 账号可直接填写在线反馈表。请勿附带未公开的影片或私人信息。</small>
+</dialog>
 <div id="toast" hidden role="alert"></div>
 </body></html>

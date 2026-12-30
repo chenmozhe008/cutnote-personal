@@ -143,42 +143,55 @@
   }
 
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  const OBS_OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS };
+  let scheduled = false;
+  let obs = null;
+
   function apply() {
-    ensureSwitch();
-    if (lang !== 'en') return;
-    if (document.title && CJK.test(document.title)) document.title = translateOne(document.title);
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = w.nextNode())) {
-      if (n.nodeType === 1) {
-        if (['SCRIPT', 'STYLE'].includes(n.tagName)) continue;
-        for (const a of ATTRS) {
-          const v = n.getAttribute(a);
-          if (v && CJK.test(v)) {
-            const next = translateOne(v);
-            if (next !== v) n.setAttribute(a, next);
+    if (obs) obs.disconnect();
+    try {
+      ensureSwitch();
+      if (lang === 'en') {
+        if (document.title && CJK.test(document.title)) {
+          const nextTitle = translateOne(document.title);
+          if (nextTitle !== document.title) document.title = nextTitle;
+        }
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = w.nextNode())) {
+          if (n.nodeType === 1) {
+            if (['SCRIPT', 'STYLE'].includes(n.tagName)) continue;
+            for (const a of ATTRS) {
+              const v = n.getAttribute(a);
+              if (v && CJK.test(v)) {
+                const next = translateOne(v);
+                if (next !== v) n.setAttribute(a, next);
+              }
+            }
+          } else if (n.nodeType === 3) {
+            const p = n.parentElement;
+            if (!p || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(p.tagName)) continue;
+            const v = n.nodeValue;
+            if (v && CJK.test(v)) {
+              const next = translateOne(v);
+              if (next !== v) n.nodeValue = next;
+            }
           }
         }
-      } else if (n.nodeType === 3) {
-        const p = n.parentElement;
-        if (!p || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(p.tagName)) continue;
-        const v = n.nodeValue;
-        if (v && CJK.test(v)) {
-          const next = translateOne(v);
-          if (next !== v) n.nodeValue = next;
-        }
       }
+    } finally {
+      if (obs && document.body) obs.observe(document.body, OBS_OPTS);
     }
   }
 
-  let scheduled = false;
   function start() {
-    apply();
-    new MutationObserver(() => {
+    if (!document.body) return;
+    obs = new MutationObserver(() => {
       if (scheduled) return;
       scheduled = true;
-      queueMicrotask(() => { scheduled = false; apply(); });
-    }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+      setTimeout(() => { scheduled = false; apply(); }, 30);
+    });
+    apply();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

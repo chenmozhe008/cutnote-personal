@@ -385,6 +385,9 @@ nav a:hover{color:var(--accent);text-decoration:none}
  .editionGrid .cta{padding-inline:16px}
 }
 .bar-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.bar .lang-switch{font-size:13px;font-weight:600;color:#575652;border:1px solid var(--line);border-radius:20px;padding:7px 12px;line-height:1.35;white-space:nowrap;background:transparent;cursor:pointer}
+.bar .lang-switch:hover{border-color:#d5cec4;background:#f3f0ea;color:#181817}
 .bar .cta-ghost{font-size:14px;font-weight:550;color:#3f3e3b;border:1px solid var(--line);border-radius:24px;padding:8px 15px;line-height:1.5;white-space:nowrap}
 .bar .cta-ghost:hover{border-color:#d5cec4;background:#f3f0ea;color:#181817;text-decoration:none}
-@media(max-width:680px){.bar-actions{gap:6px}.bar .cta-ghost{padding:6px 10px;font-size:12px}.bar .cta{padding:7px 12px;font-size:12px}}
+:root[lang="en"] .stage[data-loading]::after{content:"Loading…"}
+@media(max-width:680px){.bar-actions{gap:6px}.bar .lang-switch{padding:5px 9px;font-size:12px}.bar .cta-ghost{padding:6px 10px;font-size:12px}.bar .cta{padding:7px 12px;font-size:12px}}

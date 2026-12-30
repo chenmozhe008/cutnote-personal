@@ -2,6 +2,8 @@
 'use strict';
 (()=>{
 const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s)
+const en=window.cutnoteLang==='en'
+const tr=(zh,enStr)=>en?enStr:zh
 const vid=all('.stage video'),versions=all('.versions button'),overlay=one('.stage canvas')
 const play=one('#play'),pos=one('#pos'),clock=one('#clock'),meta=one('.bayHint')
 const stamp=t=>'00:'+t.toFixed(2).padStart(5,'0')
@@ -38,7 +40,7 @@ document.addEventListener('pointercancel',()=>{selecting=false})
 const notes=marks.map(({at,start,end,text},i)=>{
  const b=document.createElement('button'),scope=document.createElement('span')
  b.className='note'
- scope.textContent=start==null?'单帧　'+stamp(at):start===0?'整片　10 秒':'片段　'+stamp(start)+' – '+stamp(end)
+ scope.textContent=start==null?tr('单帧　'+stamp(at),'Frame · '+stamp(at)):start===0?tr('整片　10 秒','Full film · 10 s'):tr('片段　'+stamp(start)+' – '+stamp(end),'Clip · '+stamp(start)+' – '+stamp(end))
  b.append(scope,text);meta.before(b)
  const cue=document.createElement('i')
  cue.style.left=(start??at)*10+'%'
@@ -57,7 +59,7 @@ const sound=one('#audioToggle')
 function audible(on){
  vid.forEach(v=>{v.muted=!on})
  sound.setAttribute('aria-pressed',String(on))
- sound.textContent=on?'静音':'开启声音'
+ sound.textContent=on?tr('静音','Mute'):tr('开启声音','Sound on')
 }
 sound.onclick=()=>audible(active().muted)
 // Follow the moving mast while the lake and ridge remain in the same zones.
@@ -92,13 +94,13 @@ function update(){
  const initial=!preview.hidden&&cover.complete&&cover.naturalWidth&&index===0&&frame(t)===frame(marks[0].at)
  stage.toggleAttribute('data-ready',!!(ready||initial))
  clock.textContent='00:'+t.toFixed(2).padStart(5,'0');pos.value=t
- play.setAttribute('aria-label',v.paused?(range()?'播放片段':'播放'):'暂停')
+ play.setAttribute('aria-label',v.paused?(range()?tr('播放片段','Play clip'):tr('播放','Play')):tr('暂停','Pause'))
  play.querySelector('path').setAttribute('d',v.paused?'M4 2L18 10 4 18Z':'M3 2H8V18H3ZM12 2H17V18H12Z')
  notes.forEach((b,i)=>b.setAttribute('aria-pressed',selected===i))
  versions.forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
  all('.cues i').forEach((cue,i)=>cue.classList.toggle('current',selected===i))
  one('#playRange').hidden=one('#playFull').hidden=!range()
- one('#playRange').textContent=!v.paused?'暂停片段':selected===3?(index?'试听改稿':'试听原片'):'播放片段'
+ one('#playRange').textContent=!v.paused?tr('暂停片段','Pause clip'):selected===3?(index?tr('试听改稿','Listen to revision'):tr('试听原片','Listen to original')):tr('播放片段','Play clip')
  annotate(t,v)
 }
 function stopClock(){++runId;cancelAnimationFrame(rangeFrame)}
@@ -113,20 +115,20 @@ notes.forEach((b,i)=>b.onclick=()=>{
  selected=i
  jump(0,range()?.start??marks[i].at)
  if(i===3){
-   meta.textContent='点「试听原片」听近景配乐，再点「改稿」试听降低 8 分贝的效果。'
+   meta.textContent=tr('点「试听原片」听近景配乐，再点「改稿」试听降低 8 分贝的效果。','Click "Listen to original" to hear the close-up score, then switch to Revision for the −8 dB mix.')
    return
  }
- meta.textContent=range()?'点画面播放所选片段，到终点自动暂停。':'点「改稿」查看同一帧的修改效果。'
+ meta.textContent=range()?tr('点画面播放所选片段，到终点自动暂停。','Click the video to play the selected clip; it pauses automatically at the out point.'):tr('点「改稿」查看同一帧的修改效果。','Switch to Revision to compare the exact same frame.')
 })
 versions.forEach((b,i)=>b.onclick=()=>{
  if(selected===3){
    jump(i,marks[3].start);audible(true);playback()
-   meta.textContent=i?'改稿 · 近景配乐降低 8 分贝。点「原片」重听。':'原片 · 点「改稿」对比同一段配乐。'
+   meta.textContent=i?tr('改稿 · 近景配乐降低 8 分贝。点「原片」重听。','Revision · Close-up score lowered by 8 dB. Switch to Original to compare.'):tr('原片 · 点「改稿」对比同一段配乐。','Original · Switch to Revision to compare the same music cue.')
    return
  }
  if(index===i)return
  jump(i,active().readyState?active().currentTime:target)
- meta.textContent=i?'正在看改稿。点「原片」回看同一帧。':'正在看原片。点「改稿」对照。'
+ meta.textContent=i?tr('正在看改稿。点「原片」回看同一帧。','Viewing Revision. Switch to Original to compare this frame.'):tr('正在看原片。点「改稿」对照。','Viewing Original. Switch to Revision to compare.')
 })
 pos.oninput=()=>{
  const t=+pos.value,r=range()
@@ -139,7 +141,7 @@ vid.forEach(v=>{
  v.onerror=()=>{
    if(v!==active())return
    clearLoading()
-   meta.textContent='视频未能加载，请检查网络后点播放重试。'
+   meta.textContent=tr('视频未能加载，请检查网络后点播放重试。','Could not load video. Check your connection and click Play to retry.')
  }
 })
 // Use a local blob so frame seeks also work on hosts without range requests.
@@ -168,7 +170,7 @@ async function playback(whole=false,fromButton=false){
  stopClock()
  if(!whole&&!v.paused){v.pause();return}
  if(selected===3&&!whole&&fromButton)audible(true)
- if(whole){selected=-1;target=0;v.pause();meta.textContent='正在播放整片，选择意见可定位到相应画面。'}
+ if(whole){selected=-1;target=0;v.pause();meta.textContent=tr('正在播放整片，选择意见可定位到相应画面。','Playing full video. Select any note to jump to its frame.')}
  const m=range(),run=runId
  try{
    if(!v.src||v.error)await loadClip(v)
@@ -186,7 +188,7 @@ async function playback(whole=false,fromButton=false){
      rangeFrame=requestAnimationFrame(tick)
    }
    tick()
- }catch(e){clearLoading();if(run===runId)meta.textContent='请重新点播放。'}
+ }catch(e){clearLoading();if(run===runId)meta.textContent=tr('请重新点播放。','Please click Play again.')}
 }
 one('#playRange').onclick=e=>{e.stopPropagation();playback(false,true)}
 one('#playFull').onclick=e=>{e.stopPropagation();playback(true)}
@@ -200,8 +202,8 @@ const wipeControl=one('#wipeToggle')
 function compare(){
  const n=Number(wipe.value)
  one('.compareView').style.setProperty('--cut',n+'%')
- wipeControl.textContent=n<50?'查看原片标注':'查看改稿'
- wipe.setAttribute('aria-valuetext','原片 '+n+'%')
+ wipeControl.textContent=n<50?tr('查看原片标注','Show original marks'):tr('查看改稿','Show revision')
+ wipe.setAttribute('aria-valuetext',tr('原片 '+n+'%','Original '+n+'%'))
 }
 wipe.oninput=compare
 wipeControl.onclick=()=>{wipe.value=+wipe.value<50?93:0;compare()}
@@ -243,10 +245,10 @@ function initTour(){
    const nib=q('.nib')
    nib.style.opacity=first?ramp(3.15,.2)*(1-ramp(4.5,.2)):ramp(6.35,.2)*(1-ramp(7.6,.2))
    nib.style.left=x/9.6+'%';nib.style.top=y/5.4+'%'
-   const text=first?'去掉 1 号框里的两只鸟。':'把 2 号框里的帆改成米色。'
+   const text=first?tr('去掉 1 号框里的两只鸟。','Remove the two birds in box 1.'):tr('把 2 号框里的帆改成米色。','Change the sail in box 2 to beige.')
    const part=ramp(first?4.6:7.72,first?1.05:1.25)
-   q('.writeNote span').textContent=part?text.slice(0,Math.ceil(text.length*part)):'写下修改意见…'
-   q('.writeNote b').textContent=t>=9.3||first&&t>=5.82?'已添加':'添加意见'
+   q('.writeNote span').textContent=part?text.slice(0,Math.ceil(text.length*part)):tr('写下修改意见…','Write a review note…')
+   q('.writeNote b').textContent=t>=9.3||first&&t>=5.82?tr('已添加','Added'):tr('添加意见','Add note')
    q('.writeNote b').classList.toggle('saved',t>=9.3||first&&t>=5.82)
    q('.miniTrack i').classList.toggle('added',t>=5.82)
    scrub.value=t*1000
@@ -257,7 +259,7 @@ function initTour(){
  }
  function sync(){
    cancelAnimationFrame(frame);last=0
-   toggle.textContent=running?'暂停演示':'播放演示'
+   toggle.textContent=running?tr('暂停演示','Pause demo'):tr('播放演示','Play demo')
    if(running&&visible&&!document.hidden)frame=requestAnimationFrame(step)
  }
  toggle.onclick=()=>{running=!running;sync()}
@@ -271,18 +273,19 @@ const $=id=>document.getElementById(id)
 if(location.protocol==='file:'){
  for(const a of document.querySelectorAll('a[href^="personal/"]'))a.href=a.href.replace(/personal\/(?=\?|$)/,'personal/index.html')
 }
+const enPage=window.cutnoteLang==='en'
 const clientCopy=[$('context').querySelector('b').textContent,$('context').querySelector('p').textContent]
 function view(client){
  $('internal').setAttribute('aria-pressed',String(!client))
  $('external').setAttribute('aria-pressed',String(client))
- const [title,description]=client?clientCopy:['负责人汇总团队和客户的反馈','核对客户原话和团队内部意见，确认哪些修改需要执行。新版本要单独分享。']
+ const [title,description]=client?clientCopy:enPage?['Review lead compiles team & client feedback','Compare client comments with internal notes and confirm what to revise. New versions are shared separately.']:['负责人汇总团队和客户的反馈','核对客户原话和团队内部意见，确认哪些修改需要执行。新版本要单独分享。']
  $('context').querySelector('b').textContent=title
  $('context').querySelector('p').textContent=description
 }
 $('internal').onclick=()=>view(false)
 $('external').onclick=()=>view(true)
 
-$('copyMail').onclick=async()=>{
+if($('copyMail'))$('copyMail').onclick=async()=>{
  const button=$('copyMail'),address=decodeURIComponent(document.querySelector('#contact a[href^="mailto:"]').pathname)
  try{
   await navigator.clipboard.writeText(address)

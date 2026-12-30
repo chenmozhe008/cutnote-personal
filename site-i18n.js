@@ -84,7 +84,7 @@
     const scopes = [
       ['Frame', 'Pause on any frame and mark exact edits with boxes, arrows, and text.'],
       ['Clip', 'Set in and out points to describe visual, audio, or pacing changes for a segment.'],
-      ['Full film', 'Use one reference frame to specify overall color grading or style.']
+      ['Full film', 'Describe overall edits for the entire film, optionally marking a frame as reference.']
     ];
     qa('.scopeGuide article').forEach((art, i) => {
       if (!scopes[i]) return;

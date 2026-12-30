@@ -1,5 +1,5 @@
 // This cache holds public launch assets only. Never intercept membership or project traffic.
-const name='cutnote-launch-c3b1d270c15a69ab';
+const name='cutnote-launch-c056e1be3a7c1811';
 const paths=['/app/','/app/boot.js','/app/workbench.json','/app/app.webmanifest','/app/icon192.png','/app/icon512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(name);
@@ -17,6 +17,12 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET'||u.origin!==location.origin||!paths.includes(u.pathname)||u.search)return;
   event.respondWith((async()=>{
     const cache=await caches.open(name);
-    return await cache.match(u.pathname)||fetch(req);
+    try{
+      const res=await fetch(req);
+      if(res&&res.ok)cache.put(u.pathname,res.clone()).catch(()=>{});
+      return res;
+    }catch{
+      return await cache.match(u.pathname);
+    }
   })());
 });

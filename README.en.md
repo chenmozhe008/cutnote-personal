@@ -1,14 +1,33 @@
-# CutNote
+<div align="center">
+  <img src="./logo.svg" width="64" height="64" alt="CutNote" />
+  <h1>CutNote</h1>
+  <p><strong>Video review for the AI era, built with CutNote.</strong></p>
+  <p><a href="README.md"><strong>简体中文</strong></a> &nbsp;|&nbsp; <strong>English</strong></p>
+  <p>
+    <a href="https://cutnote-studio.pages.dev/app/?lang=en"><img src="https://img.shields.io/badge/Launch_App-Free_%26_No_Sign--in-ff9138?style=for-the-badge" alt="Open CutNote Workbench" /></a>
+    <a href="https://cutnote-studio.pages.dev/?lang=en"><img src="https://img.shields.io/badge/Website-Interactive_Demo-1f2937?style=for-the-badge" alt="Visit Website" /></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Open_Core-MPL--2.0-2ea44f?style=flat-square" alt="MPL-2.0" />
+    <img src="https://img.shields.io/badge/Local--First-Zero_Uploads-0969da?style=flat-square" alt="Zero Uploads" />
+    <img src="https://img.shields.io/badge/AI_Agent-MCP_Ready-7c3aed?style=flat-square" alt="MCP Ready" />
+    <img src="https://img.shields.io/badge/i18n-Auto_EN_%2F_ZH-57606a?style=flat-square" alt="Bilingual" />
+  </p>
+  <p>
+    <a href="https://cutnote-studio.pages.dev/app/?lang=en">Open Workbench</a> ·
+    <a href="https://cutnote-studio.pages.dev/?lang=en">Visit Website</a> ·
+    <a href="https://cutnote-studio.pages.dev/app/CutNote-Agent.zip">Download Agent Helper</a> ·
+    <a href="https://github.com/chenmozhe008/cutnote-personal/issues/new?title=CutNote%20Feedback">Feedback (GitHub Issues)</a>
+  </p>
+</div>
 
-[简体中文](README.md) | **English**
-
-**Video review for the AI era, built with CutNote.**
+---
 
 Which second, which spot, and what to change? Circle it right on the frame and write your note. CutNote bundles exact timestamps, annotated screenshots, and revision requests together—so both AI agents and human editors know precisely what you mean.
 
-**[Open CutNote Workbench](https://cutnote-studio.pages.dev/app/?lang=en)** · [Visit Website](https://cutnote-studio.pages.dev/?lang=en) · [Download Agent Helper](https://cutnote-studio.pages.dev/app/CutNote-Agent.zip) · [Feedback (GitHub Issues)](https://github.com/chenmozhe008/cutnote-personal/issues/new?title=CutNote%20Feedback)
-
-Free Open-Core · Ready in your browser with no sign-in · Footage stays on your machine (sign in inside the app to unlock team collaboration) · Auto-detects browser language with one-click `EN / 中文` toggle
+- 🎯 **Frame-Accurate Annotations**: Mark any single frame, clip range, or full film with numbered boxes, arrows, freehand pen, and text labels.
+- 🤖 **Direct AI Agent Handoff**: Works with Codex, Antigravity, Claude Code, and WorkBuddy—annotate, say *"Review done"*, and let your Agent read the exact timestamps and screenshots.
+- 🎬 **Local-First & NLE Ready**: Free in your browser with zero uploads; export markers straight to CapCut/Jianying Pro, DaVinci Resolve (EDL/OTIO), or Final Cut Pro (FCPXML), or sign in inside the app for team & client review.
 
 ![Annotated frame of Returning Sails at 00:05.20 with numbered boxes and arrows marking birds and the sail](./shots/review-notes.jpg)
 

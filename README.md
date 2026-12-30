@@ -1,14 +1,34 @@
-# CutNote
+<div align="center">
+  <img src="./logo.svg" width="64" height="64" alt="CutNote" />
+  <h1>CutNote</h1>
+  <p><strong>AI 时代，改视频，就用 CutNote。</strong></p>
+  <p><em>Video review &amp; frame annotation for AI agents and human editors — free, local-first, no sign-in.</em></p>
+  <p><strong>简体中文</strong> &nbsp;|&nbsp; <a href="README.en.md"><strong>English</strong></a></p>
+  <p>
+    <a href="https://cutnote-studio.pages.dev/app/"><img src="https://img.shields.io/badge/立即使用-打开在线工作台（免登录）-ff9138?style=for-the-badge" alt="打开 CutNote 工作台" /></a>
+    <a href="https://cutnote-studio.pages.dev/"><img src="https://img.shields.io/badge/访问官网-查看交互演示-1f2937?style=for-the-badge" alt="访问官网" /></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/免费开源核心-MPL--2.0-2ea44f?style=flat-square" alt="MPL-2.0" />
+    <img src="https://img.shields.io/badge/隐私安全-原片留本机不上传-0969da?style=flat-square" alt="原片留本机" />
+    <img src="https://img.shields.io/badge/AI_Agent-支持_MCP_直连-7c3aed?style=flat-square" alt="支持 MCP" />
+    <img src="https://img.shields.io/badge/语言-中英自动识别_·_手动切换-57606a?style=flat-square" alt="中英双语" />
+  </p>
+  <p>
+    <a href="https://cutnote-studio.pages.dev/app/">打开工作台</a> ·
+    <a href="https://cutnote-studio.pages.dev/">访问官网</a> ·
+    <a href="https://cutnote-studio.pages.dev/app/CutNote-Agent.zip">下载 Agent 助手</a> ·
+    <a href="https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh">意见反馈</a>
+  </p>
+</div>
 
-**简体中文** | [English](README.en.md)
+---
 
-**AI 时代，改视频，就用 CutNote。**
+哪一秒、哪一处、怎么改？在画面上圈出要改的地方，写下修改意见。CutNote 把时间码、截图和标注打包在一起，让 AI 和剪辑师都能一眼看懂你的想法。
 
-哪一秒、哪一处、怎么改？在画面上圈出要改的地方，写下修改意见。CutNote 把时间、截图和标注放在一起，让 AI 和剪辑师都能看懂你的想法。
-
-**[打开 CutNote 工作台](https://cutnote-studio.pages.dev/app/)**　·　[访问官网](https://cutnote-studio.pages.dev/)　·　[下载 Agent 助手](https://cutnote-studio.pages.dev/app/CutNote-Agent.zip)　·　[意见反馈](https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh)
-
-免费开源核心 · 即开即用无需注册 · 原片留在本机（应用内登录可解锁团队协作）
+- 🎯 **画面精准圈注**：在任意单帧、片段或整片上画编号框、箭头、画笔和文字，告别「大概第几秒那个地方改一下」的沟通扯皮。
+- 🤖 **直连 AI Agent 改片**：支持 Codex、Antigravity、Claude Code、WorkBuddy 等，标完说一句「审完了」自动读取截图和意见改稿。
+- 🎬 **免费即用 & 剪辑软件衔接**：打开浏览器即用、原片留在本机不上传；一键导出给剪映专业版 / DaVinci Resolve / Final Cut Pro，应用内登录可按需解锁团队与客户在线审片。
 
 ![《归帆》5.20 秒处，两个编号框标出飞鸟和船帆，箭头分别指向要移除和改色的飞鸟](./shots/review-notes.jpg)
 

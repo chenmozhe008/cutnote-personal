@@ -556,36 +556,90 @@ dialog:modal::backdrop,.accountPanel::backdrop{background:#10121852;-webkit-back
  #join #application label{margin-block:10px}
  #join #application button{margin:12px 0 0}
 }
-#membersPanel{width:min(600px,94vw);max-height:min(86dvh,760px);overflow:hidden;padding:0;border:0;border-radius:22px;color:var(--ink);background:var(--panel);box-shadow:0 18px 66px #0002;--pad:clamp(16px,4vw,24px)}
+#membersPanel{width:min(540px,94vw);max-height:min(86dvh,740px);overflow:hidden;padding:0;border:0;border-radius:20px;color:var(--ink);background:var(--paper,#f2f2f7);box-shadow:0 22px 70px rgba(0,0,0,.22);--pad:clamp(16px,3.6vw,20px)}
 #membersPanel[open]{display:flex;flex-direction:column}
-#membersPanel .heading{display:flex;align-items:center;gap:6px;padding:18px var(--pad) 6px}
-#membersPanel h2{margin:0 auto 0 0;font-size:20px;outline:none}
-#membersPanel .heading button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--paper)}
-#membersPanel .heading button:hover{color:var(--ink);background:var(--rule)}
+#membersPanel .heading{display:flex;align-items:center;gap:8px;padding:18px var(--pad) 4px}
+#membersPanel h2{margin:0 auto 0 0;font-size:19px;font-weight:650;letter-spacing:-.02em;outline:none}
+#membersPanel .heading button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#membersPanel .heading button:hover{color:var(--ink);background:var(--soft)}
 #membersPanel :is(button,summary,input):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-#membersPanel small,#membersPanel p{display:block;overflow-wrap:anywhere;font-size:13px;color:var(--muted);line-height:1.55;margin:3px 0}
-#membersPanel #directoryStatus{margin:0 var(--pad)}
-#membersPanel #memberSearch{margin:14px var(--pad);padding:9px 13px;border:0;border-radius:11px;background:var(--paper);font:inherit;font-size:14px;color:inherit;min-width:0}
-#membersPanel #directoryRows{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 var(--pad) 20px;border-top:1px solid var(--rule)}
-#membersPanel h3{display:flex;align-items:center;gap:9px;margin:18px 0 6px;font-size:15px}
-#membersPanel h3 span{font-weight:450;color:var(--muted);font-size:13px}
+#membersPanel small,#membersPanel p{display:block;overflow-wrap:anywhere;font-size:12.5px;color:var(--muted);line-height:1.5;margin:2px 0}
+#membersPanel #directoryStatus{margin:4px var(--pad) 0;font-size:12.5px;color:var(--muted)}
+#membersPanel #memberSearch{margin:12px var(--pad) 10px;padding:9px 14px;border:0;border-radius:10px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--rule);font:inherit;font-size:14px;color:inherit;min-width:0}
+#membersPanel #memberSearch::placeholder{color:var(--muted)}
+#membersPanel #directoryRows{overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px var(--pad) 22px}
+#membersPanel section{margin:14px 0 0}
+#membersPanel section:first-child{margin-top:4px}
+#membersPanel h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 6px 7px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+#membersPanel h3 span{font-weight:500;color:var(--muted);font-size:12px}
+#membersPanel .member-group{background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04),inset 0 0 0 .5px var(--rule)}
 #membersPanel details+details{border-top:1px solid var(--rule)}
-#membersPanel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 4px;min-height:56px;border-radius:10px}
+#membersPanel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;transition:background .14s}
 #membersPanel summary::-webkit-details-marker{display:none}
 #membersPanel summary:hover{background:var(--soft)}
-#membersPanel summary::after{content:'';width:7px;height:7px;flex:none;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 6px}
+#membersPanel summary::after{content:'';width:7px;height:7px;flex:none;border:solid var(--muted);border-width:1.6px 1.6px 0 0;opacity:.6;transform:rotate(45deg);margin:0 2px 0 4px;transition:transform .16s}
 #membersPanel details[open] summary::after{transform:rotate(135deg)}
-#membersPanel summary span{min-width:0;flex:1;font-size:15px;overflow-wrap:anywhere}
-#membersPanel summary small{margin:2px 0 0}
-#membersPanel summary b{display:grid;place-items:center;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--paper);border-radius:11px;width:34px;height:34px;flex:none}
-#membersPanel summary em{font:500 12px/1.6 system-ui;background:var(--tint);color:var(--blue);padding:2px 8px;border-radius:8px}
-#membersPanel article{padding:0 4px 14px 50px}
-#membersPanel article button{padding:8px 12px;border-radius:10px;background:var(--paper);font-size:14px;margin:8px 6px 0 0}
+#membersPanel summary span{min-width:0;flex:1;font-size:14.5px;overflow-wrap:anywhere}
+#membersPanel summary strong{font-weight:600;letter-spacing:-.01em}
+#membersPanel summary small{margin:2px 0 0;font-size:12.5px}
+#membersPanel summary b.avatar{display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--muted);background:var(--paper);border-radius:50%;width:34px;height:34px;flex:none}
+#membersPanel summary b.avatar.is-self{background:var(--tint);color:var(--blue)}
+#membersPanel summary em{font:550 11.5px/1.5 system-ui;background:var(--tint);color:var(--blue);padding:2px 8px;border-radius:999px;flex:none}
+#membersPanel article{padding:0 14px 14px 60px}
+#membersPanel article p{margin:3px 0;font-size:12.5px}
+#membersPanel article button{padding:7px 13px;border-radius:9px;background:var(--paper);font-size:13px;font-weight:550;color:var(--ink);margin:10px 6px 0 0;transition:background .14s}
 #membersPanel article button:hover{background:var(--rule)}
-#membersPanel #memberEmpty{margin:4px var(--pad) 10px}
-@media(max-width:520px){#membersPanel article{padding-left:4px}#membersPanel summary{gap:8px}#membersPanel .heading button{height:40px;width:40px}#membersPanel #memberSearch{font-size:16px}}
+#membersPanel article button.danger{background:var(--danger-bg,#ffece9);color:var(--destructive,#bd2924)}
+#membersPanel article button.danger:hover{filter:brightness(.95)}
+#membersPanel .client-card{padding:12px 14px}
+#membersPanel .client-card p{margin:0 0 4px;color:var(--ink);font-size:13.5px}
+#membersPanel .client-card p.empty-hint{color:var(--muted);font-size:13px}
+#membersPanel .client-card small{margin-top:4px}
+#membersPanel #memberEmpty{margin:8px var(--pad) 10px;text-align:center}
+@media(max-width:520px){#membersPanel article{padding-left:14px}#membersPanel summary{gap:10px;padding:11px 12px}#membersPanel .heading button{height:36px;width:36px}#membersPanel #memberSearch{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){#membersRefresh:disabled svg{animation:memberSpin .9s linear infinite}@keyframes memberSpin{to{transform:rotate(360deg)}}}
 #membersPanel::backdrop{background:#10121852;backdrop-filter:blur(6px)}
+#aboutDialog{width:min(400px,92vw);max-height:min(82dvh,620px);overflow:hidden;padding:0;border:0;border-radius:24px;color:var(--ink);background:var(--paper,#f5f5f7);box-shadow:0 24px 80px rgba(0,0,0,.22),inset 0 0 0 .5px var(--rule);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+#aboutDialog[open]{display:flex;flex-direction:column}
+#aboutDialog::backdrop{background:#10121848;backdrop-filter:blur(10px)}
+#aboutDialog .about-view{display:flex;flex-direction:column;min-height:0;flex:1}
+#aboutDialog .about-view[hidden]{display:none}
+#aboutDialog .about-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0;min-height:44px;flex:none}
+#aboutDialog .about-topbar h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.015em}
+#aboutDialog .about-back{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:6px 8px;margin-left:-8px;border-radius:8px;color:var(--blue,#007aff);font:550 14px/1 system-ui;cursor:pointer}
+#aboutDialog .about-back:hover{background:var(--soft)}
+#aboutDialog .about-x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--panel);box-shadow:inset 0 0 0 .5px var(--rule);cursor:pointer;border:0;transition:background .15s,color .15s;margin-left:auto}
+#aboutDialog .about-x:hover{color:var(--ink);background:var(--soft)}
+#aboutDialog .about-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 24px 20px;flex:none}
+#aboutDialog .about-hero img{width:68px;height:68px;border-radius:17px;box-shadow:0 10px 26px rgba(255,145,56,.28),0 1px 3px rgba(0,0,0,.08)}
+#aboutDialog .about-hero h2{margin:14px 0 0;font-size:22px;font-weight:700;letter-spacing:-.025em;outline:none}
+#aboutDialog .about-version-pill{display:inline-flex;align-items:center;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 .5px var(--rule);color:var(--muted);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#aboutDialog .about-hero p{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--ink);opacity:.82}
+#aboutDialog .about-menu{margin:0 20px 18px;background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04),inset 0 0 0 .5px var(--rule);flex:none}
+#aboutDialog .about-menu :is(a,button){display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border:0;background:transparent;color:var(--ink);text-decoration:none;font:550 14px/1.35 inherit;cursor:pointer;text-align:left;transition:background .14s;box-sizing:border-box}
+#aboutDialog .about-menu :is(a,button)+:is(a,button){border-top:1px solid var(--rule)}
+#aboutDialog .about-menu :is(a,button):hover{background:var(--soft)}
+#aboutDialog .about-menu .menu-lead{display:inline-flex;align-items:center;gap:10px}
+#aboutDialog .about-menu .menu-icon{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--paper);color:var(--ink);flex:none}
+#aboutDialog .about-menu .menu-icon.accent{background:#fff1e4;color:#d9660a}
+[data-theme=dark] #aboutDialog .about-menu .menu-icon.accent{background:#472b14;color:#ffa75a}
+#aboutDialog .about-menu .menu-trail{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:450;color:var(--muted)}
+#aboutDialog .about-foot{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 20px;opacity:.75;flex:none}
+#aboutDialog .release-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 20px 22px;display:flex;flex-direction:column;gap:12px}
+#aboutDialog .release-card{flex:none;background:var(--panel);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.04),inset 0 0 0 .5px var(--rule)}
+#aboutDialog .release-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+#aboutDialog .release-card-head strong{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+#aboutDialog .release-card-head span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#aboutDialog .release-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);line-height:1.55}
+#aboutDialog .release-card li{position:relative;padding-left:13px}
+#aboutDialog .release-card li::before{content:"";position:absolute;left:1px;top:7px;width:5px;height:5px;border-radius:50%;background:#ff9138;opacity:.85}
+#quickLinkAgent{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:0;background:var(--tint);color:var(--blue);font-size:12.5px;font-weight:550;cursor:pointer;white-space:nowrap}
+#quickLinkAgent:hover{filter:brightness(.95)}
+#editionBtn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;border:0;background:var(--soft);font:inherit;font-size:12.5px;font-weight:550;color:var(--ink);cursor:pointer;transition:background .15s}
+#editionBtn:hover{background:var(--rule)}
+#editionBtn svg{opacity:.65;flex:none}
+header h1.mark{cursor:pointer;border-radius:10px;padding:4px 8px 4px 4px;margin-left:-4px;transition:background .15s}
+header h1.mark:hover{background:var(--soft)}
 </style>
 <style>
 body[data-opening-review]{background:var(--bg-island,#f5f5f7)}
@@ -821,6 +875,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </section>
 <section>
 <button id="feedbackOpen" aria-haspopup="dialog"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3ZM7 9h9m-9 4h5"/></svg><span>意见反馈</span></button>
+<button id="aboutOpen" aria-haspopup="dialog"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg><span>关于 CutNote</span></button>
 <button id="refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span>检查更新</span></button>
 </section>
 <section id="languageTools"></section>
@@ -869,7 +924,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </div>
 <section id="recentPanel" aria-labelledby="recentTitle">
 <div class="library-tools" hidden>
-<div class="library-heading"><h2 id="recentTitle">最近审片</h2><button id="progressExport" aria-haspopup="dialog" hidden>导出进度</button></div>
+<div class="library-heading"><h2 id="recentTitle">最近审片</h2><button id="quickLinkAgent" type="button" hidden>合并本机 Agent 审片</button><button id="progressExport" aria-haspopup="dialog" hidden>导出进度</button></div>
 <input type="search" id="librarySearch" aria-label="搜索片名或分组" placeholder="搜索片名或分组" autocomplete="off">
 <span class="libraryScopeWrap"><select id="libraryScope" aria-label="按分组筛选"></select></span>
 </div>
@@ -909,8 +964,44 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <div><button type="button" id="groupCancel">取消</button><button type="submit" id="groupSave">保存</button></div>
 </form>
 </dialog>
-<footer id="about" hidden><span class="about-meta"><span id="edition"></span><span id="editionMode"> · 企业内测版</span><span class="about-dot">·</span><span>@沉默者之二</span></span><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导入项目备份</button></footer>
+<footer id="about" hidden><span class="about-meta"><button id="editionBtn" type="button" title="查看关于与更新说明">关于 CutNote<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><span class="about-dot">·</span><span id="edition"></span><span id="editionMode"> · 企业内测版</span><span class="about-dot">·</span><span>@沉默者之二</span></span><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导入项目备份</button></footer>
 </main>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+<div class="about-view" id="aboutMainView">
+<div class="about-topbar">
+<button class="about-x" id="aboutClose" type="button" aria-label="关闭" title="关闭"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+</div>
+<div class="about-hero">
+<img width="68" height="68" alt="" src="./icon192.png">
+<h2 id="aboutTitle" tabindex="-1" autofocus>CutNote</h2>
+<span class="about-version-pill" id="aboutVersion">v2.1.0</span>
+<p id="aboutSubtitle">AI 时代，改视频，就用 CutNote。</p>
+</div>
+<div class="about-menu">
+<button type="button" id="aboutShowReleases">
+<span class="menu-lead"><span class="menu-icon accent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></span>版本更新说明</span>
+<span class="menu-trail"><span id="aboutReleaseTag">v2.1.0</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+</button>
+<a href="https://cutnote-studio.pages.dev/" target="_blank" rel="noopener noreferrer">
+<span class="menu-lead"><span class="menu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg></span>官方网站</span>
+<span class="menu-trail">cutnote-studio.pages.dev ↗</span>
+</a>
+<a href="https://github.com/chenmozhe008/cutnote-personal/issues" target="_blank" rel="noopener noreferrer">
+<span class="menu-lead"><span class="menu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>问题反馈与建议</span>
+<span class="menu-trail">GitHub Issues ↗</span>
+</a>
+</div>
+<div class="about-foot">© CutNote · @沉默者之二</div>
+</div>
+<div class="about-view" id="aboutReleasesView" hidden>
+<div class="about-topbar">
+<button class="about-back" id="aboutBack" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>返回</button>
+<h3>版本更新说明</h3>
+<button class="about-x" id="aboutReleasesClose" type="button" aria-label="关闭" title="关闭"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+</div>
+<div class="release-scroll" id="aboutReleases"></div>
+</div>
+</dialog>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
 <header><strong id="feedbackTitle" tabindex="-1" autofocus>内测意见反馈</strong><button id="feedbackClose" aria-label="关闭">×</button></header>
 <p>CutNote 正在内测打磨中。使用中遇到报错、卡顿，或觉得哪里不够顺手，都欢迎随时告诉我——你的每一条建议都会直接用来把工具做得更好用。</p>

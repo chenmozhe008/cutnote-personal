@@ -15,7 +15,7 @@
 :root{color-scheme:light;--paper:#f5f5f7;--panel:#fff;--ink:#1d1d1f;--muted:#65666c;--rule:#10183015;--blue:#0066cf;--tint:#eaf3ff;--soft:#80808910;--wash:#e5f0ff;--shade:0 1px 3px #142c5307,0 12px 42px #142c5306}
 :root[data-theme=dark]{color-scheme:dark;--paper:#161617;--panel:#232325;--ink:#fafafa;--muted:#b0b0b7;--rule:#ffffff1a;--blue:#68b1ff;--tint:#213a55;--soft:#ffffff0d;--wash:#203757}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:900px;padding:clamp(24px,6vh,74px) 32px 36px;margin:auto}
+main{max-width:960px;padding:clamp(24px,4vh,52px) 32px 36px;margin:auto}
 header,.mark,nav,nav button,#open,.row,.recent,.round,.heading,footer{display:flex;align-items:center}
 header,.heading,footer{justify-content:space-between}
 .mark{font-weight:660;font-size:24px;letter-spacing:-.9px;gap:10px;margin:0}
@@ -33,7 +33,7 @@ nav button[data-update],nav button[data-update] svg{color:var(--blue)}
 #settingsNote{text-align:right;font-size:14px;color:var(--muted);margin:6px 8px -8px}
 #settingsNote:empty,#hint:empty,#msg:empty,#recent:empty{display:none}
 #panel,#recent{background:var(--panel);border-radius:26px;box-shadow:var(--shade)}
-#panel{margin:30px 0 36px}
+#panel{margin:22px 0 36px}
 #drop{position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:300px;padding:42px 48px;isolation:isolate;border-radius:26px 26px 0 0;background:radial-gradient(ellipse 58% 115% at 85% 55%,var(--wash),transparent)}
 #drop.over{outline:2px solid var(--blue);background:var(--tint)}
 #panel:has(#tools[hidden]) #drop{border-radius:26px}
@@ -45,7 +45,7 @@ nav button[data-update],nav button[data-update] svg{color:var(--blue)}
 #open:hover{background:#0060cc}
 #msg,#hint{color:var(--muted);font-size:14px;margin:0;overflow-wrap:anywhere}
 #msg{max-width:50%;margin-top:14px}
-#tools{border-top:1px solid var(--rule);display:flex;padding:14px}
+#tools{border-top:1px solid var(--rule);display:flex;padding:9px 14px}
 .row{flex:1;gap:14px;padding:12px 20px;text-align:left;border-radius:15px}
 .row .tile,.film{background:var(--tint);color:var(--blue);width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px}
 .row .label{flex:1;font-weight:550}
@@ -57,9 +57,9 @@ h2{font-size:21px;margin:0 0 14px 4px;letter-spacing:-.3px}
 .recent+.recent{border-top:1px solid var(--rule)}
 .recent[aria-busy=true]{background:var(--tint);color:var(--blue)}
 .recent[aria-busy=true]::after{content:'正在打开…';font-size:13px;color:var(--muted)}
-.recent-copy{display:grid;min-width:0;gap:3px;flex:1}
-.recent strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-.recent-copy small{font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums}
+.recent-copy{display:grid;min-width:0;gap:4px;flex:1}
+.recent strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550;letter-spacing:-.1px}
+.recent-copy small{font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
 .recent-copy .pending-sync::before{content:'';display:inline-block;width:6px;height:6px;background:#e29116;border-radius:50%;vertical-align:2px;margin-right:6px}
 .recent small{color:var(--muted)}
 footer{gap:10px;margin:24px 4px;color:var(--muted);font-size:13px;flex-wrap:wrap}
@@ -89,7 +89,7 @@ dialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
 @media(max-width:740px){main{padding:24px 20px}#drop{padding:32px;min-height:248px}.row{padding:12px;gap:10px}#tools{padding:10px}.row small{font-size:12px}#intro h2{font-size:31px}#intro p{font-size:14px}}
 @media(max-width:600px){
 main{padding:16px 16px 30px}.mark{font-size:20px;gap:7px}.mark img{width:31px;height:31px;border-radius:9px}
-nav{gap:2px}nav button{font-size:13px;padding:8px;gap:5px}#refresh svg,#sharedLibrary,#workspaceOpen,#assistantNav{display:none}
+nav{gap:2px}nav button{font-size:13px;padding:8px;gap:5px}
 #panel{margin:18px 0 26px}#drop{align-items:center;padding:18px 16px 27px;text-align:center;background:radial-gradient(ellipse 90% 75% at 50% 26%,var(--wash),transparent)}
 #hero{position:relative;right:auto;width:min(62%,222px);margin-bottom:6px}
 #intro h2{font-size:26px;margin-bottom:6px}#intro p{margin-bottom:18px}
@@ -98,10 +98,10 @@ nav{gap:2px}nav button{font-size:13px;padding:8px;gap:5px}#refresh svg,#sharedLi
 .recent{padding:14px;gap:10px}.recent strong{font-size:15px}h2{font-size:19px;margin-bottom:10px}
 footer{font-size:12px}#settingsNote{margin-right:4px}
 }
-@media(max-width:400px){#tips svg{display:none}.mark{font-size:18px}nav button{padding:6px}}
+@media(max-width:400px){.mark{font-size:18px}nav button{padding:6px}}
 @media(max-width:350px){nav button{font-size:12px;padding:4px}.mark img{width:26px;height:26px}}
 .mark{white-space:nowrap}
-@media(max-width:450px){.mark{font-size:17px;gap:5px;letter-spacing:-.6px}.mark img{width:26px;height:26px}nav button{padding-inline:4px}#tips svg{display:none}}
+@media(max-width:450px){.mark{font-size:17px;gap:5px;letter-spacing:-.6px}.mark img{width:26px;height:26px}nav button{padding-inline:4px}}
 @media(max-width:355px){.mark{font-size:15px}.mark img{width:22px;height:22px}main{padding-inline:10px}}
 body:has(#recentPanel:not([hidden])) #drop{min-height:192px;padding-block:30px}
 body:has(#recentPanel:not([hidden])) #hero{max-height:82%}
@@ -117,41 +117,42 @@ body:has(#recentPanel:not([hidden])) #panel{margin-bottom:24px}
 #progressDialog h2,#progressDialog p{margin:0}
 #progressDialog :is(p,small){font-size:14px;color:var(--muted);line-height:1.6}
 #progressRows{overflow:auto;border-block:1px solid var(--rule)}
-#progressRows label{display:flex;align-items:center;gap:12px;padding:13px 8px;cursor:pointer;overflow-wrap:anywhere}
+#progressRows label{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;overflow-wrap:anywhere}
 #progressRows label:has(:checked){background:var(--tint)}
 #progressRows label+label{border-top:1px solid var(--rule)}
-#progressRows input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
 #progressRows small{display:block;margin-top:3px}
-#progressDialog .actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+#progressDialog .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px}
 #progressDialog button{padding:0 14px;min-height:44px;font-size:15px;border-radius:12px}
 #progressSave{background:#076ee6;color:white}
 #progressSave:disabled{opacity:.45;cursor:default}
 .library-tools input,.library-tools select,#groupEditor :is(input,select){min-width:0;font:inherit;font-size:14px;color:inherit;border:1px solid var(--rule);border-radius:11px;background-color:var(--panel);padding:0 12px;min-height:40px}
 #librarySearch{width:200px}
-.library-tools :is(input,select):focus,#groupEditor :is(input,select):focus{outline:3px solid var(--wash);border-color:var(--blue)}
+.library-tools :is(input,select):focus-visible,#groupEditor :is(input,select):focus-visible,#workspace select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .libraryScopeWrap{position:relative;display:inline-grid;min-width:0;max-width:180px}
-.libraryScopeWrap::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-#libraryScope{appearance:none;-webkit-appearance:none;max-width:100%;width:100%;padding-inline:14px 40px;text-overflow:ellipsis}
-@media(max-width:600px){.libraryScopeWrap{width:100%;justify-self:end}.libraryScopeWrap::after{right:13px}#libraryScope{padding-inline:10px 32px}}
-#progressFilters{display:flex;align-items:center;gap:6px;margin:12px 0}
+#libraryScope{max-width:100%;width:100%}
+@media(max-width:600px){.libraryScopeWrap{width:100%;justify-self:end}}
+#progressFilters{display:flex;align-items:center}
 #progressFilters button,.group-edit{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);font-weight:500;border-radius:10px}
-#progressFilters button{padding:7px 13px;min-height:36px}
 #progressFilters span{font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
 #progressFilters button:hover,.group-edit:hover,#groupCancel:hover{background:var(--soft)}
-#progressFilters button[aria-pressed=true]{color:var(--blue);background:var(--tint)}
 .film-row{display:flex;align-items:center}
 .film-row+.film-row{border-top:1px solid var(--rule)}
 .film-row .recent{flex:1;min-width:0}
 .group-edit{max-width:31%;padding:10px 12px;margin-right:12px;min-height:44px;color:var(--blue)}
 .group-edit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#groupEditor h2{margin:0 0 14px}
-#groupProject{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-weight:550}
+#groupEditor{width:min(380px,92vw);padding:24px 22px 22px}
+#groupEditor h2{margin:0;font-size:19px;line-height:1.35;font-weight:650}
+#groupEditor :is(h2,#groupProject){text-align:center}
+#groupHeading:focus{outline:none}
+#groupProject{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:14px;font-weight:450;color:var(--muted);margin:6px 0 20px}
 #groupEditor p,#noProjects{color:var(--muted);font-size:14px}
-#groupEditor p{margin:6px 0 10px}
+#groupEditor p{margin:9px 0 0;text-align:center;font-size:13px;line-height:1.5;text-wrap:pretty}
+#groupEditor #groupError{color:var(--destructive)}
 #groupEditor p:empty{display:none}
-#groupEditor :is(select,input){width:100%;margin:6px 0;min-height:44px;background:var(--paper);font-size:16px}
-#groupForm div{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
-#groupForm button{padding:10px 20px;border-radius:12px;font-size:15px;min-height:44px}
+#groupEditor :is(select,input){display:block;width:100%;min-height:46px;background-color:var(--paper);font-size:16px;border-radius:12px}
+#groupName{margin-top:10px}
+#groupForm div{display:flex;gap:10px;margin-top:22px}
+#groupForm button{flex:1;padding:9px 14px;border-radius:13px;font-size:15px;font-weight:550;min-height:44px}
 #groupSave{color:white;background:#076ee6}
 #noProjects{text-align:center;background:var(--panel);padding:20px;border-radius:16px}
 #resetLibrary{color:var(--blue);padding:10px}
@@ -163,50 +164,131 @@ body:has(#recentPanel:not([hidden])) #panel{margin-bottom:24px}
  .library-tools{display:grid;grid-template-columns:1fr minmax(100px,42%);gap:8px}
  #libraryScope{width:100%;justify-self:end}
  #librarySearch{grid-row:2;grid-column:1/-1;width:100%;font-size:16px}
- #progressFilters{margin:9px 0;gap:1px;justify-content:space-between;flex-wrap:wrap}
- #progressFilters button{font-size:13px;gap:4px;padding-inline:9px;min-height:44px}
+ #progressFilters button{font-size:13px}
  #progressFilters span{font-size:12px}
  .group-edit{margin-right:5px;font-size:13px;gap:5px;padding-inline:8px}
  .film-row .recent{padding-right:3px}
  .film-row .film{display:none}
  .library-tools select,.library-tools input{min-height:44px}
 }
-@media (max-width:370px){#progressFilters button{padding-inline:4px}}
-#snapshotShelf{width:min(580px,94vw);text-align:left}
-#sharedLibrary,#snapshotShelf button{color:var(--blue);min-height:42px}
-#snapshotShelf .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#snapshotShelf h2{margin:0 auto 0 0;font-size:20px}
-#snapshotShelf p,#snapshotShelf small{font-size:14px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
-#snapshotShelf article{border-top:1px solid var(--rule);padding:12px 0;display:flex;align-items:center;gap:10px}
+:is(#snapshotShelf,#workspace){
+ --inset:clamp(18px,4vw,26px);width:min(500px,calc(100vw - 28px));padding:0 var(--inset) var(--inset);
+ max-height:min(86dvh,860px);text-align:left;overscroll-behavior:contain;scroll-padding:80px 0
+}
+.panelHead{display:flex;align-items:center;justify-content:space-between;background:var(--panel);position:sticky;top:0;z-index:2;padding:20px 0 14px}
+.panelHead h2{font-size:20px;margin:0}
+.panelHead h2:focus,#guideTitle:focus,#feedbackTitle:focus{outline:none}
+#workspace button.panelClose,#snapshotShelf .panelClose{position:relative;flex:none;width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;color:var(--muted);background:var(--control)}
+.panelClose::before,.panelClose::after{content:'';position:absolute;inset:0;margin:auto;background:currentColor;width:15px;height:2px;border-radius:2px;transform:rotate(45deg)}
+.panelClose::after{transform:rotate(-45deg)}
+:is(#snapshotShelf,#workspace) :is(p,small){display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.55;margin:4px 0;overflow-wrap:anywhere}
+:is(#snapshotShelf,#workspace) summary,#quickStart summary{cursor:pointer;display:flex;align-items:center;gap:14px;list-style:none;padding:12px 0;font-size:14px}
+:is(#snapshotShelf,#workspace,#quickStart) summary::-webkit-details-marker{display:none}
+:is(#snapshotShelf,#workspace,#quickStart) summary::after,#snapshotShelf:not(.browsing) .sourceChoices button::after{
+ content:'';width:7px;height:7px;flex:none;margin:0 5px 0 auto;color:var(--muted);border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(-45deg)
+}
+:is(#snapshotShelf,#workspace,#quickStart) details[open]>summary::after{transform:rotate(45deg)}
+#snapshotShelf button,#workspace button,#workspace input:not([type=checkbox]),#workspace select,#shelfSearch{
+ font:inherit;font-size:14px;color:inherit;background:var(--control);padding:9px 14px;min-width:0;min-height:40px;border-radius:12px;border:0
+}
+:is(#workspace,#snapshotShelf) button{font-weight:500}
+:is(#workspace,#snapshotShelf) button:disabled{opacity:.5;cursor:default}
+:is(#workspace,#snapshotShelf,#guide,#agentSetup) :is(button,summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#snapshotShelf:not(.browsing) .sourceChoices{border-radius:16px;background:var(--soft);padding:0 14px}
+#snapshotShelf:not(.browsing) .sourceChoices button{display:flex;align-items:center;text-align:left;gap:13px;padding:16px 0;width:100%;background:none;font-size:16px;font-weight:560}
+#snapshotShelf:not(.browsing) #shelfFolder:not([hidden])+#shelfFiles{border-top:1px solid var(--rule);border-radius:0 0 12px 12px}
+#snapshotShelf .sourceChoices small{margin:3px 0 0}
+#snapshotShelf .sourceChoices svg{width:42px;height:42px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;padding:10px;color:var(--blue);background:var(--tint);border-radius:12px}
+#snapshotShelf.browsing .sourceChoices{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#snapshotShelf.browsing .sourceChoices :is(svg,small){display:none}
+#snapshotShelf.browsing .sourceChoices button{padding-inline:10px}
+#shelfRefresh{margin-left:auto}
+#shelfStatus:empty{display:none}
+#snapshotShelf .shelfHint{margin:18px 0 0}
+#snapshotShelf summary{color:var(--blue);padding-bottom:0}
+#snapshotShelf article{border-bottom:1px solid var(--rule);padding:12px 0;display:flex;align-items:center;gap:10px}
 #snapshotShelf article div{flex:1;min-width:0;overflow-wrap:anywhere}
-#snapshotShelf small{display:block}
-#snapshotShelf button:disabled{opacity:.5}
-#snapshotShelf input[type=search]{background:var(--soft);padding:10px 12px;font:inherit;border:0;border-radius:10px;width:100%;color:inherit}
-#workspaceOpen{color:var(--blue);min-height:40px}
-#workspace{width:min(750px,94vw);padding:clamp(14px,3vw,26px);text-align:left}
-#workspace :is(p,small){display:block;color:var(--muted);font-size:14px;line-height:1.55;margin:5px 0}
-#workspace h2{font-size:21px;margin:0}
-#workspace h3{margin:12px 0 6px;font-size:17px;overflow-wrap:anywhere}
-#workspace button,#workspace input,#workspace select{font:inherit;color:inherit;background:var(--paper);padding:9px 12px;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--rule)}
-#workspace button{font-size:14px}
-#workspace button.primary{background:#086be3;color:#fff}
-#workspace button:disabled{opacity:.55}
-#workspace .wsbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
-#workspace .wsbar h2{margin-right:auto}
-#workspace .wsrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 0;border:none;border-radius:0;border-top:1px solid var(--rule);background:transparent}
+#snapshotShelf article button{color:var(--blue);background:var(--tint);max-width:38%}
+#shelfSearch{width:100%;margin:14px 0 6px}
+#workspace{width:min(626px,calc(100vw - 28px))}
+#workspace:has(.wsEmpty):not(:has(.wsTabs)){width:min(438px,calc(100vw - 28px))}
+#workspace h3{margin:0 0 6px;font-size:17px;overflow-wrap:anywhere}
+#workspace .wsEmpty{text-align:center;padding:10px 0 18px}
+#workspace .wsEmpty svg{display:block;margin:0 auto 16px;width:54px;height:54px;padding:13px;color:var(--blue);background:var(--tint);border-radius:16px}
+#workspace .wsEmpty button{margin-top:15px;padding-inline:22px;min-height:44px;border-radius:22px}
+#workspace .wsbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#workspace .wsTools{justify-content:space-between;margin-bottom:12px;gap:14px}
+.wsTabs{display:flex;flex-wrap:wrap;gap:2px;background:var(--control);border-radius:12px;padding:3px;max-width:100%}
+#workspace .wsTabs button{flex:1 0 auto;min-height:34px;background:none;color:var(--muted);padding:6px 11px;border-radius:9px;font-size:13px}
+#workspace .wsTabs [aria-pressed=true]{background:var(--segment);color:var(--ink);box-shadow:0 1px 4px #0002}
+#workspace .wsrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px;background:var(--soft);border-radius:14px;margin-top:10px}
+#workspace label.wsrow{cursor:pointer}
+#workspace label.wsrow:has(:checked){background:var(--tint)}
+#workspace label.wsrow:has(:disabled){cursor:default}
 #workspace .wsrow span{min-width:0;overflow-wrap:anywhere;flex:1}
-#workspace .wsrow strong{font-size:16px}
-#workspace .wsrow b{color:var(--blue);font-weight:500}
-#workspace .wsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));gap:12px}
-#workspace label{display:grid;gap:4px;min-width:0;font-size:14px}
-#workspace details{padding:12px 0;border-bottom:1px solid var(--rule)}
-#workspace summary{cursor:pointer;color:var(--blue)}
-#workspace [role=status]:not(:empty),#workspace .overview{padding:12px;background:var(--tint);color:var(--blue);border-radius:12px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
-@media(max-width:520px){header:has(#workspaceOpen){flex-wrap:wrap;gap:4px}#utilities:has(#workspaceOpen){flex-wrap:wrap}}
+#workspace .wsrow strong{display:block;font-size:15px;font-weight:560}
+#workspace .wsrow small:last-child{margin-bottom:0}
+#workspace .wsrow b{font-weight:500;max-width:30%;overflow-wrap:anywhere}
+#workspace .wsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+#workspace label{display:grid;gap:6px;min-width:0;font-size:14px}
+#workspace :is(input:not([type=checkbox]),select){width:100%;border:1px solid var(--rule);background-color:var(--paper);min-height:44px}
+#workspace details,.wsBackup,#quickStart details{border-top:1px solid var(--rule);margin-top:12px}
+#workspace .wsBackup{padding-top:14px}
+#workspace .wsEmpty+.wsBackup{justify-content:center;margin:0;padding-top:10px}
+#workspace .wsActions{position:sticky;bottom:calc(-1 * var(--inset));background:var(--panel);padding:14px 0;margin:10px 0 calc(-1 * var(--inset));border-top:1px solid var(--rule)}
+#workspace .wsActions button:last-child:not(:first-child){margin-left:auto}
+#workspace [role=status]:not(:empty){padding:10px 14px;background:var(--tint);color:var(--blue);border-radius:12px;margin:0 0 14px;font-size:14px;overflow-wrap:anywhere}
+#quickStart details{margin:0}
+#quickStart summary{font-weight:550;font-size:15px;padding:14px 0}
+#quickStart details[open]{padding-bottom:16px}
+#quickStart details[open] summary{padding-bottom:4px}
+@media(hover:hover){
+ :is(#workspace,#snapshotShelf) button:enabled:hover{filter:brightness(.96);box-shadow:inset 0 0 0 40px var(--soft)}
+ #workspace label.wsrow:not(:has(:disabled)):hover{box-shadow:inset 0 0 0 1px var(--rule)}
+}
+@media(max-width:585px){
+ #workspace .wsTabs{width:100%}
+ #workspace .wsTabs button{padding-inline:6px;min-height:38px}
+  #workspace .wsActions button{padding:9px 11px}
+ #workspace :is(input:not([type=checkbox]),select),#shelfSearch{font-size:16px}
+}
+@media(max-width:445px){#workspace .wsgrid{grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0}
+ #workspace details{margin-top:6px}
+ #workspace summary{padding:10px 0}
+ #workspace:has([data-view=edit]){max-height:calc(100dvh - 32px)}
+ #workspace .panelHead{padding:14px 0}
+ #workspace .wsActions{padding:12px 0}}
+#workspace :is(input:not([type=checkbox]),select):focus,#shelfSearch:focus,#groupEditor :is(input,select):focus{
+ outline:2px solid color-mix(in srgb,var(--blue) 48%,transparent);outline-offset:1px;border-color:transparent
+}
+#workspace .wsActions{z-index:1}
+#workspace .wsConflict{margin-bottom:14px}
+#workspace [data-view=login] input{flex:1 1 170px}
+#workspace .wsgrid input:invalid{border-color:var(--destructive)}
+#workspace [data-view=edit] .wsActions{flex-wrap:wrap}
+#workspace button.primary:disabled{cursor:default}
+#workspace .wsrow:has(:checked) small{color:var(--ink)}
+#workspace .wsTools .primary{margin-left:auto}
+#workspace .wsrow b::after{content:"";display:inline-block;width:6px;height:6px;transform:rotate(-45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin:0 3px 1px 7px}
+#workspace .wsrow b{color:var(--muted);font-size:13px}
+#workspace .wsrow:has(b) span>strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#workspace .wsActions small{margin:0 auto}
+#workspace .wsActions small+button{margin-left:0}
+#workspace .wsActions button:first-child:not(:only-child){background:transparent;color:var(--blue)}
+#workspace [data-view=edit]>h3{font-size:16px}
+#workspace .wsBackup{gap:14px}
+#workspace .wsBackup button{background:var(--control);color:inherit;padding-inline:14px}
+#workspace .wsEmpty+.wsBackup button{background:none;color:var(--blue)}
+#workspace .wsTabs{min-width:0}
+#workspace .wsTabs button:focus-visible{outline-offset:-2px}
+#workspace .wsrow, #workspace .wsgrid input{scroll-margin-block:8px}
+@media(max-width:370px){#workspace .wsActions{gap:4px}#workspace .wsActions button{padding-inline:8px}}
+@media(pointer:coarse){#workspace button.panelClose,#snapshotShelf .panelClose{width:40px;height:40px}}
+
 /* LIBRARY */
 :root:not([data-theme=dark]) {
-  --paper:#faf9f6;--ink:#20201f;--muted:#62615e;--rule:#e6e3dd;
-  --blue:#a9430a;--tint:#fff0e1;--wash:#ffead0;--soft:#7668570e;
+  --paper:#f5f5f7;--ink:#1d1d1f;--muted:#626269;--rule:#17172519;
+  --blue:#a9430a;--tint:#fff1e4;--wash:#ffead0;--soft:#76768010;
 }
 :root[data-theme=dark] {--blue:#ffb771;--tint:#462d1b;--wash:#412b21}
 #open,#confirmInstall,#progressSave,#groupSave,#workspace button.primary {
@@ -214,8 +296,8 @@ body:has(#recentPanel:not([hidden])) #panel{margin-bottom:24px}
 }
 #open:hover,#confirmInstall:hover,#progressSave:hover,#groupSave:hover,#workspace button.primary:hover {background:#ffa451}
 #hero {filter:drop-shadow(0 12px 14px #6c351417)}
-#hero #sky stop:first-child {stop-color:#ffa352}
-#hero #sky stop:nth-child(2) {stop-color:#ffdb9f}
+#hero #sky stop:first-child {stop-color:#fa8051}
+#hero #sky stop:nth-child(2) {stop-color:#ffcf88}
 #hero #ridge stop:first-child {stop-color:#ee946b}
 #hero #ridge stop:last-child {stop-color:#a95442}
 #hero #near stop:first-child {stop-color:#793d39}
@@ -225,28 +307,192 @@ body:has(#recentPanel:not([hidden])) #panel{margin-bottom:24px}
 #hero path[fill="#87bdf6"] {fill:#ffb779}
 #hero path[fill="#205baf"] {fill:#a75b48}
 #hero circle[fill="#072e69"] {fill:#381f26}
-#recent .film {background:var(--soft);color:var(--muted)}
-@media(max-width:520px){
-  header{flex-wrap:wrap;gap:6px}
-  #utilities{flex-wrap:wrap;gap:4px}
-  #utilities button{min-height:40px;padding-inline:7px}
+
+
+
+/* Library layout and selection. Keep the filters and actions together when they fit. */
+:root{--destructive:#bd2924;--danger-bg:#ffece9;--segment:#fff;--control:#76768016;--mark:#bd4d05}
+:root[data-theme=dark]{--destructive:#ff9189;--danger-bg:#572625;--segment:#444448;--control:#ffffff12;--mark:#b64906}
+main>header{gap:12px}
+#utilities{position:relative;gap:6px;flex-wrap:nowrap}
+#utilities>button{color:var(--ink);white-space:nowrap;min-height:44px}
+#utilities>button svg{color:var(--ink)}
+#utilities #utilityToggle{justify-content:center;width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;background:var(--control);position:relative}
+#utilityToggle[aria-expanded=true],#utilities #utilityToggle:hover{box-shadow:inset 0 0 0 1px var(--rule)}
+#utilities:has([data-update]) #utilityToggle::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;top:1px;right:2px;background:#ff9138;box-shadow:0 0 0 2px var(--paper)}
+#utilityMenu{
+ position:absolute;z-index:9;right:0;top:calc(100% + 8px);width:min(230px,calc(100vw - 32px));
+ max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain;
+ padding:6px;border-radius:18px;background:var(--panel);box-shadow:0 12px 42px #0b101a22,0 2px 6px #0001,0 0 0 1px var(--rule)
 }
+#utilityMenu section:not(:has(button:not([hidden]))){display:none}
+#utilityMenu section:has(button:not([hidden]))~section{border-top:1px solid var(--rule);margin-top:5px;padding-top:5px}
+#utilityMenu button{display:flex;align-items:center;width:100%;min-height:39px;gap:12px;padding:8px 12px;border-radius:11px;font-size:14px;color:var(--ink);text-align:left;font-weight:450}
+#utilityMenu button svg{width:19px;height:19px;color:var(--muted)}
+#utilityMenu button:is(:hover,:focus-visible){background:var(--control);outline-offset:-2px}
+#utilityMenu button[data-update],#utilityMenu button[data-update] svg{color:var(--blue)}
+@media(pointer:coarse),(max-width:600px){#utilityMenu button{min-height:44px;font-size:15px}}
+@media(max-width:600px){
+ main>header{flex-wrap:nowrap;gap:4px}
+ #utilities{gap:2px}
+ #utilities>button{padding-inline:6px}
+ #utilities #utilityToggle{width:42px;height:42px;min-height:42px;margin-left:4px}
+}
+@media(max-width:820px){
+ #utilities>button:not(#utilityToggle){width:42px;justify-content:center}
+ #utilities>button>span{display:none}
+ #utilities>button svg{width:21px;height:21px}
+}
+@media(max-width:355px){#utilities>button:not(#utilityToggle){width:35px}}
 
-
-.shelfBar,.shelfSelect{display:flex;align-items:center;gap:10px}
-.shelfBar{flex-wrap:wrap;justify-content:flex-end;margin:10px 0;font-size:14px}
+.mark{flex:none}
+@media(max-width:430px){
+ .mark{font-size:0;gap:0}
+ .mark::after{content:'CutNote';margin-left:6px;font-size:17px}
+}
+@media(max-width:380px){
+ #utilities:has(#assistantNav:not([hidden]))>button:not(#utilityToggle){width:34px}
+ #utilities{gap:0}
+}
+#tools .row{min-width:0}
+#panel:not(:has(#tools>:not([hidden]))) #drop{border-radius:26px}
+#open{box-shadow:0 1px 2px #b54d061a,inset 0 1px #ffffff38}
+#intro,#actions{max-width:58%}
+#intro p{line-height:1.55;text-wrap:pretty}
+#recentPanel{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#recentPanel>*{min-width:0}
+#recentPanel>:is(.library-tools,.shelfStatus,#recent,#noProjects,#recent+.shelfBar){flex-basis:100%}
+#librarySearch{padding-left:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%2385858c' fill='none' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");background-size:18px;background-repeat:no-repeat;background-position:11px center}
+#progressFilters{background:var(--control);padding:3px;border-radius:12px;gap:2px;margin:0}
+#progressFilters button{justify-content:center;min-height:31px;padding:5px 13px;border-radius:9px}
+#progressFilters button[aria-pressed=true]{background:var(--segment);color:var(--ink);box-shadow:0 1px 4px #0002,0 0 0 .5px #0000000c}
+#progressFilters button[aria-pressed=true] span{color:var(--blue)}
+#recent .film{color:var(--blue);background:var(--tint);border-radius:12px}
+.film-row:has(.recent:focus-visible){outline:2px solid var(--blue);outline-offset:-3px;border-radius:16px}
+.recent:focus-visible{outline:none}
+.shelfBar,.shelfSelect{display:flex;align-items:center;gap:6px}
+.shelfBar{flex-wrap:wrap;justify-content:flex-end;margin-left:auto;font-size:14px}
 .shelfBar strong{margin-right:auto}
-.shelfBar button{font:inherit;padding:8px 10px;min-height:38px;border:0;border-radius:10px;color:var(--ink);background:var(--soft,#efede8);cursor:pointer}
-.shelfBar button:hover{background:var(--tint,#fff0df)}
-.shelfBar button:disabled{opacity:.5;cursor:default}
-.shelfBar button.shelfDanger{color:#b3261e;background:#fff0ed}
-.shelfSelect{cursor:pointer;border-top:1px solid var(--rule,#edeae6)}
-.shelfSelect>input{width:20px;height:20px;flex:none;accent-color:#b4490c;margin:0 0 0 6px}
+.shelfBar>span{color:var(--muted);font-size:13px}
+.shelfBar button{font-weight:500;padding:7px 12px;min-height:37px;border-radius:11px;background:var(--control)}
+.shelfBar button:enabled:hover{background:var(--tint);color:var(--blue)}
+.shelfBar button:disabled{opacity:.48;cursor:default}
+.shelfBar button.shelfDanger{color:var(--destructive);background:var(--danger-bg);font-weight:600}
+.shelfBar button.shelfDanger:enabled:hover{color:white;background:#c92f29}
+.shelfSelect{cursor:pointer;padding-inline:22px 0;gap:14px}
+.shelfSelect+.shelfSelect{border-top:1px solid var(--rule)}
+.shelfSelect .recent{padding-left:0}
 .shelfSelect>:last-child{flex:1;min-width:0;pointer-events:none}
 .shelfSelect button:disabled{opacity:1}
-.shelfStatus:not(:empty){font-size:14px;padding:8px 0}
-@media(max-width:600px){.shelfBar{gap:6px}.shelfBar button{min-height:44px;padding:8px}}
-
+.shelfSelect:hover{background:var(--soft)}
+.shelfSelect:has(:checked){background:var(--tint)}
+#recent .shelfSelect:has(:checked) .film{background:var(--panel)}
+.shelfSelect:has(input:disabled){cursor:default;background:var(--soft);color:var(--muted)}
+:is(.shelfSelect,#progressRows label,#workspace .wsrow)>input{
+  appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:0 0 auto;
+  width:22px;height:22px;margin:0;border:1.5px solid #92929b;border-radius:50%;
+  color:#fff;background:var(--panel);cursor:pointer
+}
+:is(.shelfSelect,#progressRows label,#workspace .wsrow)>input:checked{background:var(--mark);border-color:transparent}
+:is(.shelfSelect,#progressRows label,#workspace .wsrow)>input:checked::after{
+  content:'';width:5px;height:10px;border:solid currentColor;border-width:0 2.3px 2.3px 0;transform:translateY(-1px) rotate(45deg)
+}
+:is(.shelfSelect,#workspace .wsrow)>input:disabled{opacity:.4;cursor:default}
+:is(.shelfSelect,#progressRows label,#workspace .wsrow)>input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#progressRows label>div{min-width:0}
+/* Reserve space for the chevron inside the control, including long group names. */
+#libraryScope,#groupEditor select,#workspace select{
+ appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%237c7c83' stroke-linecap='round' stroke-linejoin='round' fill='none' stroke-width='1.9'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+ background-position:right 14px center;background-size:16px;background-repeat:no-repeat;
+ padding-inline:14px 42px;min-width:0;text-overflow:ellipsis;cursor:pointer
+}
+#workspace select:disabled{cursor:default}
+@media(max-width:600px){#libraryScope{padding-inline:10px 35px;background-position:right 11px center}}
+@media(forced-colors:active){
+ #libraryScope,#groupEditor select,#workspace select{appearance:auto;background-image:none;padding-right:10px}
+}
+#progressCancel,#groupCancel{background:var(--control)}
+.shelfStatus:empty{display:none}
+.shelfStatus:not(:empty){font-size:14px;padding:4px 2px;color:var(--muted)}
+#recent>p{text-align:center;margin:0;padding:28px 18px;font-size:15px;color:var(--muted)}
+@media(forced-colors:active){
+ :is(.shelfSelect,#progressRows label,#workspace .wsrow)>input{appearance:auto}
+ :is(.shelfSelect,#progressRows label,#workspace .wsrow)>input:checked::after{display:none}
+}
+@media(min-width:761px){
+ .recent-copy{display:block}
+ .recent-copy strong{display:block;margin-bottom:3px}
+ .recent-copy small+small::before{content:"·";margin:0 7px}
+ .recent-copy .pending-sync{color:var(--blue)}
+ .recent-copy small.pending-sync::before{content:"";margin:0 6px 0 10px}
+}
+@media(max-width:760px){
+ main>header{gap:6px}
+ #recentPanel{gap:10px}
+ .library-tools{flex-wrap:wrap}
+ .library-heading{white-space:normal;flex-wrap:wrap;gap:6px 10px}
+ .shelfBar{font-size:13px}
+ .shelfBar button{min-height:40px;padding-inline:10px}
+ #tools{padding:6px}
+}
+@media(max-width:600px){
+ #intro,#actions{max-width:100%}
+ #recentPanel .library-tools{grid-template-columns:minmax(0,1fr) minmax(0,38%)}
+ .library-heading{gap:0 8px}
+ .library-heading h2{font-size:18px}
+ #progressExport{font-size:13px}
+ #progressFilters{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+ #progressFilters button{padding-inline:1px;min-height:40px;gap:3px}
+ :lang(en) #progressFilters{grid-template-columns:repeat(2,1fr)}
+ .shelfBar button{min-height:44px}
+ .shelfSelect{padding-left:16px;gap:12px}
+ .shelfSelect .recent{padding-right:14px}
+ .recent-copy small{font-size:12px}
+ .shelfBar:has(strong,span){width:100%}
+ .shelfBar>span{flex-basis:100%}
+}
+@media(max-width:370px){.shelfBar button{padding-inline:7px}}
+/* Confirmations use the browser's modal focus handling, with a safe default. */
+dialog{margin:auto;overscroll-behavior:contain}
+dialog:modal{box-shadow:0 22px 72px #0003,0 2px 10px #0001,0 0 0 1px var(--rule)}
+dialog:modal::backdrop,.accountPanel::backdrop{background:#10121852;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#decision{padding:0;width:min(372px,calc(100vw - 32px));max-height:calc(100dvh - 32px);text-align:center;border-radius:24px}
+#decision form{display:flex;flex-direction:column;max-height:inherit}
+.decisionBody{padding:25px 24px 0;min-height:0;overflow:auto;overflow-wrap:anywhere}
+.decisionIcon{width:50px;height:50px;border-radius:16px;margin:0 auto 15px;display:grid;place-items:center;background:var(--danger-bg);color:var(--destructive)}
+#decisionTitle{margin:0;font-size:19px;line-height:1.35;font-weight:650;letter-spacing:-.35px;text-wrap:balance}
+#decisionSubject{font-size:15px;display:block;margin-top:9px;font-weight:500;white-space:pre-wrap}
+#decisionMessage{font-size:14px;line-height:1.55;color:var(--muted);margin:9px 0 0;text-wrap:pretty}
+#decision :is(strong,p):empty{display:none}
+#decision :is(input,textarea){width:100%;font:inherit;font-size:16px;border-radius:12px;padding:10px 12px;background:var(--paper);color:inherit;border:1px solid var(--rule);margin-top:14px;resize:vertical}
+#decision :is(input,textarea):focus{outline:2px solid var(--blue);outline-offset:-2px}
+.decisionActions{display:flex;justify-content:flex-end;gap:8px;padding:18px 20px 20px;flex:none}
+.decisionActions button{flex:0 1 auto;min-width:0;min-height:38px;font-size:14px;font-weight:550;padding:7px 16px;border-radius:11px;background:var(--control);overflow-wrap:anywhere}
+.decisionActions button[value=accept]{background:#ff9138;color:#25180e}
+.decisionActions button.danger{background:var(--danger-bg);color:var(--destructive)}
+.decisionActions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#decisionTitle:focus{outline:none}
+#decision:has(.decisionIcon:not([hidden])) .decisionActions{justify-content:center}
+#decision.editPrompt{width:min(286px,calc(100vw - 40px));border-radius:19px;text-align:left}
+#decision.editPrompt::backdrop{background:#12131b38;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#decision.editPrompt .decisionBody{padding:19px 20px 0}
+.editPrompt #decisionTitle{font-size:17px;font-weight:600;letter-spacing:-.2px}
+.editPrompt #decisionMessage{font-size:13px;margin-top:5px}
+#decision.editPrompt .decisionActions{padding:15px 16px 16px;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#decision.editPrompt button{border-radius:10px;min-height:34px;padding:6px 12px;font-size:14px;flex:0 0 auto;max-width:100%}
+#decision.editPrompt button[value=accept]{color:var(--muted);background:none;font-weight:450}
+#decision.editPrompt button[value=accept]:hover{background:var(--control)}
+#decision.editPrompt button[value=cancel]{background:#ff9138;color:#25180e}
+@media(pointer:coarse){#decision.editPrompt button{min-height:38px}}
+.decisionActions button:disabled{cursor:default}
+@media(max-height:420px){.decisionIcon{display:none}.decisionBody{padding-top:16px}.decisionActions{padding-block:14px}}
+.decisionActions button:enabled:hover{filter:brightness(.94)}
+@media(prefers-reduced-motion:no-preference){
+ dialog:modal{animation:presentDialog .16s ease-out}
+ @keyframes presentDialog{from{opacity:0;transform:translateY(5px) scale(.98)}}
+ .shelfSelect,#open,.shelfBar button,nav button,.row{transition:background-color .14s ease}
+ #open:active{transform:scale(.98)}
+}
 
 /* First visit only. Keep the review desk independent of this layout. */
 #join{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:32px 24px}
@@ -311,14 +557,14 @@ body:has(#recentPanel:not([hidden])) #panel{margin-bottom:24px}
  #join #application button{margin:12px 0 0}
 }
 #membersPanel{width:min(630px,94vw);max-height:85svh;overflow:auto;padding:24px;border:1px solid var(--rule);border-radius:22px;color:var(--ink);background:var(--panel);overflow-wrap:anywhere}
-#membersPanel .heading{display:flex;align-items:center;gap:10px}
+#membersPanel .heading{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 #membersPanel h2{margin:0 auto 0 0;font-size:22px}
 #membersPanel h3{margin:24px 0 8px;font-size:16px}
 #membersPanel article{border-top:1px solid var(--rule);padding:15px 0}
 #membersPanel p,#membersPanel small{overflow-wrap:anywhere;font-size:14px;color:var(--muted);line-height:1.55}
 #membersPanel button{background:var(--paper);padding:9px 12px;border-radius:9px;color:var(--blue);margin-right:6px}
-#membersPanel article button:first-of-type{background:#fff0df;color:#993904}
-#membersPanel::backdrop{background:#201b1740}
+#membersPanel article button:first-of-type{background:var(--tint);color:var(--blue)}
+#membersPanel::backdrop{background:#10121852;backdrop-filter:blur(6px)}
 </style>
 <style>
 body[data-opening-review]{background:var(--bg-island,#f5f5f7)}
@@ -345,7 +591,14 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup button:disabled{cursor:wait;opacity:.65}
 #agentSetup #agentClose{border-radius:50%;font-size:21px;width:34px;height:34px;padding:0;margin:0}
 #agentSetup .step{margin:14px 0 0;border-top:1px solid #80808028;padding-top:12px}
-#agentSetup .step b{font-size:15px}
+#agentSetup .step :is(b,summary){font-size:15px;font-weight:560}
+#agentSetup #agentTitle:focus{outline:none}
+#agentSetup summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:36px}
+#agentSetup summary::-webkit-details-marker{display:none}
+#agentSetup summary::after{content:"";width:7px;height:7px;margin-right:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;opacity:.65;transform:rotate(-45deg)}
+#agentSetup details[open] summary::after{transform:rotate(45deg)}
+#agentSetup .step p{overflow-wrap:anywhere}
+#agentSetup .agent-foot button{flex:none;min-height:38px}
 #agentSetup .step p{margin-top:3px}
 #agentSetup .step .primary{background:#ff9138;color:#25180e;font-weight:600}
 #agentSetup .step .primary:hover{background:#ffa455}
@@ -356,8 +609,6 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup small a:hover{text-decoration:underline}
 #join #joinClose{margin-top:10px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:500}
 #join #joinClose:hover{background:var(--soft);color:var(--ink)}
-#teamUnlock{border:1px solid var(--rule);color:var(--muted);border-radius:10px;padding:7px 11px;font-weight:500;background:transparent}
-#teamUnlock:hover{color:var(--ink);background:var(--soft)}
 #feedbackDialog{width:min(440px,92vw);max-height:90dvh;padding:22px 24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,#fff);color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #feedbackDialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
 #feedbackDialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;padding:0;background:none;height:auto}
@@ -399,10 +650,11 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 #login:has(#verifyCode:not([hidden])) #sendCode,#switchLogin,.accountPanel button:first-child{background:var(--paper);color:inherit}
 .accountPanel{width:min(520px,94vw);max-height:85dvh;padding:22px;border:1px solid var(--rule);border-radius:18px;color:inherit;background:var(--paper);overflow-wrap:anywhere}
 .accountPanel>button:first-child{float:right}
-.accountPanel::backdrop{background:#1117}
+.accountPanel:modal{background:var(--panel);border-radius:23px}
+.accountPanel article button:not(:first-child){margin-left:0;background:var(--control);color:var(--ink)}
+.accountPanel #logoutAll{background:var(--danger-bg);color:var(--destructive);width:100%;margin:8px 0 0}
 .accountPanel article{padding:16px 0;border-top:1px solid var(--rule)}
 .accountPanel p,#login p{font-size:14px;line-height:1.6;color:var(--muted)}
-#utilities{flex-wrap:wrap}
 @media(max-width:650px){#join:has(#login:not([hidden])) .art{display:none}#join:has(#login:not([hidden])) .entryCard{grid-template-columns:1fr}}
 </style>
 </head>
@@ -494,25 +746,23 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </template>
 <template id="agentTemplate">
 <dialog id="agentSetup" aria-labelledby="agentTitle">
-<header><strong id="agentTitle">连接 Agent</strong><button id="agentClose" aria-label="关闭">×</button></header>
+<header><strong id="agentTitle" tabindex="-1" autofocus>连接 Agent</strong><button id="agentClose" aria-label="关闭">×</button></header>
 <p>让 Agent（如 Codex、Antigravity、WorkBuddy 等）打开本机影片，读取项目意见和标注。</p>
 <div id="agentSteps">
 <div class="step">
 <b>1　连接电脑上的助手</b>
-<p>复制下方指令，直接粘贴发送给电脑上的 Agent（指令已自带助手包地址，无需手动下载或找文件夹）。</p>
+<p id="agentIntro">复制下方指令，直接粘贴发送给电脑上的 Agent（指令已自带助手包地址，无需手动下载或找文件夹）。</p>
 <button id="copySteps" class="primary">复制连接指令</button>
 <p id="agentNote" role="status"></p>
 <textarea id="manualCopy" aria-label="连接指令" hidden readonly rows="5"></textarea>
 </div>
-<div class="step">
-<b>2　确认工具可用</b>
-<p>在 Agent 对话中请它检查 CutNote 工具，确认能找到 cutnote_auto_handoff。随时可从顶部「Agent 助手」再次打开本弹窗。</p>
-</div>
-<div class="step">
-<b>3　交接并验收</b>
+<details class="step"><summary>2　确认工具可用</summary>
+<p>在 Agent 对话中请它检查 CutNote 工具，确认能找到 cutnote_auto_handoff。</p>
+</details>
+<details class="step"><summary>3　交接并验收</summary>
 <p id="agentRoute">网页项目请在「分享与导出 → 交给 AI 修改 → 用 Agent 交接」查看操作步骤。</p>
 <p>助手打开的本机项目可直接说「我要审片」或「我审完了」。收到改稿后，点「验收新版」逐条核对。</p>
-</div>
+</details>
 <small>需要 Node.js 20+ 与本机工具权限，支持 Codex、Antigravity、Claude Code、WorkBuddy 等。如需离线手动部署，可<a id="downloadAgent" href="./CutNote-Agent.zip" download="CutNote-Agent.zip">手动下载助手包</a>。</small>
 <div class="agent-foot"><span id="agentCardState"></span><button id="toggleAgentCard" type="button" class="link-btn"></button></div>
 </div>
@@ -529,16 +779,26 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <header>
 <h1 class="mark"><img width="36" height="36" alt="" src="./icon192.png">CutNote</h1>
 <nav id="utilities" hidden aria-label="工作台">
-<button id="devicesOpen" hidden>登录设备</button>
-<button id="cloudOpen" hidden>团队项目</button>
-<button id="membersOpen" hidden>成员与权限</button>
-<button id="sharedLibrary" aria-haspopup="dialog">共享片库</button>
-<button id="workspaceOpen" aria-haspopup="dialog">工作区</button>
-<button id="assistantNav" aria-haspopup="dialog">Agent 助手</button>
+<button id="sharedLibrary" aria-haspopup="dialog" title="共享片库" aria-label="共享片库"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2-3h10m-7 7 5 3.5-5 3.5Z"/></svg><span>共享片库</span></button>
+<button id="workspaceOpen" aria-haspopup="dialog" title="工作区" aria-label="工作区"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.1 8a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0ZM2 18.6c0-2.9 3-4.8 6.7-4.8s6.7 1.9 6.7 4.8c0 .6-.5 1-1.2 1h-11c-.7 0-1.2-.4-1.2-1ZM15.4 5.1a3 3 0 0 1 0 6M17.6 14.1c2.6.5 4.4 2.1 4.4 4.2 0 .6-.4 1-1.1 1h-2.3"/></svg><span>工作区</span></button>
+<button id="assistantNav" hidden title="Agent 助手" aria-label="Agent 助手" aria-haspopup="dialog"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2M9 15l6-6"/></svg><span>Agent 助手</span></button>
+<button id="tips" title="使用帮助" aria-label="使用帮助" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.3Q12 12.4 12 14m0 3v.2"/></svg><span>使用帮助</span></button>
+<button id="utilityToggle" type="button" aria-expanded="false" aria-controls="utilityMenu" aria-label="更多" title="更多">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+</button>
+<div id="utilityMenu" hidden>
+<section>
+<button id="teamUnlock" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V6l12-3v17M1 20h22M15 9h6v11M7 9h1m3-1h.5M7 13h1m3-1h.5M9 20v-4"/></svg><span>申请企业内测</span></button>
+<button id="cloudOpen" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h11a4 4 0 0 0 .7-7.94A7 7 0 0 0 5 9.5 4.8 4.8 0 0 0 7 19Z"/></svg><span>团队项目</span></button>
+<button id="membersOpen" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20v-1a6 5 0 0 1 12 0v1M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm6-7a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/></svg><span>成员与权限</span></button>
+<button id="devicesOpen" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17H4a2 2 0 0 1-2-2V6q0-2 2-2h13q2 0 2 2v1M6 20h5m-2-3v3m6-10h6v11h-6Z"/></svg><span>登录设备</span></button>
+</section>
+<section>
+<button id="feedbackOpen" aria-haspopup="dialog"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3ZM7 9h9m-9 4h5"/></svg><span>意见反馈</span></button>
 <button id="refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span>检查更新</span></button>
-<button id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.3Q12 12.4 12 14m0 3v.2"/></svg>使用帮助</button>
-<button id="feedbackOpen" aria-haspopup="dialog">意见反馈</button>
-<button id="teamUnlock" hidden>申请企业内测</button>
+</section>
+<section id="languageTools"></section>
+</div>
 </nav>
 </header>
 <p role="status" id="settingsNote"></p>
@@ -555,7 +815,9 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <rect x="53" y="40" width="255" height="149" rx="18" fill="#5b91ef" fill-opacity=".46" stroke="#fff" transform="rotate(10 180 118)"/>
 <g clip-path="url(#frame)">
 <path fill="url(#sky)" d="M48 42h264v152H48z"/>
-<circle cx="237" cy="92" r="19" fill="#fff" opacity=".92"/>
+<circle cx="237" cy="92" r="23" fill="#fffbe8"/>
+<path d="M62 84h43m9 0h16m109-17h32m-155 8h24" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".38"/>
+<path d="M129 69q4-2 8 3 3-5 8-4m5-6q3-1 5 2 2-4 6-3" fill="none" stroke="#83402f" stroke-width="1.5" stroke-linecap="round"/>
 <path d="M48 114 93 82 115 97 123 94 156 113 203 96 214 99 249 118 312 81V194H48Z" fill="#87bdf6"/>
 <path d="M48 104 73 102 89 109 111 104 150 123 186 110 226 126 257 111 292 102 312 89V194H48Z" fill="url(#ridge)"/>
 <path d="M48 104 Q89 106 133 137L154 144 194 147 223 137 257 128 280 112 312 104V194H48Z" fill="#205baf"/>
@@ -598,7 +860,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <div class="film-row">
 <button class="recent">
 <span class="film"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke-linejoin="round"/></svg></span>
-<span class="recent-copy"><strong></strong><small class="progress"></small><small class="sync"></small></span>
+<span class="recent-copy"><strong data-no-i18n="1"></strong><small class="progress"></small><small class="sync"></small></span>
 </button>
 <button class="group-edit" aria-haspopup="dialog"><span></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
 </div>
@@ -612,11 +874,11 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </dialog>
 <dialog id="groupEditor" aria-labelledby="groupHeading" aria-describedby="groupNote">
 <form id="groupForm">
-<h2 id="groupHeading">项目分组</h2>
-<strong id="groupProject"></strong>
-<p id="groupNote">分组只保存在当前浏览器，不会分享影片或更改权限。</p>
+<h2 id="groupHeading" tabindex="-1" autofocus>项目分组</h2>
+<strong id="groupProject" data-no-i18n="1"></strong>
 <select id="groupChoice" aria-label="选择分组"></select>
 <input id="groupName" placeholder="团队分组名称" aria-label="团队分组名称" maxlength="24" autocomplete="off" hidden>
+<p id="groupNote">分组仅在此浏览器生效，不影响分享权限。</p>
 <p id="groupError" role="alert"></p>
 <div><button type="button" id="groupCancel">取消</button><button type="submit" id="groupSave">保存</button></div>
 </form>
@@ -624,7 +886,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <footer id="about" hidden><span class="about-meta"><span id="edition"></span><span id="editionMode"> · 企业内测版</span><span class="about-dot">·</span><span>@沉默者之二</span></span><button id="restoreProject" title="选择 .cutnote 备份，导入为独立副本，原项目保留"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导入项目备份</button></footer>
 </main>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
-<header><strong id="feedbackTitle">内测意见反馈</strong><button id="feedbackClose" aria-label="关闭">×</button></header>
+<header><strong id="feedbackTitle" tabindex="-1" autofocus>内测意见反馈</strong><button id="feedbackClose" aria-label="关闭">×</button></header>
 <p>CutNote 正在内测打磨中。使用中遇到报错、卡顿，或觉得哪里不够顺手，都欢迎随时告诉我——你的每一条建议都会直接用来把工具做得更好用。</p>
 <div class="feedback-actions">
 <a class="primary" href="https://chenmozhe.feishu.cn/share/base/shrcni5tl6Bv8Jf2PoWrEKPyVIh" target="_blank" rel="noopener noreferrer">在线提交反馈</a>
@@ -633,7 +895,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <small>也可直接在飞书联系邀请人。请勿在反馈中附带未公开的客户影片或敏感资料。</small>
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
-<div class="heading"><h2 id="guideTitle">使用帮助</h2><button class="round" id="dismiss" aria-label="关闭"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="m5 5 10 10M5 15 15 5"/></svg></button></div>
+<div class="heading"><h2 id="guideTitle" tabindex="-1" autofocus>使用帮助</h2><button class="round" id="dismiss" aria-label="关闭"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="m5 5 10 10M5 15 15 5"/></svg></button></div>
 <div id="quickStart">
 <h3>如何开始审片？</h3>
 <p>点「打开视频」，暂停后「写意见」或「标注」。点「添加意见」保存时间码。选片段可设入点和出点（I / O），整体建议选「整片」。</p>
@@ -643,15 +905,15 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <p>点「分享与导出」。选「交给 AI 修改」可以复制意见或下载图文包；选「导出修改意见」保存 Word 或网页；选「导出剪辑标记」带回剪辑软件。登录企业版后，还可选「邀请他人审片」给客户或同事发在线链接。</p>
 <h3>什么时候需要连接 Agent？</h3>
 <p>想让 Agent 读取本机影片、交回改稿时再连接。点「分享与导出 → 交给 AI 修改 → 用 Agent 交接」。可以选择交接文件夹，也可以把交接文件和原片一起交给 Agent。收到改稿后，点片名旁的版本号添加改稿，再点「验收新版」逐条对照。</p>
-<p>在「连接 Agent」中复制连接指令并直接发给电脑上的 Agent（指令已自带助手包下载地址），或手动下载解压「Agent 助手」后连接。已连接的项目直接说「我要审片」或「我审完了」。</p>
-<h3>安装到桌面有什么用？</h3>
+<p class="onlineHelp">在「连接 Agent」中复制连接指令并直接发给电脑上的 Agent（指令已自带助手包下载地址），或手动下载解压「Agent 助手」后连接。已连接的项目直接说「我要审片」或「我审完了」。</p>
+<h3 class="onlineHelp">安装到桌面有什么用？</h3>
 <p>把 CutNote 安装到桌面或程序坞后，可作为独立窗口一键打开，不占浏览器标签页，随时可卸载。</p>
 <h3>记录保存在哪里？</h3>
 <p>所有审片记录保存在当前浏览器的「最近审片」中。换电脑或清理网站数据前，先点审片页的「…」→「项目备份与意见」下载备份；回到片库点底部「导入项目备份」选择 .cutnote 文件即可恢复为独立副本。</p>
 <h3>如何离线汇总同事的意见？</h3>
 <p>使用同一原片和版号。在「项目备份与意见」导出同版意见 ZIP 交给同事，拖进对应审片页即可合并（默认不带截图，重复自动跳过，冲突可另存）。</p>
-<h3>什么是企业版协作？（企业版）</h3>
-<p>需要给客户发在线审片链接、使用团队共享片库或成员权限管理时，点右上角「企业版登录」即可原地解锁，原有本地项目无缝保留。</p>
+<h3 class="onlineHelp">什么是企业版协作？（企业版）</h3>
+<p>需要给客户发在线审片链接、使用团队共享片库或成员权限管理时，在片库点「更多 → 申请企业内测」即可申请或登录，原有本地项目会保留。</p>
 <div class="legal"><span id="guideVersion"></span><a id="licenses" download="CutNote-开源许可.txt">下载开源许可</a></div>
 </div>
 <div id="installGuide" hidden>

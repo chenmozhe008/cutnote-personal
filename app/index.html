@@ -683,8 +683,11 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup .link-btn:hover{text-decoration:underline;background:none}
 #agentSetup small a{color:var(--blue,#0066cf);text-decoration:none}
 #agentSetup small a:hover{text-decoration:underline}
-#join #joinClose{margin-top:10px;background:transparent;border:1px solid var(--rule);color:var(--muted);width:100%;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:500}
-#join #joinClose:hover{background:var(--soft);color:var(--ink)}
+#join #goApply{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--tint,#edf4ff);color:var(--blue,#0066cf);font-size:14.5px;font-weight:600;text-decoration:none;box-sizing:border-box;transition:filter .15s}
+#join #goApply:hover{filter:brightness(.95)}
+#join #pasteInvite>p{margin:0}
+#join #joinClose{margin-top:10px;background:var(--paper,#f5f5f7);border:0;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);width:100%;padding:11px 14px;border-radius:12px;font-size:14.5px;font-weight:550;transition:background .15s}
+#join #joinClose:hover{background:var(--rule);color:var(--ink)}
 #feedbackDialog{width:min(440px,92vw);max-height:90dvh;padding:22px 24px;border:0;box-sizing:border-box;border-radius:22px;background:var(--panel,#fff);color:var(--ink,#202124);box-shadow:0 15px 80px #0003;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #feedbackDialog::backdrop{background:#10121a52;backdrop-filter:blur(5px)}
 #feedbackDialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;padding:0;background:none;height:auto}
@@ -782,7 +785,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <input id="inviteUrl" type="text" placeholder="粘贴团队邀请链接" aria-label="团队邀请链接" aria-describedby="inviteError" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
 </label>
 <button id="enterLibrary" type="button">继续</button>
-<p><a href="/#apply" id="goApply">没有邀请？申请企业内测</a></p>
+<p><a href="#apply" id="goApply">没有邀请？申请企业内测</a></p>
 </div>
 <form hidden id="login" method="post">
 <label>邮箱<input id="loginEmail" type="email" maxlength="120" required autocomplete="email" placeholder="请输入申请时的邮箱"></label>

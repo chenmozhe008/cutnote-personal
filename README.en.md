@@ -52,6 +52,8 @@ For [first-time setup](https://cutnote-studio.pages.dev/?lang=en#guide), copy th
 1. **Say "Start review"** — Once a cut is ready, say this in the same chat. Your Agent opens CutNote; annotate directly on the video and wait for **Synced**.
 2. **Say "Review done"** — Your Agent reads all pending notes and annotated screenshots, prepares a revision checklist, and edits within your authorization. When a new cut arrives, click to preview and verify.
 
+**Resume from Recent Reviews** — Open a review with the updated helper. In the same browser on that computer, choose **Connect Agent → Show local Agent reviews → Combine**. Allow local network access if prompted to refresh Agent summaries automatically. Your original videos and note text stay on the device. Open older Agent projects once to register them. The [local library](http://localhost:4779/app/) is available while the helper is running.
+
 You can also revise manually or use **Share & Export** to download an annotated bundle, Word/HTML report, or NLE markers (SRT, EDL, OTIO, FCPXML) for CapCut/Jianying Pro, DaVinci Resolve, and Final Cut Pro.
 
 ## Version History & Side-by-Side Comparison

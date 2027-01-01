@@ -218,7 +218,7 @@
     const cards = qa('.editionGrid article');
     if (cards[0]) {
       q('h3', cards[0]).textContent = 'Personal';
-      q('p', cards[0]).textContent = 'Open any local video to review, annotate, compare versions, export NLE markers, and connect AI agents—free, no login, zero uploads.';
+      q('p', cards[0]).textContent = 'Free with no sign-in. Connect the local helper to see your own and Agent reviews together in Recent Reviews. Originals stay on your computer.';
       q('.cta', cards[0]).textContent = 'Open Personal';
     }
     if (cards[1]) {

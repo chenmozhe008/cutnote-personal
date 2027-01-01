@@ -556,14 +556,35 @@ dialog:modal::backdrop,.accountPanel::backdrop{background:#10121852;-webkit-back
  #join #application label{margin-block:10px}
  #join #application button{margin:12px 0 0}
 }
-#membersPanel{width:min(630px,94vw);max-height:85svh;overflow:auto;padding:24px;border:1px solid var(--rule);border-radius:22px;color:var(--ink);background:var(--panel);overflow-wrap:anywhere}
-#membersPanel .heading{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-#membersPanel h2{margin:0 auto 0 0;font-size:22px}
-#membersPanel h3{margin:24px 0 8px;font-size:16px}
-#membersPanel article{border-top:1px solid var(--rule);padding:15px 0}
-#membersPanel p,#membersPanel small{overflow-wrap:anywhere;font-size:14px;color:var(--muted);line-height:1.55}
-#membersPanel button{background:var(--paper);padding:9px 12px;border-radius:9px;color:var(--blue);margin-right:6px}
-#membersPanel article button:first-of-type{background:var(--tint);color:var(--blue)}
+#membersPanel{width:min(600px,94vw);max-height:min(86dvh,760px);overflow:hidden;padding:0;border:0;border-radius:22px;color:var(--ink);background:var(--panel);box-shadow:0 18px 66px #0002;--pad:clamp(16px,4vw,24px)}
+#membersPanel[open]{display:flex;flex-direction:column}
+#membersPanel .heading{display:flex;align-items:center;gap:6px;padding:18px var(--pad) 6px}
+#membersPanel h2{margin:0 auto 0 0;font-size:20px;outline:none}
+#membersPanel .heading button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--paper)}
+#membersPanel .heading button:hover{color:var(--ink);background:var(--rule)}
+#membersPanel :is(button,summary,input):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#membersPanel small,#membersPanel p{display:block;overflow-wrap:anywhere;font-size:13px;color:var(--muted);line-height:1.55;margin:3px 0}
+#membersPanel #directoryStatus{margin:0 var(--pad)}
+#membersPanel #memberSearch{margin:14px var(--pad);padding:9px 13px;border:0;border-radius:11px;background:var(--paper);font:inherit;font-size:14px;color:inherit;min-width:0}
+#membersPanel #directoryRows{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 var(--pad) 20px;border-top:1px solid var(--rule)}
+#membersPanel h3{display:flex;align-items:center;gap:9px;margin:18px 0 6px;font-size:15px}
+#membersPanel h3 span{font-weight:450;color:var(--muted);font-size:13px}
+#membersPanel details+details{border-top:1px solid var(--rule)}
+#membersPanel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 4px;min-height:56px;border-radius:10px}
+#membersPanel summary::-webkit-details-marker{display:none}
+#membersPanel summary:hover{background:var(--soft)}
+#membersPanel summary::after{content:'';width:7px;height:7px;flex:none;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 6px}
+#membersPanel details[open] summary::after{transform:rotate(135deg)}
+#membersPanel summary span{min-width:0;flex:1;font-size:15px;overflow-wrap:anywhere}
+#membersPanel summary small{margin:2px 0 0}
+#membersPanel summary b{display:grid;place-items:center;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--paper);border-radius:11px;width:34px;height:34px;flex:none}
+#membersPanel summary em{font:500 12px/1.6 system-ui;background:var(--tint);color:var(--blue);padding:2px 8px;border-radius:8px}
+#membersPanel article{padding:0 4px 14px 50px}
+#membersPanel article button{padding:8px 12px;border-radius:10px;background:var(--paper);font-size:14px;margin:8px 6px 0 0}
+#membersPanel article button:hover{background:var(--rule)}
+#membersPanel #memberEmpty{margin:4px var(--pad) 10px}
+@media(max-width:520px){#membersPanel article{padding-left:4px}#membersPanel summary{gap:8px}#membersPanel .heading button{height:40px;width:40px}#membersPanel #memberSearch{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){#membersRefresh:disabled svg{animation:memberSpin .9s linear infinite}@keyframes memberSpin{to{transform:rotate(360deg)}}}
 #membersPanel::backdrop{background:#10121852;backdrop-filter:blur(6px)}
 </style>
 <style>
@@ -588,6 +609,7 @@ body[data-opening-review] > :is(.topbar,.workspace){visibility:hidden}
 #agentSetup header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;background:none;height:auto;padding:0}
 #agentSetup p{margin:6px 0 0;color:inherit;font-size:14px;line-height:1.55;opacity:.82}
 #agentSetup button{display:grid;place-items:center;font:500 15px/1.4 system-ui;padding:11px 14px;border-radius:12px;cursor:pointer;border:0;background:#80808018;color:inherit;width:100%;margin-top:10px}
+#agentSetup #linkRecent{width:100%;background:var(--tint);color:var(--blue);font-weight:550;margin-top:14px}
 #agentSetup button:disabled{cursor:wait;opacity:.65}
 #agentSetup #agentClose{border-radius:50%;font-size:21px;width:34px;height:34px;padding:0;margin:0}
 #agentSetup .step{margin:14px 0 0;border-top:1px solid #80808028;padding-top:12px}
@@ -773,8 +795,12 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <dialog id="devicePanel" class="accountPanel"><button id="deviceClose">关闭</button><h2>登录设备</h2><p id="deviceStatus" role="status"></p><div id="deviceList"></div><button id="logoutAll">退出所有设备</button></dialog>
 <dialog id="cloudPanel" class="accountPanel"><button id="cloudClose">关闭</button><h2>团队项目</h2><p id="cloudStatus" role="status"></p><div id="cloudList"></div></dialog>
 <dialog id="membersPanel" aria-labelledby="membersTitle">
-<div class="heading"><h2 id="membersTitle">成员与权限</h2><button id="membersRefresh">刷新</button><button id="membersClose" aria-label="关闭">关闭</button></div>
-<p id="directoryStatus" role="status"></p><div id="directoryRows"></div></dialog>
+<div class="heading"><h2 id="membersTitle" tabindex="-1" autofocus>成员与权限</h2>
+<button id="membersRefresh" aria-label="刷新" title="刷新"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg></button>
+<button id="membersClose" aria-label="关闭" title="关闭"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p id="directoryStatus" role="status"></p>
+<input type="search" id="memberSearch" autocomplete="off" placeholder="搜索姓名、团队、手机号或邮箱" aria-label="搜索成员">
+<p id="memberEmpty" hidden>未找到匹配的成员</p><div id="directoryRows"></div></dialog>
 <main hidden>
 <header>
 <h1 class="mark"><img width="36" height="36" alt="" src="./icon192.png">CutNote</h1>

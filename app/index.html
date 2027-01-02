@@ -887,24 +887,20 @@ header h1.mark:hover{background:var(--soft)}
 .mt-org-replace{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mt-org-replace input{flex:1;min-width:120px;height:32px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:13px}
 .mt-org-num{width:22px;text-align:right;font-size:12px;color:var(--muted);flex:none}
-.mt-nav-anchor{position:relative;display:inline-flex;align-items:center}
-#materialOpen.mt-nav-highlight{background:rgba(7,110,230,.1);color:#076ee6;box-shadow:0 0 0 2px rgba(7,110,230,.36),0 4px 14px rgba(7,110,230,.16)}
+#materialOpen.mt-nav-highlight{background:rgba(7,110,230,.1);color:#076ee6;box-shadow:0 0 0 2px rgba(7,110,230,.36),0 4px 14px rgba(7,110,230,.14)}
 #materialOpen.mt-nav-highlight svg{color:#076ee6}
 :root[data-theme=dark] #materialOpen.mt-nav-highlight{background:rgba(10,132,255,.18);color:#68b1ff;box-shadow:0 0 0 2px rgba(10,132,255,.45)}
 :root[data-theme=dark] #materialOpen.mt-nav-highlight svg{color:#68b1ff}
-#materialCoachmark{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(316px,calc(100vw - 32px));padding:11px 14px 12px;border-radius:12px;background:rgba(28,28,30,.92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.1);z-index:40;text-align:left;color:#fff}
-#materialCoachmark[hidden]{display:none!important}
-#materialCoachmark::before{content:'';position:absolute;top:-5px;left:50%;width:10px;height:10px;background:rgba(28,28,30,.92);border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);transform:translateX(-50%) rotate(45deg)}
-#materialCoachmark .tm-coach-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:3px}
-#materialCoachmark strong{font-size:13.5px;font-weight:600;line-height:1.35;color:#fff;white-space:nowrap}
-#materialCoachmark small{display:block;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.76)}
-#materialCoachmark .tm-dismiss{width:22px;height:22px;min-height:22px;margin-right:-4px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.6);font-size:15px;line-height:1;flex:none}
-#materialCoachmark .tm-dismiss:hover{background:rgba(255,255,255,.14);color:#fff}
-:root[data-theme=dark] #materialCoachmark,:root[data-theme=dark] #materialCoachmark::before{background:rgba(44,44,46,.96);border-color:rgba(255,255,255,.16)}
-@media(max-width:720px){
-  #materialCoachmark{left:auto;right:-10px;transform:none}
-  #materialCoachmark::before{left:auto;right:40px;transform:rotate(45deg)}
-}
+#teamMaterialsBanner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:18px 0 -8px;padding:14px 20px;border-radius:20px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shade)}
+#teamMaterialsBanner[hidden]{display:none!important}
+#tmBannerArrow{position:absolute;top:-6px;left:75%;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--rule);border-top:1px solid var(--rule);transform:translateX(-50%) rotate(45deg);pointer-events:none}
+#teamMaterialsBanner .tm-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+#teamMaterialsBanner .tm-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--blue)}
+#teamMaterialsBanner .tm-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+#teamMaterialsBanner strong{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#teamMaterialsBanner small{font-size:13px;color:var(--muted)}
+#teamMaterialsBanner .tm-dismiss{width:30px;height:30px;min-height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:18px;line-height:1;flex:none}
+#teamMaterialsBanner .tm-dismiss:hover{background:var(--soft);color:var(--ink)}
 .mt-join-role{display:block;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px;margin:0 0 10px}
 .mt-join-note{display:block;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px}
 .mt-modal .mt-bar:last-child{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
@@ -1281,13 +1277,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <header>
 <h1 class="mark"><img width="36" height="36" alt="" src="./icon192.png">CutNote</h1>
 <nav id="utilities" hidden aria-label="工作台">
-<span class="mt-nav-anchor">
 <button id="materialOpen" aria-haspopup="dialog" title="素材库" aria-label="素材库"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7m-3.5-3.5v7"/></svg><span>素材库</span></button>
-<div id="materialCoachmark" hidden role="status">
-<div class="tm-coach-head"><strong id="tmCoachTitle">团队共享素材已就绪</strong><button type="button" class="tm-dismiss" id="tmCoachClose" aria-label="关闭提示" title="关闭提示">×</button></div>
-<small id="tmCoachSub">点击上方「素材库」查看、下载或协作上传</small>
-</div>
-</span>
 <button id="assistantNav" hidden title="Agent 助手" aria-label="Agent 助手" aria-haspopup="dialog"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2M9 15l6-6"/></svg><span>Agent 助手</span></button>
 <button id="tips" title="使用帮助" aria-label="使用帮助" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.3Q12 12.4 12 14m0 3v.2"/></svg><span>使用帮助</span></button>
 <button id="utilityToggle" type="button" aria-expanded="false" aria-controls="utilityMenu" aria-label="更多" title="更多">
@@ -1314,6 +1304,14 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </nav>
 </header>
 <p role="status" id="settingsNote"></p>
+<div id="teamMaterialsBanner" hidden role="status">
+<span id="tmBannerArrow" aria-hidden="true"></span>
+<div class="tm-left">
+<span class="tm-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7m-3.5-3.5v7"/></svg></span>
+<div class="tm-copy"><strong id="tmBannerTitle">团队共享素材已就绪</strong><small id="tmBannerSub">点击上方高亮的「素材库」查看、下载或协作上传</small></div>
+</div>
+<button type="button" class="tm-dismiss" id="tmBannerClose" aria-label="关闭提示" title="关闭提示">×</button>
+</div>
 <div id="panel">
 <section id="drop" aria-label="打开视频">
 <svg id="hero" hidden viewBox="0 0 360 236" fill="none" aria-hidden="true">

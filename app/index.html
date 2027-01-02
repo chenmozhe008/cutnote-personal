@@ -518,8 +518,8 @@ dialog:modal::backdrop,.accountPanel::backdrop{background:#10121852;-webkit-back
 #join #login input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;vertical-align:-3px;margin:0 5px 0 0}
 #join #login p{margin-bottom:14px}
 #join #login.needsApproval #sendCode{background:var(--soft);color:var(--ink)}
-#join #login.needsApproval ~ #routeChoice a{background:#ff963e;color:#2b1908;border-color:transparent}
-#join #login.needsApproval ~ #routeChoice a:hover{background:#ffa64d}
+#join #login.needsApproval ~ #routeChoice a{background:#076ee6;color:#fff;border-color:transparent}
+#join #login.needsApproval ~ #routeChoice a:hover{background:#005ec9}
 #join .aside{border-top:1px solid var(--rule);margin:26px 0 0;padding-top:20px;font-size:13px}
 #join .aside strong{color:var(--ink);font-weight:600}
 #join #inviteError:not(:empty){color:var(--blue);margin:12px 0 0;line-height:1.55}
@@ -1091,7 +1091,8 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <style>
 #login label:not([hidden]){display:block;margin:14px 0}
 #login input:not([type=checkbox]){display:block;width:100%;padding:12px;margin-top:6px;border:1px solid var(--rule);background:var(--paper);color:inherit;border-radius:10px;font:inherit}
-#login button,#switchLogin,.accountPanel button{min-height:44px;border-radius:10px;padding:10px 14px;margin:4px;background:#ff963e;color:#281800;font-weight:600}
+#login button,#switchLogin,.accountPanel button{min-height:44px;border-radius:10px;padding:10px 14px;margin:4px;background:#076ee6;color:#fff;font-weight:600}
+#login button:hover,#switchLogin:hover,.accountPanel button:hover{background:#005ec9}
 #login:has(#verifyCode:not([hidden])) #sendCode,#switchLogin,.accountPanel button:first-child{background:var(--paper);color:inherit}
 .accountPanel{width:min(520px,94vw);max-height:85dvh;padding:22px;border:1px solid var(--rule);border-radius:18px;color:inherit;background:var(--paper);overflow-wrap:anywhere}
 .accountPanel>button:first-child{float:right}

@@ -10,6 +10,8 @@
   Cache-Control: public, max-age=3600
 /app/CutNote-Agent.zip
   Cache-Control: public, max-age=3600
+/app/vision/*
+  Cache-Control: public, max-age=31536000, immutable
 /personal/sw.js
   Cache-Control: no-cache
 /personal/

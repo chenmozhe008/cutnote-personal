@@ -892,14 +892,19 @@ header h1.mark:hover{background:var(--soft)}
 #materialOpen.mt-nav-highlight svg{color:#076ee6}
 :root[data-theme=dark] #materialOpen.mt-nav-highlight{background:rgba(10,132,255,.18);color:#68b1ff;box-shadow:0 0 0 2px rgba(10,132,255,.45)}
 :root[data-theme=dark] #materialOpen.mt-nav-highlight svg{color:#68b1ff}
-#materialCoachmark{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:280px;max-width:calc(100vw - 32px);padding:13px 15px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);box-shadow:0 14px 38px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06);z-index:40;text-align:left}
+#materialCoachmark{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(316px,calc(100vw - 32px));padding:11px 14px 12px;border-radius:12px;background:rgba(28,28,30,.92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.1);z-index:40;text-align:left;color:#fff}
 #materialCoachmark[hidden]{display:none!important}
-#materialCoachmark::before{content:'';position:absolute;top:-6px;left:50%;width:11px;height:11px;background:var(--panel);border-left:1px solid var(--rule);border-top:1px solid var(--rule);transform:translateX(-50%) rotate(45deg)}
-#materialCoachmark .tm-coach-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
-#materialCoachmark strong{font-size:13.5px;font-weight:620;line-height:1.4;color:var(--ink)}
-#materialCoachmark small{display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
-#materialCoachmark .tm-dismiss{width:24px;height:24px;min-height:24px;margin:-3px -5px 0 0;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:16px;line-height:1;flex:none}
-#materialCoachmark .tm-dismiss:hover{background:var(--soft);color:var(--ink)}
+#materialCoachmark::before{content:'';position:absolute;top:-5px;left:50%;width:10px;height:10px;background:rgba(28,28,30,.92);border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);transform:translateX(-50%) rotate(45deg)}
+#materialCoachmark .tm-coach-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:3px}
+#materialCoachmark strong{font-size:13.5px;font-weight:600;line-height:1.35;color:#fff;white-space:nowrap}
+#materialCoachmark small{display:block;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.76)}
+#materialCoachmark .tm-dismiss{width:22px;height:22px;min-height:22px;margin-right:-4px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.6);font-size:15px;line-height:1;flex:none}
+#materialCoachmark .tm-dismiss:hover{background:rgba(255,255,255,.14);color:#fff}
+:root[data-theme=dark] #materialCoachmark,:root[data-theme=dark] #materialCoachmark::before{background:rgba(44,44,46,.96);border-color:rgba(255,255,255,.16)}
+@media(max-width:720px){
+  #materialCoachmark{left:auto;right:-10px;transform:none}
+  #materialCoachmark::before{left:auto;right:40px;transform:rotate(45deg)}
+}
 .mt-join-role{display:block;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px;margin:0 0 10px}
 .mt-join-note{display:block;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px}
 .mt-modal .mt-bar:last-child{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule)}

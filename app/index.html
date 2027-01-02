@@ -887,14 +887,6 @@ header h1.mark:hover{background:var(--soft)}
 .mt-org-replace{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mt-org-replace input{flex:1;min-width:120px;height:32px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:13px}
 .mt-org-num{width:22px;text-align:right;font-size:12px;color:var(--muted);flex:none}
-#teamMaterialsBanner{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:760px;margin:0 auto 16px;padding:12px 16px;border-radius:14px;background:rgba(7,110,230,.07);border:1px solid rgba(7,110,230,.18)}
-#teamMaterialsBanner[hidden]{display:none!important}
-#teamMaterialsBanner .tm-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-#teamMaterialsBanner strong{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#teamMaterialsBanner small{font-size:12.5px;color:var(--muted)}
-#teamMaterialsBanner button{flex:none;height:34px;min-height:34px;padding:0 16px;border:0;border-radius:999px;background:#076ee6;color:#fff;font-size:13.5px;font-weight:580;cursor:pointer}
-#teamMaterialsBanner button:hover{background:#005ec9}
-:root[data-theme=dark] #teamMaterialsBanner{background:rgba(10,132,255,.14);border-color:rgba(10,132,255,.28)}
 .mt-join-role{display:block;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px;margin:0 0 10px}
 .mt-join-note{display:block;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px}
 .mt-modal .mt-bar:last-child{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
@@ -1298,10 +1290,6 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 </nav>
 </header>
 <p role="status" id="settingsNote"></p>
-<div id="teamMaterialsBanner" hidden>
-<div class="tm-copy"><strong>团队共享素材已就绪</strong><small>点击进入素材库查看、下载或协作上传</small></div>
-<button type="button">进入素材库</button>
-</div>
 <div id="panel">
 <section id="drop" aria-label="打开视频">
 <svg id="hero" hidden viewBox="0 0 360 236" fill="none" aria-hidden="true">
@@ -1337,6 +1325,7 @@ body:has(#join:not([hidden]),main:not([hidden])) #startup{display:none}
 <p id="msg" role="status">正在打开片库…</p>
 </section>
 <div id="tools" hidden>
+<button id="teamMaterialsRow" class="row" aria-haspopup="dialog" hidden><span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7m-3.5-3.5v7"/></svg></span><span class="label"><span id="teamMaterialsTitle">团队共享素材</span><small id="teamMaterialsSub">查看、下载或协作上传团队素材</small></span></button>
 <button id="assistant" class="row" aria-haspopup="dialog"><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m10 7 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2M9 15l6-6"/></svg></span><span class="label">连接 Agent<small>Codex、Antigravity、WorkBuddy 等</small></span></button>
 <button id="install" class="row" aria-haspopup="dialog" hidden><span class="tile"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M7 21h10m-5-4v4m0-14v6m-3-3h6"/></svg></span><span class="label"><span id="installTitle">安装到桌面</span><small>独立窗口运行，从程序坞或桌面一键打开</small></span></button>
 </div>

@@ -893,7 +893,8 @@ header h1.mark:hover{background:var(--soft)}
 #materials .mt-project-title{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0;text-align:left;background:transparent}
 #materials .mt-project-title:hover{background:transparent}
 .mt-project-title strong{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mt-rename-input{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1.5px solid #076ee6;border-radius:6px;padding:1px 6px;margin:-2px -6px;width:min(220px,100%);min-width:80px;outline:none;box-shadow:0 0 0 3px rgba(7,110,230,.15)}
+#materials .mt-brand h2:has(.mt-rename-input),#materials .mt-project-title strong:has(.mt-rename-input){overflow:visible}
+#materials .mt-rename-input{font:inherit;font-weight:600;line-height:1.3;color:var(--ink);background:var(--panel);border:1.5px solid #076ee6;border-radius:6px;padding:2px 7px;margin:-3px -7px;height:auto;min-height:0;width:auto;max-width:220px;outline:none;box-shadow:0 0 0 3px rgba(7,110,230,.14)}
 .mt-project-title small{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mt-project-menu-wrap{position:relative;flex:none}
 #materials .mt-project-more{width:30px;height:30px;min-height:30px;padding:0;display:grid;place-items:center;border-radius:8px;color:var(--muted);background:transparent}
